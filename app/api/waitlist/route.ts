@@ -78,8 +78,13 @@ export async function POST(request: Request) {
     // form with no acknowledgement that it had worked.
     redirectionUrl: `${siteUrl}/${data.lang}/danke`,
     attributes: {
-      FIRSTNAME: data.firstName,
-      LASTNAME: data.lastName,
+      // VORNAME / NACHNAME, not FIRSTNAME / LASTNAME: this Brevo account's
+      // name attributes are German-named and are the ones mapped to Brevo's
+      // canonical `firstname` / `lastname` field keys. Creating FIRSTNAME and
+      // LASTNAME would have made unlinked duplicate text attributes sitting
+      // beside the real ones.
+      VORNAME: data.firstName,
+      NACHNAME: data.lastName,
       SMS: data.phone,
       EQUITY_BAND: EQUITY_BAND_LABELS[data.equityBand],
       DEAL_ID: data.dealId,
