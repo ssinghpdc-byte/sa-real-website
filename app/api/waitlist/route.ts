@@ -1,0 +1,105 @@
+/**
+ * Deal of the Week waitlist form → Brevo double opt-in.
+ *
+ * Request  (application/json):
+ *   {
+ *     firstName: string, lastName: string, email: string, phone: string,
+ *     equityBand: "under-50k" | "50k-100k" | "100k-200k" | "over-200k",
+ *     dealId: string,     // a slug from content/deals.ts — the mock's hidden `deal_id`
+ *     lang: "de" | "en",
+ *     website?: string    // honeypot — must stay empty
+ *   }
+ *
+ * Response:
+ *   200 { ok: true }
+ *   400 { ok: false, errors: { <field>: FormErrorCode } }   // dealId gets "invalid_deal"
+ *   403 { ok: false, errors: { _form: "bot_detected" } }
+ *   429 { ok: false, errors: { _form: "rate_limited" } }
+ *
+ * Same "always 200 once past validation/spam" contract as /api/consultation —
+ * see that file's header and `lib/forms.ts#logLeadFallback`.
+ *
+ * The Brevo attribute is literally named `DEAL_ID` (not `deal_id` or
+ * `dealSlug`) per the plan: a future backoffice resolves waitlist entries
+ * back to a property through this exact field name.
+ */
+
+import { checkBotId } from "botid/server";
+import { NextResponse } from "next/server";
+import { sendDoiContact } from "@/lib/brevo";
+import {
+  EQUITY_BAND_LABELS,
+  clientKey,
+  honeypotTripped,
+  isRateLimited,
+  logLeadFallback,
+  parseWaitlist,
+} from "@/lib/forms";
+
+export const runtime = "nodejs";
+
+export async function POST(request: Request) {
+  const verification = await checkBotId();
+  if (verification.isBot) {
+    return NextResponse.json({ ok: false, errors: { _form: "bot_detected" } }, { status: 403 });
+  }
+
+  const key = clientKey(request, "waitlist");
+  if (isRateLimited(key)) {
+    return NextResponse.json({ ok: false, errors: { _form: "rate_limited" } }, { status: 429 });
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ ok: false, errors: { _form: "required" } }, { status: 400 });
+  }
+
+  const parsed = parseWaitlist(body);
+  if (!parsed.ok) {
+    return NextResponse.json({ ok: false, errors: parsed.errors }, { status: 400 });
+  }
+  const data = parsed.data;
+
+  if (honeypotTripped(data.website)) {
+    return NextResponse.json({ ok: true });
+  }
+
+  const listId = Number(process.env.BREVO_LIST_ID_WAITLIST);
+  const templateId = Number(process.env.BREVO_DOI_TEMPLATE_ID_WAITLIST);
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+
+  const result = await sendDoiContact({
+    email: data.email,
+    listId,
+    templateId,
+    redirectionUrl: `${siteUrl}/${data.lang}/deal-of-the-week?joined=1`,
+    attributes: {
+      FIRSTNAME: data.firstName,
+      LASTNAME: data.lastName,
+      SMS: data.phone,
+      EQUITY_BAND: EQUITY_BAND_LABELS[data.equityBand],
+      DEAL_ID: data.dealId,
+    },
+  });
+
+  if (!result.ok) {
+    logLeadFallback({
+      route: "waitlist",
+      lang: data.lang,
+      payload: {
+        firstName: data.firstName,
+        lastName: data.lastName,
+        email: data.email,
+        phone: data.phone,
+        equityBand: data.equityBand,
+        dealId: data.dealId,
+      },
+      brevoStatus: result.status,
+      brevoBody: result.brevoBody,
+    });
+  }
+
+  return NextResponse.json({ ok: true });
+}

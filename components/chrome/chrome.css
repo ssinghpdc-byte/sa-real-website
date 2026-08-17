@@ -1,0 +1,19 @@
+/* Chrome-only CSS: the "Deals" nav dropdown is CSS-only (no JS, no client
+   state), ported verbatim from the design mock's `.sre-dd` / `.sre-navdeals`
+   classes. `:focus-within` is added alongside `:hover` so the dropdown is
+   reachable by keyboard (Tab into the trigger or any link inside it). */
+
+.sre-dd {
+  display: none;
+}
+
+.sre-navdeals:hover .sre-dd,
+.sre-navdeals:focus-within .sre-dd {
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .sre-navmenu {
+    display: none !important;
+  }
+}

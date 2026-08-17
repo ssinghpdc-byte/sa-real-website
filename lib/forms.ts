@@ -1,0 +1,258 @@
+/**
+ * Shared server-side plumbing for the two lead-capture forms (Home
+ * consultation, Deal of the Week waitlist): zod schemas, a honeypot check, a
+ * best-effort in-memory rate limiter, and the "never lose a lead" fallback
+ * log. See `plans/sa-website-nextjs-vercel-port.md` → "Forms → Brevo".
+ *
+ * Nothing here is React — safe to import from any Route Handler.
+ */
+
+import "server-only";
+import { z } from "zod";
+import { LOCALES, type Lang } from "@/lib/i18n";
+import { dealBySlug } from "@/content/deals";
+
+// ---------------------------------------------------------------------------
+// Field-level error shape
+// ---------------------------------------------------------------------------
+
+/**
+ * Machine-readable error keys, not copy. The page picks the locale string —
+ * see `plans/…md`: "message keys locale-agnostic". `_form` is a whole-form
+ * error (bot detected, rate limited) with no single field to attach to.
+ */
+export type FormErrorCode =
+  | "required"
+  | "invalid_email"
+  | "invalid_phone"
+  | "invalid_enum"
+  | "invalid_deal"
+  | "too_long"
+  | "bot_detected"
+  | "rate_limited"
+  | "server_error";
+
+export type FormErrors = Partial<Record<string, FormErrorCode>>;
+
+export type FormResult = { ok: true } | { ok: false; errors: FormErrors };
+
+// ---------------------------------------------------------------------------
+// Shared primitives
+// ---------------------------------------------------------------------------
+
+const langSchema = z.enum(LOCALES);
+
+const nameSchema = z.string().trim().min(1).max(80);
+
+const emailSchema = z.email().max(254);
+
+/**
+ * Deliberately loose: international numbers, spaces, parens and a leading
+ * `+` are all fine. This is a shape check, not a carrier lookup — Brevo/a
+ * human catches anything this misses.
+ */
+const phoneSchema = z
+  .string()
+  .trim()
+  .min(6)
+  .max(25)
+  .regex(/^[0-9+()\-.\s]+$/);
+
+/** Hidden field that must stay empty. Any non-empty value is a bot. */
+const honeypotSchema = z.string().max(0).optional().or(z.literal(""));
+
+export const GOALS = ["rental-income", "capital-growth", "own-use"] as const;
+export type Goal = (typeof GOALS)[number];
+
+export const EQUITY_BANDS = ["under-50k", "50k-100k", "100k-200k", "over-200k"] as const;
+export type EquityBand = (typeof EQUITY_BANDS)[number];
+
+/** The exact label Brevo's `EQUITY_BAND` attribute gets, per the plan. */
+export const EQUITY_BAND_LABELS: Record<EquityBand, string> = {
+  "under-50k": "Under €50,000",
+  "50k-100k": "€50,000 – €100,000",
+  "100k-200k": "€100,000 – €200,000",
+  "over-200k": "Over €200,000",
+};
+
+// ---------------------------------------------------------------------------
+// Consultation form (Home #contact)
+// ---------------------------------------------------------------------------
+
+export const consultationSchema = z.object({
+  firstName: nameSchema,
+  lastName: nameSchema,
+  email: emailSchema,
+  phone: phoneSchema,
+  goal: z.enum(GOALS),
+  lang: langSchema,
+  /** Honeypot — real visitors never see or fill this field. */
+  website: honeypotSchema,
+});
+
+export type ConsultationInput = z.infer<typeof consultationSchema>;
+
+// ---------------------------------------------------------------------------
+// Waitlist form (Deal of the Week)
+// ---------------------------------------------------------------------------
+
+export const waitlistSchema = z.object({
+  firstName: nameSchema,
+  lastName: nameSchema,
+  email: emailSchema,
+  phone: phoneSchema,
+  equityBand: z.enum(EQUITY_BANDS),
+  /** Matches the mock's hidden Typeform `deal_id` field. Must be a real deal. */
+  dealId: z.string().min(1).max(120),
+  lang: langSchema,
+  website: honeypotSchema,
+});
+
+export type WaitlistInput = z.infer<typeof waitlistSchema>;
+
+/**
+ * Runs the zod schema and, for the waitlist form only, the extra check zod
+ * can't express on its own: `dealId` must resolve to a real entry in
+ * `content/deals.ts`. Returns a flat `FormErrors` map keyed by field name.
+ */
+export function parseWaitlist(body: unknown): { ok: true; data: WaitlistInput } | { ok: false; errors: FormErrors } {
+  const parsed = waitlistSchema.safeParse(body);
+  if (!parsed.success) {
+    return { ok: false, errors: zodErrorsToFieldErrors(parsed.error) };
+  }
+  if (!dealBySlug(parsed.data.dealId)) {
+    return { ok: false, errors: { dealId: "invalid_deal" } };
+  }
+  return { ok: true, data: parsed.data };
+}
+
+export function parseConsultation(
+  body: unknown,
+): { ok: true; data: ConsultationInput } | { ok: false; errors: FormErrors } {
+  const parsed = consultationSchema.safeParse(body);
+  if (!parsed.success) {
+    return { ok: false, errors: zodErrorsToFieldErrors(parsed.error) };
+  }
+  return { ok: true, data: parsed.data };
+}
+
+function zodErrorsToFieldErrors(error: z.ZodError): FormErrors {
+  const errors: FormErrors = {};
+  for (const issue of error.issues) {
+    const field = String(issue.path[0] ?? "_form");
+    if (errors[field]) continue; // first error per field is enough
+    errors[field] = codeForIssue(issue, field);
+  }
+  return errors;
+}
+
+function codeForIssue(issue: z.core.$ZodIssue, field: string): FormErrorCode {
+  if (field === "email") return "invalid_email";
+  if (field === "phone") return "invalid_phone";
+  if (field === "goal" || field === "equityBand") return "invalid_enum";
+  if (issue.code === "too_big") return "too_long";
+  if (issue.code === "invalid_type" && "input" in issue && (issue.input === undefined || issue.input === "")) {
+    return "required";
+  }
+  return "required";
+}
+
+/** True when the honeypot field was filled in — i.e. this is very likely a bot. */
+export function honeypotTripped(website: string | undefined): boolean {
+  return typeof website === "string" && website.length > 0;
+}
+
+// ---------------------------------------------------------------------------
+// Rate limiting — best-effort, in-memory, single-instance only
+// ---------------------------------------------------------------------------
+
+/**
+ * Deliberately not backed by a KV store (Upstash/Vercel KV etc.) — the task
+ * says skip that infra if it isn't already there, and it isn't. This `Map`
+ * lives in one serverless function instance's memory: it resets on cold
+ * start and does NOT share state across concurrent instances or regions, so
+ * a determined abuser spread across several invocations will not be caught.
+ * It only needs to be cheap insurance against a single bot hammering one
+ * warm instance — real spam defense is BotID + the honeypot above. If this
+ * ever needs to be robust, swap in Vercel KV / Upstash Redis with the same
+ * function signature.
+ */
+const hits = new Map<string, number[]>();
+
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const RATE_LIMIT_MAX = 5; // 5 submissions per window per (ip, route)
+
+export function isRateLimited(key: string): boolean {
+  const now = Date.now();
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+  const timestamps = (hits.get(key) ?? []).filter((t) => t > windowStart);
+
+  if (timestamps.length >= RATE_LIMIT_MAX) {
+    hits.set(key, timestamps);
+    return true;
+  }
+
+  timestamps.push(now);
+  hits.set(key, timestamps);
+
+  // Opportunistic cleanup so the Map doesn't grow unbounded over the life of
+  // a warm instance.
+  if (hits.size > 5000) {
+    for (const [k, v] of hits) {
+      const fresh = v.filter((t) => t > windowStart);
+      if (fresh.length === 0) hits.delete(k);
+      else hits.set(k, fresh);
+    }
+  }
+
+  return false;
+}
+
+/** Best-effort client identifier from headers Vercel sets at the edge. */
+export function clientKey(request: Request, route: string): string {
+  const ip =
+    request.headers.get("x-real-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    "unknown";
+  return `${route}:${ip}`;
+}
+
+// ---------------------------------------------------------------------------
+// "Never silently lose a lead" fallback logging
+// ---------------------------------------------------------------------------
+
+/**
+ * Called when the Brevo call itself failed (not a validation failure — the
+ * visitor already passed validation and deserves a success response). Logs
+ * the full payload with a distinctive, greppable prefix so it's findable in
+ * Vercel's log drain / `vercel logs` even without structured logging set up.
+ *
+ * v1 is deliberately just this. The natural next step is a hook right here
+ * that also POSTs to Slack/Sentry/an on-call webhook — not built, because
+ * this repo has no such integration to point it at yet. Whoever wires that
+ * up only needs to add a call at the end of this function.
+ */
+export function logLeadFallback(params: {
+  route: "consultation" | "waitlist";
+  lang: Lang;
+  payload: Record<string, unknown>;
+  brevoStatus: number;
+  brevoBody: unknown;
+}): void {
+  // eslint-disable-next-line no-console
+  console.error(
+    "[LEAD-FALLBACK]",
+    JSON.stringify({
+      route: params.route,
+      lang: params.lang,
+      at: new Date().toISOString(),
+      payload: params.payload,
+      brevoStatus: params.brevoStatus,
+      brevoBody: params.brevoBody,
+    }),
+  );
+  // TODO(alerting): page/notify someone here (Slack webhook, Sentry
+  // captureMessage, etc.) so a Brevo outage gets noticed same-day instead of
+  // being discovered by grepping logs after a lead complains they never
+  // heard back.
+}

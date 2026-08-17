@@ -1,0 +1,55 @@
+/**
+ * Every user-facing string in the announcement bar, sticky nav and footer.
+ *
+ * Typed as a plain shape (not `Record<Lang, string>` per field) so that
+ * `content/chrome/de.ts` / `content/chrome/en.ts` each declare
+ * `satisfies ChromeContent` — a missing German string becomes a compile
+ * error, not a runtime blank.
+ */
+
+export type ChromeContent = {
+  announcement: {
+    /** The scrolling/static headline in the black announcement bar. */
+    text: string;
+    /** Label for the link next to it (e.g. "See the report"). */
+    ctaLabel: string;
+  };
+
+  nav: {
+    /** "Deals 🔥" nav item that opens the CSS-only dropdown. */
+    dealsLabel: string;
+    dropdownHeading: string;
+    dropdownSeeAll: string;
+    howItWorks: string;
+    trackRecord: string;
+    contact: string;
+    clientLogin: string;
+    bookConsultation: string;
+    /** Alt text for the logo image in the nav. */
+    logoAlt: string;
+  };
+
+  footer: {
+    logoAlt: string;
+    tagline: string;
+    companyHeading: string;
+    companyLinks: { label: string; href: string }[];
+    resourcesHeading: string;
+    resourcesLinks: { label: string; href: string }[];
+    legalHeading: string;
+    impressum: string;
+    datenschutz: string;
+    agb: string;
+    copyright: string;
+    badgeGdpr: string;
+    badgeSsl: string;
+    badgeLocation: string;
+    /** "All figures are examples and do not constitute guaranteed returns…" */
+    disclaimer: string;
+  };
+
+  langSwitch: {
+    de: string;
+    en: string;
+  };
+};
