@@ -31,7 +31,6 @@ export type DealPageContent = {
     body: string;
     ctaJoin: string;
     ctaCall: string;
-    callHref: string;
     /** Honest replacement for the mock's `Math.random()` "last sign-up N
      * minutes ago" line. No count, real or fake — see report. */
     listNote: string;

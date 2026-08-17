@@ -59,6 +59,16 @@ The **one** deliberate exception is the Person A / Person B tax comparison on
 Home, which keeps exact numbers because it is a worked illustration, captioned
 "Illustrative example, not tax advice" in both locales.
 
+### Booking links
+
+Every "book a call" CTA on the site points at **Gagan's Calendly**, defined once
+in `lib/links.ts` as `BOOKING_URL`. Change the slug there and every CTA in both
+locales follows. Use `components/ui/CtaLink` for any new CTA — it renders a real
+`<a>` (so it works without JS) styled to match the design system's Button, and
+adds `target="_blank" rel="noopener noreferrer"` to external hrefs
+automatically. Do **not** use `ds/Button` for navigation: it renders a
+`<button>`, which is how Home's hero CTA originally shipped as a dead control.
+
 ### Publishing a new deal
 
 Add an entry to `DEALS` in `content/deals.ts`. `status` and `dealOfTheWeek`
@@ -70,6 +80,11 @@ alone decide where it appears:
 - `releaseAt` — an ISO instant **with an explicit offset** (`+02:00`). The
   countdown and the timeline dates derive from it. Never a bare date.
 - `image: null` renders the design's placeholder frame, not a broken image.
+
+There is currently **one** deal in the list, on purpose: there is one deal page,
+so extra entries showed up in the nav dropdown as separate links that all
+resolved to the same property. Add a second entry only when there is somewhere
+distinct for it to lead.
 
 ---
 
@@ -164,6 +179,13 @@ which Brevo lists, DOI templates and attributes still need creating.
       is an open ask — the current file has no alpha, which is why the footer
       sits it on a white chip.
 - [ ] **Confirm the Instagram reel** `DRAaHNoDK_u` is the intended one.
+- [ ] **Forms capture nothing yet.** Without `BREVO_API_KEY` and the list/
+      template IDs, a submission validates, returns success, and is only written
+      to the log as `[LEAD-FALLBACK]`. **No lead reaches Brevo until those env
+      vars are set.** This is the single biggest thing still not working.
+- [ ] **BotID only classifies on Vercel.** Off-platform it fails open by design
+      (see `isBotRequest()`), so locally the honeypot and zod are the only spam
+      defences.
 - [ ] **Vercel project**: `vercel link`, set env vars, deploy a preview, get
       sign-off.
 - [ ] **Not yet verified**: the in-browser hydration-warning check and the

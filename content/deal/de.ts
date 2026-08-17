@@ -23,7 +23,6 @@ export const de = {
     body: "Verkaufsstart in wenigen Tagen. Die Warteliste sieht das Objekt zuerst und kann zuerst reservieren.",
     ctaJoin: "Zur Warteliste anmelden",
     ctaCall: "Direkt anrufen",
-    callHref: "tel:+4915112345678",
     listNote: "So funktioniert die Warteliste: Unterlagen zuerst, Reservierung 48 Stunden vor Veröffentlichung.",
     countdownEyebrow: "Reservierung öffnet in",
     countdownFooter: "Die Warteliste erhält 48 Stunden Vorsprung.",

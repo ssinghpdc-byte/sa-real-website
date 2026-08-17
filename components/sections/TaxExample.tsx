@@ -1,4 +1,5 @@
-import { Button } from "@/components/ds";
+import { CtaLink } from "@/components/ui/CtaLink";
+import { BOOKING_URL } from "@/lib/links";
 import type { HomeContent } from "@/content/home";
 
 const rowStyle = { display: "grid", gridTemplateColumns: "1fr auto", gap: 16, padding: "16px 0", borderTop: "1px solid var(--hairline)" } as const;
@@ -80,7 +81,9 @@ export function TaxExample({ t }: { t: HomeContent["taxExample"] }) {
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 32, flexWrap: "wrap", marginTop: 40 }}>
         <p style={{ fontSize: 24, lineHeight: 1.3, margin: 0, maxWidth: "34ch" }}>{t.closingLine}</p>
-        <Button variant="primary">{t.ctaLabel}</Button>
+        <CtaLink href={BOOKING_URL} variant="primary">
+          {t.ctaLabel}
+        </CtaLink>
       </div>
       <p style={{ fontSize: 14, lineHeight: 1.4, color: "var(--slate)", margin: "24px 0 0", maxWidth: "70ch" }}>{t.disclaimer}</p>
     </section>

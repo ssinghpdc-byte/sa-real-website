@@ -5,7 +5,7 @@ export const en = {
   announcement: {
     // A band, not an exact figure — this string ships in every page's HTML.
     text: "New Leipzig portfolio — 14 units, 4 – 5% net yield",
-    ctaLabel: "See the report",
+    ctaLabel: "See the deal",
   },
 
   nav: {
@@ -24,16 +24,18 @@ export const en = {
     logoAlt: "Sandeep Real Estate",
     tagline: "Long-term wealth through safe, tax-optimised German real estate.",
     companyHeading: "Company",
+    // Every href here must resolve. "/..." is locale-prefixed by SiteFooter.
+    // The mock's About/Team/Careers pointed at sections that do not exist.
     companyLinks: [
-      { label: "About", href: "#about" },
-      { label: "Team", href: "#team" },
-      { label: "Careers", href: "#careers" },
+      { label: "How it works", href: "/#how" },
+      { label: "Track record", href: "/#numbers" },
+      { label: "The pathway", href: "/#pathway" },
     ],
     resourcesHeading: "Resources",
     resourcesLinks: [
-      { label: "Insights", href: "#insights" },
-      { label: "Guides", href: "#guides" },
-      { label: "FAQ", href: "#faq" },
+      { label: "Deal of the week", href: "/deal-of-the-week" },
+      { label: "Worked tax example", href: "/#tax-example" },
+      { label: "Client stories", href: "/#testimonials" },
     ],
     legalHeading: "Legal",
     impressum: "Impressum",

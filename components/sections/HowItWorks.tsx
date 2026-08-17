@@ -21,6 +21,10 @@ const ICON_SHIELD = "M12 3l8 4v6c0 4.5-3.2 7.6-8 8.9C7.2 20.6 4 17.5 4 13V7z";
 /** `#how` — three CapabilityCards in a row. */
 export function HowItWorks({ t }: { t: HomeContent["howItWorks"] }) {
   const icons = [ICON_HOUSE, ICON_BARS, ICON_SHIELD];
+  // Structural, not copy — so it lives here beside the icons. Without an href
+  // CapabilityCard falls back to "#", which is how these three link labels
+  // shipped as dead links.
+  const hrefs = ["#tax-example", "#deals", "#pathway"];
 
   return (
     <section className="sre-sec" id="how" style={{ maxWidth: 1280, margin: "0 auto", padding: "120px 40px" }}>
@@ -32,7 +36,7 @@ export function HowItWorks({ t }: { t: HomeContent["howItWorks"] }) {
       </h2>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 32 }}>
         {t.cards.map((card, i) => (
-          <CapabilityCard key={card.heading} icon={<Icon d={icons[i]} />} heading={card.heading} body={card.body} linkLabel={card.linkLabel} />
+          <CapabilityCard key={card.heading} icon={<Icon d={icons[i]} />} heading={card.heading} body={card.body} linkLabel={card.linkLabel} href={hrefs[i]} />
         ))}
       </div>
     </section>

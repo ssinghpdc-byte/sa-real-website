@@ -19,7 +19,6 @@ export const en = {
     body: "Goes on sale in a few days. The waiting list views it first and reserves it first.",
     ctaJoin: "Join the waiting list",
     ctaCall: "Call us directly",
-    callHref: "tel:+4915112345678",
     listNote: "How the list works: documents first, a 48-hour reservation window before it goes public.",
     countdownEyebrow: "Reservation opens in",
     countdownFooter: "Waiting list gets 48 hours first.",

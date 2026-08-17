@@ -73,7 +73,10 @@ export async function POST(request: Request) {
     email: data.email,
     listId,
     templateId,
-    redirectionUrl: `${siteUrl}/${data.lang}/deal-of-the-week?joined=1`,
+    // `/danke`, not `/deal-of-the-week?joined=1`: nothing reads that query
+    // param, so confirming the email dropped the visitor back onto an empty
+    // form with no acknowledgement that it had worked.
+    redirectionUrl: `${siteUrl}/${data.lang}/danke`,
     attributes: {
       FIRSTNAME: data.firstName,
       LASTNAME: data.lastName,

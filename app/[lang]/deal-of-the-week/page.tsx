@@ -4,7 +4,8 @@ import type { CSSProperties } from "react";
 
 import { Card, DarkFeatureBand } from "@/components/ds";
 import { Countdown } from "@/components/deal/Countdown";
-import { HeroCta } from "@/components/deal/HeroCta";
+import { CtaLink } from "@/components/ui/CtaLink";
+import { BOOKING_URL } from "@/lib/links";
 import { WaitlistForm } from "@/components/deal/WaitlistForm";
 import { dealOfTheWeek } from "@/content/deals";
 import { dealPageContent } from "@/content/deal";
@@ -160,12 +161,12 @@ export default async function DealOfTheWeekPage({
           </p>
 
           <div style={{ display: "flex", gap: "20px", alignItems: "center", flexWrap: "wrap", marginBottom: "24px" }}>
-            <HeroCta href="#waitlist" variant="primary" size="lg">
+            <CtaLink href="#waitlist" variant="primary" size="lg">
               {t.hero.ctaJoin}
-            </HeroCta>
-            <HeroCta href={t.hero.callHref} variant="outline">
+            </CtaLink>
+            <CtaLink href={BOOKING_URL} variant="outline">
               {t.hero.ctaCall}
-            </HeroCta>
+            </CtaLink>
           </div>
 
           {/* Honest replacement for the mock's Math.random() "last sign-up N

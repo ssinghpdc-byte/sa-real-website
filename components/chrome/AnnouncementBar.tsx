@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { Lang } from "@/lib/i18n";
+import { href } from "@/lib/i18n";
 import { chromeContent } from "@/content/chrome";
 
 /** Black bar above the nav. Ported verbatim (colours, sizes, padding) from
@@ -23,12 +25,14 @@ export function AnnouncementBar({ lang }: { lang: Lang }) {
       }}
     >
       <span>{t.text}</span>
-      <a
-        href="#insights"
+      {/* The mock pointed this at #insights — a section that does not exist.
+          The bar announces the current deal, so it links to the deal page. */}
+      <Link
+        href={href(lang, "/deal-of-the-week")}
         style={{ color: "#ffffff", textDecoration: "underline", textUnderlineOffset: "3px" }}
       >
         {t.ctaLabel}
-      </a>
+      </Link>
     </div>
   );
 }

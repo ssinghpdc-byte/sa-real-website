@@ -4,6 +4,7 @@ import type { Lang } from "@/lib/i18n";
 import { href } from "@/lib/i18n";
 import { chromeContent } from "@/content/chrome";
 import { navDeals } from "@/content/deals";
+import { BOOKING_URL, EXTERNAL_LINK_PROPS } from "@/lib/links";
 import { LangSwitcher } from "./LangSwitcher";
 
 /**
@@ -16,6 +17,9 @@ export function SiteNav({ lang }: { lang: Lang }) {
   const t = chromeContent(lang);
   const deals = navDeals();
   const dealOfTheWeekHref = href(lang, "/deal-of-the-week");
+  // Section anchors are on Home, so they must be absolute — a bare "#how" in
+  // the nav does nothing on /deal-of-the-week or a legal page.
+  const homeHref = href(lang, "/");
 
   return (
     <div
@@ -128,24 +132,25 @@ export function SiteNav({ lang }: { lang: Lang }) {
               </div>
             </div>
           </div>
-          <a href="#how" style={{ color: "var(--ink,#212121)", textDecoration: "none" }}>
+          <Link href={`${homeHref}#how`} style={{ color: "var(--ink,#212121)", textDecoration: "none" }}>
             {t.nav.howItWorks}
-          </a>
-          <a href="#numbers" style={{ color: "var(--ink,#212121)", textDecoration: "none" }}>
+          </Link>
+          <Link href={`${homeHref}#numbers`} style={{ color: "var(--ink,#212121)", textDecoration: "none" }}>
             {t.nav.trackRecord}
-          </a>
-          <a href="#contact" style={{ color: "var(--ink,#212121)", textDecoration: "none" }}>
+          </Link>
+          <Link href={`${homeHref}#contact`} style={{ color: "var(--ink,#212121)", textDecoration: "none" }}>
             {t.nav.contact}
-          </a>
+          </Link>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
           <LangSwitcher lang={lang} labels={t.langSwitch} />
-          <a href="#login" style={{ fontSize: 16, color: "var(--ink,#212121)", textDecoration: "none" }}>
-            {t.nav.clientLogin}
-          </a>
-          <Link
-            href="#contact"
+          {/* The mock's "Client login" link pointed at #login, a section that
+              does not exist — there is no client area. Removed rather than
+              left as a link that goes nowhere. */}
+          <a
+            href={BOOKING_URL}
+            {...EXTERNAL_LINK_PROPS}
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -162,7 +167,7 @@ export function SiteNav({ lang }: { lang: Lang }) {
             }}
           >
             {t.nav.bookConsultation}
-          </Link>
+          </a>
         </div>
       </nav>
     </div>

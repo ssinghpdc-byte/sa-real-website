@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Button } from "@/components/ds";
+import { CtaLink } from "@/components/ui/CtaLink";
+import { BOOKING_URL } from "@/lib/links";
 import type { HomeContent } from "@/content/home";
 
 /** Home hero: `<header class="sre-hero sre-split">`, ported 1:1 from Home.dc.html. */
@@ -59,10 +60,14 @@ export function Hero({ t }: { t: HomeContent["hero"] }) {
         </p>
 
         <div style={{ display: "flex", gap: 20, alignItems: "center", flexWrap: "wrap" }}>
-          <Button variant="primary" size="lg">
+          {/* Books the call directly on Calendly — these were bare <Button>
+              elements with no href, so clicking them did nothing. */}
+          <CtaLink href={BOOKING_URL} variant="primary" size="lg">
             {t.ctaPrimary}
-          </Button>
-          <Button variant="outline">{t.ctaSecondary}</Button>
+          </CtaLink>
+          <CtaLink href="#how" variant="outline">
+            {t.ctaSecondary}
+          </CtaLink>
         </div>
       </div>
 

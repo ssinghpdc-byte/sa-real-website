@@ -74,42 +74,11 @@ export const DEALS: Deal[] = [
     },
     releaseAt: "2026-08-24T18:00:00+02:00",
   },
-  {
-    slug: "berlin-neukoelln-neubau",
-    status: "live",
-    city: { de: "Berlin", en: "Berlin" },
-    district: { de: "Berlin · Neukölln", en: "Berlin · Neukölln" },
-    title: {
-      de: "Neubau-Apartmenthaus",
-      en: "New-build studio block",
-    },
-    priceBand: "€300k – €400k",
-    sizeBand: "64 – 82 m²",
-    yieldBand: "3,5 – 4%",
-    image: "/assets/property-bathroom.jpg",
-    imageAlt: {
-      de: "Saniertes Badezimmer",
-      en: "Renovated bathroom",
-    },
-  },
-  {
-    slug: "koeln-ehrenfeld-eckhaus",
-    status: "preview",
-    city: { de: "Köln", en: "Köln" },
-    district: { de: "Köln · Ehrenfeld", en: "Köln · Ehrenfeld" },
-    title: {
-      de: "Eckhaus, 6 Einheiten",
-      en: "Corner house, 6 units",
-    },
-    priceBand: "€300k – €350k",
-    sizeBand: "58 – 74 m²",
-    yieldBand: "4 – 4,5%",
-    image: null,
-    imageAlt: {
-      de: "Foto folgt",
-      en: "Photography to follow",
-    },
-  },
+  // Only the deal that actually has a page lives here. The design mock listed
+  // three, but there is one deal page, so the other two rendered in the nav
+  // dropdown as separate entries that all resolved to this same deal — three
+  // links promising three properties and delivering one. Add a second entry
+  // here only once there is somewhere distinct for it to lead.
 ];
 
 /** Deals the nav dropdown lists — anything a visitor can act on today. */

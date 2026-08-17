@@ -77,7 +77,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             <ul style={columnListStyle}>
               {t.companyLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} style={columnLinkStyle}>
+                  <a href={link.href.startsWith("/") ? href(lang, link.href) : link.href} style={columnLinkStyle}>
                     {link.label}
                   </a>
                 </li>
@@ -90,7 +90,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             <ul style={columnListStyle}>
               {t.resourcesLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} style={columnLinkStyle}>
+                  <a href={link.href.startsWith("/") ? href(lang, link.href) : link.href} style={columnLinkStyle}>
                     {link.label}
                   </a>
                 </li>

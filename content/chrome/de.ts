@@ -9,7 +9,7 @@ export const de = {
   announcement: {
     // Eine Bandbreite, keine exakte Zahl — dieser String steht im HTML jeder Seite.
     text: "Neues Leipzig-Portfolio — 14 Einheiten, 4 – 5 % Nettorendite",
-    ctaLabel: "Zum Bericht",
+    ctaLabel: "Zum Angebot",
   },
 
   nav: {
@@ -29,16 +29,19 @@ export const de = {
     tagline:
       "Langfristiger Vermögensaufbau durch sichere, steueroptimierte Immobilien in Deutschland.",
     companyHeading: "Unternehmen",
+    // Jeder href hier muss auch ankommen. "/..." wird von SiteFooter mit der
+    // Sprache versehen. Über uns / Team / Karriere zeigten im Mock auf
+    // Abschnitte, die es nicht gibt.
     companyLinks: [
-      { label: "Über uns", href: "#about" },
-      { label: "Team", href: "#team" },
-      { label: "Karriere", href: "#careers" },
+      { label: "So funktioniert's", href: "/#how" },
+      { label: "Erfolgsbilanz", href: "/#numbers" },
+      { label: "Der Ablauf", href: "/#pathway" },
     ],
     resourcesHeading: "Ressourcen",
     resourcesLinks: [
-      { label: "Einblicke", href: "#insights" },
-      { label: "Leitfäden", href: "#guides" },
-      { label: "Häufige Fragen", href: "#faq" },
+      { label: "Angebot der Woche", href: "/deal-of-the-week" },
+      { label: "Steuerbeispiel", href: "/#tax-example" },
+      { label: "Kundenstimmen", href: "/#testimonials" },
     ],
     legalHeading: "Rechtliches",
     impressum: "Impressum",
