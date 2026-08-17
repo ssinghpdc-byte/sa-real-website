@@ -7,7 +7,8 @@ import type { ChromeContent } from "./types";
  */
 export const de = {
   announcement: {
-    text: "Neues Leipzig-Portfolio — 14 Einheiten, 4,8 % Nettorendite",
+    // Eine Bandbreite, keine exakte Zahl — dieser String steht im HTML jeder Seite.
+    text: "Neues Leipzig-Portfolio — 14 Einheiten, 4 – 5 % Nettorendite",
     ctaLabel: "Zum Bericht",
   },
 

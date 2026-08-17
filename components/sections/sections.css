@@ -1,0 +1,33 @@
+/* Section-local CSS. Same pattern as components/chrome/chrome.css: a plain
+   stylesheet import for the one thing inline styles can't do — :hover.
+
+   `.sre-pathway-step` ports the mock's `style-hover="…"` attribute (a
+   dc-runtime-only affordance with no HTML equivalent) to a real CSS rule,
+   without promoting the Pathway section to a client component. */
+
+.sre-pathway-step {
+  background: linear-gradient(135deg, #eeece7 0%, #ffffff 70%);
+  transition: background 240ms ease;
+}
+
+.sre-pathway-step:hover {
+  background: linear-gradient(135deg, #e6e3dc 0%, #ffffff 78%);
+}
+
+/* Responsive rules ported verbatim from the mock's inline <style> block
+   (Home.dc.html <helmet>). `.sre-split` / `.sre-sec` / `.sre-hero` are
+   applied as classNames on the relevant section wrappers below. */
+@media (max-width: 1024px) {
+  .sre-split {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .sre-sec {
+    padding: 64px 0 !important;
+  }
+  .sre-hero {
+    padding: 56px 0 40px !important;
+  }
+}

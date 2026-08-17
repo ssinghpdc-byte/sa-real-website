@@ -23,10 +23,10 @@
  * See `plans/sa-website-nextjs-vercel-port.md` → "Forms → Brevo".
  */
 
-import { checkBotId } from "botid/server";
 import { NextResponse } from "next/server";
 import { sendDoiContact } from "@/lib/brevo";
 import {
+  isBotRequest,
   clientKey,
   honeypotTripped,
   isRateLimited,
@@ -43,8 +43,7 @@ const GOAL_ATTRIBUTE: Record<string, string> = {
 };
 
 export async function POST(request: Request) {
-  const verification = await checkBotId();
-  if (verification.isBot) {
+  if (await isBotRequest()) {
     return NextResponse.json({ ok: false, errors: { _form: "bot_detected" } }, { status: 403 });
   }
 

@@ -1,0 +1,247 @@
+import type { HomeContent } from "./types";
+
+/**
+ * German copy — formal Sie-form, real-estate-investment-marketing register.
+ * ~99% of leads arrive from German-language Instagram ads, so this is the
+ * primary version, not a translation of the English mock.
+ *
+ * Strings flagged "REVIEW:" in a trailing comment are ones a native speaker
+ * should sanity-check before launch (see the report for the full list).
+ */
+export const de = {
+  hero: {
+    eyebrow: "Über 20.000 Investoren und Fachkräfte folgen uns",
+    heading: "Strukturierte Immobilieninvestments in Deutschland",
+    subheading: "Für internationale Fachkräfte",
+    body: "Wir helfen Expats und internationalen Fachkräften, durch steuerlich durchdachte, strukturierte Immobilieninvestments langfristig Vermögen aufzubauen — auf dem deutschen Markt.",
+    ctaPrimary: "Kostenloses Strategiegespräch vereinbaren",
+    ctaSecondary: "Mehr erfahren",
+    portraitAlt: "Sandeep, lizenzierter Immobilienmakler",
+    verifiedTitle: "Verifizierter Experte",
+    verifiedSubtitle: "Lizenzierter Immobilienmakler",
+  },
+
+  statsRow: {
+    transactionVolume: { label: "Transaktionsvolumen", value: "20 Mio. €+" },
+    investors: { label: "Investoren & Fachkräfte", value: "20.000+" },
+    partners: { label: "Bank- & Bauträgerpartner", value: "50+" },
+    guided: { label: "Vollständig begleitet", value: "100 %" },
+  },
+
+  trust: {
+    caption: "Vertraut von Käufern, die aus diesen Unternehmen zu uns kommen",
+    logos: ["SAP", "Siemens", "Allianz", "BMW", "Zalando"],
+  },
+
+  reel: {
+    eyebrow: "Einführung",
+    heading: "Zwei Minuten dazu, wie wir arbeiten.",
+    body: "Sandeep erklärt den Ablauf, die Zahlen, auf die wir bestehen, und für wen das hier nicht geeignet ist.",
+    embedTitle: "Vorstellungs-Reel von Sandeep Real Estate",
+    embedLabel: "Instagram-Reel",
+    embedNotice:
+      "Beim Laden dieses Reels stellt Ihr Browser eine Verbindung zu Instagram (Meta Platforms Ireland Ltd.) her, wodurch Daten an Meta übertragen werden können.",
+    embedButtonLabel: "Reel laden",
+    embedProvider: "Meta Platforms Ireland Ltd.",
+    embedPrivacyLabel: "Datenschutz",
+  },
+
+  howItWorks: {
+    eyebrow: "So funktioniert's",
+    heading: "Drei Dinge, die wir klären, bevor Sie irgendetwas unterschreiben.",
+    cards: [
+      {
+        heading: "Steuerliche Modellierung vor dem Kauf",
+        body: "AfA-Abschreibung und Grunderwerbsteuer werden konkret auf Ihr Einkommen gerechnet.",
+        linkLabel: "Zur Methode",
+      },
+      {
+        heading: "Renditen immer netto ausgewiesen",
+        body: "Jede Zahl versteht sich nach Nebenkosten und Verwaltung.",
+        linkLabel: "Wie wir die Rendite berechnen",
+      },
+      {
+        heading: "Bis zum Notartermin begleitet",
+        body: "Finanzierung, Vertragsprüfung und Notartermin — wir übernehmen das, auf Deutsch.",
+        linkLabel: "Was wir übernehmen",
+      },
+    ],
+  },
+
+  trackRecord: {
+    eyebrow: "Erfolgsbilanz",
+    heading: "Zahlen, für die wir schriftlich einstehen.",
+    stats: [
+      { label: "Durchschnittliche Nettorendite", value: "4,6 %", sublabel: "Über alle Fertigstellungen 2026" },
+      { label: "Median bis zum Notartermin", value: "21 Tage", sublabel: "Ab dem ersten Gespräch" },
+      { label: "Beratene Käufer", value: "340+", sublabel: "Seit 2019" },
+      { label: "Durchschnittliche AfA-Ersparnis", value: "3.100 €", sublabel: "Pro Jahr, pro Einheit" },
+    ],
+  },
+
+  pathway: {
+    eyebrow: "Der Prozess",
+    heading: "The Expat Property Pathway™",
+    intro:
+      "Ein durchgängiges, bewährtes System für Expats, die in deutsche Immobilien investieren — von der Strategie bis zum Eigentum.",
+    steps: [
+      {
+        heading: "Strategie & Klarheit über die Investition",
+        body: "Jedes Investment beginnt mit Klarheit. Wir definieren Ihre persönlichen Ziele, Ihren Zeithorizont, Ihr Budget und Ihr Risikoprofil, abgestimmt auf den deutschen Markt. Keine emotionalen Entscheidungen, nur Struktur.",
+      },
+      {
+        heading: "Finanzierung & Banken-Netzwerk",
+        body: "Der deutsche Immobilienmarkt läuft über Banken. Wir bringen Sie mit Banken zusammen, die Erfahrung mit Expats haben, strukturieren die Finanzierung für internationales Einkommen und prüfen die Machbarkeit frühzeitig.",
+      },
+      {
+        heading: "Immobiliensuche über unser bundesweites Netzwerk",
+        body: "Zugang zu Investmentmöglichkeiten am und abseits des freien Marktes über unser Bauträger- und Maklernetzwerk in ganz Deutschland. Sie suchen nicht allein, sondern nutzen ein bestehendes Ökosystem.",
+      },
+      {
+        heading: "Due Diligence, Zahlen & Risikotransparenz",
+        body: "Kein Kauf ins Blaue hinein. Jede Entscheidung muss auf dem Papier funktionieren — klare Kosten- und Cashflow-Übersicht, Marktbewertung und offen erklärte Risikofaktoren.",
+      },
+      {
+        heading: "Notartermin & Abwicklung",
+        body: "Deutschland ist ein notargeführter Markt. Wir übernehmen Vorbereitung, Koordination und die verständliche Erklärung des Kaufprozesses — keine Verwirrung, keine Überraschungen, volle Transparenz.",
+      },
+      {
+        heading: "After-Sales, Übergabe & Vermietung",
+        body: "Mit dem Notartermin endet die Reise nicht. Wir begleiten Sie bei Übergabe, Mietersuche und den nächsten Schritten. Der Kauf ist der Anfang, nicht das Ende.",
+      },
+    ],
+    photoAlt: "Sanierte Wohnung in Leipzig",
+    yearsLabel: "Jahre Erfahrung in der Immobilienbranche",
+    yearsValue: "12",
+  },
+
+  dealBand: {
+    eyebrow: "Angebot der Woche",
+    heading: "Jede Woche ein Objekt, zuerst für die Warteliste.",
+    bodyPrefix: "Diese Woche:",
+    bodyMiddle: "ab",
+    ctaLabel: "Zum Angebot der Woche",
+    lockedRows: [
+      { label: "Monatsmiete" },
+      { label: "Steuerersparnis p.a." },
+      { label: "Exakter Kaufpreis" },
+    ],
+    lockedCaption: "Vollständige Zahlen im Erstgespräch",
+  },
+
+  taxExample: {
+    eyebrow: "Rechenbeispiel",
+    heading: "Zwei Personen, gleiches Gehalt. Eine zahlt deutlich weniger Steuern.",
+    personA: {
+      label: "Person A · ohne Immobilie",
+      salaryLabel: "Gehalt",
+      salaryValue: "80.000 €",
+      propertyLabel: "Immobilie",
+      propertyValue: "Keine",
+      deductionsLabel: "Abschreibungen",
+      deductionsValue: "0 €",
+      taxPaidLabel: "Gezahlte Steuer",
+      taxPaidValue: "32.000 €",
+      taxSavedLabel: "Steuer gespart",
+      taxSavedValue: "0 €",
+    },
+    personB: {
+      label: "Person B · eine Anlagewohnung",
+      salaryLabel: "Gehalt",
+      salaryValue: "80.000 €",
+      propertyLabel: "Immobilie",
+      propertyValue: "Wohnung, 350.000 €",
+      deductionsLabel: "Abschreibungen",
+      deductionsValue: "18.000 €",
+      taxPaidLabel: "Gezahlte Steuer",
+      taxPaidValue: "14.000 €",
+      taxSavedLabel: "Steuer gespart",
+      taxSavedValue: "18.000 €",
+      taxSavedNote: "plus der Wertzuwachs der Immobilie",
+    },
+    closingLine: "Das sind 1.500 € im Monat — allein durch den Besitz einer Anlageimmobilie.",
+    ctaLabel: "Für mein Einkommen durchrechnen lassen",
+    disclaimer:
+      "Illustratives Beispiel, keine Steuerberatung. Ihre tatsächlichen Zahlen hängen von Einkommen, Steuerklasse und der jeweiligen Immobilie ab.",
+  },
+
+  testimonials: {
+    eyebrow: "Kundenstimmen",
+    heading: "Was Käufer nach dem Notartermin sagen.",
+    items: [
+      {
+        initial: "D",
+        name: "Debarshi",
+        heading: "Großes Verständnis und Transparenz",
+        quote:
+          "Ich möchte mich hiermit bei Sandeep und seinem Team für alles bedanken. Sie haben für uns den gesamten Prozess reibungslos gestaltet — von der Objektauswahl über die Besichtigung, die Finanzierung bis zum Notartermin und allen weiteren behördlichen Schritten. Das Beste daran ist ihre Transparenz und ihr Verständnis. Sandeep ist einer der wenigen, denen das Wohl der Kunden wichtiger ist als der eigene Gewinn. Alle Achtung vor seiner Arbeit. Ich wünsche ihm weiterhin viel Erfolg — und auf viele weitere gemeinsame Wohnungen.",
+        imageAlt: "Kunden mit dem Team von Sandeep Real Estate in Düsseldorf",
+      },
+      {
+        initial: "K",
+        name: "Khushpreet",
+        heading: "Starke Unterstützung durch das ganze Team",
+        quote:
+          "Schon ab dem ersten Gespräch fühlte sich der gesamte Prozess strukturiert und ruhig an. Sandeep lieferte den strategischen Überblick, während Gagan und das Team für Rückfragen, Unterlagen und Koordination jederzeit erreichbar waren. Jeder Schritt wurde klar erklärt, die Kommunikation war schnell und zuverlässig. Es fühlte sich wirklich wie ein gut organisiertes Team an, das in meinem besten Interesse zusammenarbeitet.",
+        imageAlt: "Kunde beim Notartermin",
+      },
+      {
+        initial: "R",
+        name: "Rajesh & Meena",
+        heading: "Professionelles Team mit Blick fürs Detail",
+        quote:
+          "Am meisten beeindruckt hat mich, wie gut alles im Hintergrund organisiert war. Gagan und das Team haben sich um sämtliche Koordination, Unterlagen und Fragen sehr professionell und geduldig gekümmert, während Sandeep sich auf das große Ganze und die Strategie konzentrierte. Nichts wirkte chaotisch oder unklar. Man merkt, dass diesem Team Transparenz, Vorbereitung und langfristiger Erfolg der Kunden wichtig sind.",
+        imageAlt: "Kunden mit dem Team nach der Unterzeichnung",
+      },
+      {
+        initial: "A",
+        name: "Arun & Nilam",
+        heading: "Professionell, transparent und sehr geduldig",
+        quote:
+          "Der gesamte Prozess wirkte von Anfang an sehr professionell. Jede Frage wurde geduldig beantwortet, auch die einfachen. Ich habe mich zu keinem Zeitpunkt verurteilt oder gedrängt gefühlt. Alles war transparent, von den Zahlen bis zu den Risiken. Man spürt wirklich, dass hier langfristige Beziehungen mehr zählen als schnelle Abschlüsse.",
+        imageAlt: "Kunden mit ihrem Kaufvertrag",
+      },
+      {
+        initial: "B",
+        name: "Berkem",
+        heading: "Fühlt sich an wie ein Partner, nicht wie ein Makler",
+        quote:
+          "Das hier fühlte sich nicht an wie ein Gespräch mit einem Makler, sondern eher wie mit einem Partner, dem meine finanzielle Zukunft tatsächlich am Herzen liegt. Die Beratung war ehrlich, realistisch und auf meine Situation zugeschnitten. Ich kann das jedem nur empfehlen, der in Deutschland richtig investieren möchte — gerade als Ausländer.",
+        imageAlt: "Kunde bei der Schlüsselübergabe nach dem Notartermin",
+      },
+    ],
+  },
+
+  contact: {
+    eyebrow: "Nächster Schritt",
+    heading: "Dreißig Minuten, unverbindlich.",
+    body: "Wir schauen uns Ihr Einkommen, Ihr Eigenkapital an und was sich damit realistisch umsetzen lässt.",
+    firstNameLabel: "Vorname",
+    firstNamePlaceholder: "Alex",
+    lastNameLabel: "Nachname",
+    lastNamePlaceholder: "Meyer",
+    emailLabel: "E-Mail",
+    emailPlaceholder: "sie@unternehmen.de",
+    phoneLabel: "Telefon",
+    phonePlaceholder: "+49 151 23456789",
+    goalLabel: "Ziel",
+    goalOptions: [
+      { value: "rental-income", label: "Mieteinnahmen" },
+      { value: "capital-growth", label: "Wertzuwachs" },
+      { value: "own-use", label: "Eigennutzung" },
+    ],
+    submitLabel: "Beratungsgespräch anfragen",
+    submitPendingLabel: "Wird gesendet …",
+    successTitle: "Anfrage erhalten",
+    successBody: "Vielen Dank. Wir melden uns in Kürze bei Ihnen, um einen Termin zu vereinbaren.",
+    errorTitle: "Da ist etwas schiefgelaufen",
+    errorBody: "Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an info@sa-real.de.",
+    fieldErrors: {
+      required: "Pflichtfeld",
+      invalid_email: "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+      invalid_phone: "Bitte geben Sie eine gültige Telefonnummer ein",
+      invalid_goal: "Bitte wählen Sie eine Option aus",
+      generic: "Bitte überprüfen Sie Ihre Angaben",
+    },
+  },
+} satisfies HomeContent;

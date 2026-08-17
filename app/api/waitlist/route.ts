@@ -24,13 +24,13 @@
  * back to a property through this exact field name.
  */
 
-import { checkBotId } from "botid/server";
 import { NextResponse } from "next/server";
 import { sendDoiContact } from "@/lib/brevo";
 import {
   EQUITY_BAND_LABELS,
   clientKey,
   honeypotTripped,
+  isBotRequest,
   isRateLimited,
   logLeadFallback,
   parseWaitlist,
@@ -39,8 +39,7 @@ import {
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const verification = await checkBotId();
-  if (verification.isBot) {
+  if (await isBotRequest()) {
     return NextResponse.json({ ok: false, errors: { _form: "bot_detected" } }, { status: 403 });
   }
 

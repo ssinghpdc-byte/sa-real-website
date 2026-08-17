@@ -1,0 +1,236 @@
+import type { HomeContent } from "./types";
+
+/** English copy, carried over from the design mock (bands/testimonials verbatim). */
+export const en = {
+  hero: {
+    eyebrow: "Followed by 20,000+ Investors & Professionals",
+    heading: "Structured Real Estate Investing in Germany",
+    subheading: "For International Professionals",
+    body: "We help expats and international professionals build long-term wealth through tax-aware, structured property investments in the German real estate market.",
+    ctaPrimary: "Book Your Free Strategy Call",
+    ctaSecondary: "Learn More",
+    portraitAlt: "Sandeep, licensed real estate agent",
+    verifiedTitle: "Verified Expert",
+    verifiedSubtitle: "Licensed Real Estate Agent",
+  },
+
+  statsRow: {
+    transactionVolume: { label: "Transaction Volume", value: "€20M+" },
+    investors: { label: "Investors & Professionals", value: "20K+" },
+    partners: { label: "Bank & Developer Partners", value: "50+" },
+    guided: { label: "End-to-End Guided", value: "100%" },
+  },
+
+  trust: {
+    caption: "Trusted by buyers relocating from",
+    logos: ["SAP", "Siemens", "Allianz", "BMW", "Zalando"],
+  },
+
+  reel: {
+    eyebrow: "Introduction",
+    heading: "Two minutes on how we work.",
+    body: "Sandeep explains the process, the numbers we insist on, and who this is not for.",
+    embedTitle: "Sandeep Real Estate introduction reel",
+    embedLabel: "Instagram reel",
+    embedNotice:
+      "Loading this reel connects your browser to Instagram (Meta Platforms Ireland Ltd.), which may transfer data to Meta.",
+    embedButtonLabel: "Load reel",
+    embedProvider: "Meta Platforms Ireland Ltd.",
+    embedPrivacyLabel: "Privacy policy",
+  },
+
+  howItWorks: {
+    eyebrow: "How it works",
+    heading: "Three things we do before you sign anything.",
+    cards: [
+      {
+        heading: "Tax modelling before you buy",
+        body: "AfA depreciation and Grunderwerbsteuer calculated against your income.",
+        linkLabel: "See the method",
+      },
+      {
+        heading: "Yields stated net",
+        body: "Every figure is after Nebenkosten and management.",
+        linkLabel: "How we calculate yield",
+      },
+      {
+        heading: "Through to the notary",
+        body: "Financing, contract review and the Notartermin — handled, in German.",
+        linkLabel: "What we handle",
+      },
+    ],
+  },
+
+  trackRecord: {
+    eyebrow: "Track record",
+    heading: "Numbers we are willing to put in writing.",
+    stats: [
+      { label: "Average net yield", value: "4.6%", sublabel: "Across 2026 completions" },
+      { label: "Median time to notary", value: "21 days", sublabel: "From first call" },
+      { label: "Buyers advised", value: "340+", sublabel: "Since 2019" },
+      { label: "Average AfA saving", value: "€3,100", sublabel: "Per year, per unit" },
+    ],
+  },
+
+  pathway: {
+    eyebrow: "The process",
+    heading: "The Expat Property Pathway™",
+    intro:
+      "A proven end-to-end system for expats investing in German real estate, from strategy to ownership.",
+    steps: [
+      {
+        heading: "Strategy & Investment Clarity",
+        body: "Every investment starts with clarity. We define your personal goals, timeline, budget and risk profile, aligned with the German market. No emotional decisions, only structure.",
+      },
+      {
+        heading: "Financing & Banking Network",
+        body: "German real estate works through banks. We connect you with banks experienced with expats, structure financing for international income, and run early feasibility checks.",
+      },
+      {
+        heading: "Property Sourcing via Nationwide Network",
+        body: "Access on- and off-market investment opportunities through our developer and agent network across Germany. You don't search alone, you leverage an existing ecosystem.",
+      },
+      {
+        heading: "Due Diligence, Numbers & Risk Transparency",
+        body: "No blind buying. Every decision must make sense on paper, clear cost and cash-flow overview, market assessment, and risk factors explained openly and honestly.",
+      },
+      {
+        heading: "Notary & Transaction Execution",
+        body: "Germany is a notary-driven market. We handle preparation, coordination, and clear explanation of the purchase process, no confusion, no surprises, full transparency.",
+      },
+      {
+        heading: "After-Sales, Handover & Rental Setup",
+        body: "The journey doesn't end at the notary. We support you with handover coordination, tenant setup, and next-steps guidance. Ownership is the beginning, not the end.",
+      },
+    ],
+    photoAlt: "Renovated apartment in Leipzig",
+    yearsLabel: "Years of experience in real estate",
+    yearsValue: "12",
+  },
+
+  dealBand: {
+    eyebrow: "Deal of the week",
+    heading: "One building a week, released to the waiting list first.",
+    bodyPrefix: "This week:",
+    bodyMiddle: "from",
+    ctaLabel: "See deal of the week",
+    lockedRows: [{ label: "Monthly rent" }, { label: "Tax saving p.a." }, { label: "Exact purchase price" }],
+    lockedCaption: "Full figures in your first call",
+  },
+
+  taxExample: {
+    eyebrow: "Worked example",
+    heading: "Two people, same salary. One pays far less tax.",
+    personA: {
+      label: "Person A · no property",
+      salaryLabel: "Salary",
+      salaryValue: "€80,000",
+      propertyLabel: "Property",
+      propertyValue: "None",
+      deductionsLabel: "Deductions",
+      deductionsValue: "€0",
+      taxPaidLabel: "Tax paid",
+      taxPaidValue: "€32,000",
+      taxSavedLabel: "Tax saved",
+      taxSavedValue: "€0",
+    },
+    personB: {
+      label: "Person B · one investment flat",
+      salaryLabel: "Salary",
+      salaryValue: "€80,000",
+      propertyLabel: "Property",
+      propertyValue: "€350,000 flat",
+      deductionsLabel: "Deductions",
+      deductionsValue: "€18,000",
+      taxPaidLabel: "Tax paid",
+      taxPaidValue: "€14,000",
+      taxSavedLabel: "Tax saved",
+      taxSavedValue: "€18,000",
+      taxSavedNote: "plus the property gain",
+    },
+    closingLine: "That is €1,500 a month, from owning one investment property.",
+    ctaLabel: "Model this on my income",
+    disclaimer:
+      "Illustrative example, not tax advice. Your figures depend on income, tax band and the property itself.",
+  },
+
+  testimonials: {
+    eyebrow: "Client stories",
+    heading: "What buyers say after the notary.",
+    items: [
+      {
+        initial: "D",
+        name: "Debarshi",
+        heading: "Great understanding & transparency",
+        quote:
+          "Hereby I would like to thank Sandeep and his team for everything. They just made everything smooth for us from property selection, viewing, financing till notary and all other bureaucratic process. And the best part is their transparency and understanding. Sandeep is one of those few guys who concerns more about clients' betterment over his own profit. Hats off to his work. I wish him all the success in his life, and cheers for many more apartments to go with him together.",
+        imageAlt: "Clients with the Sandeep Real Estate team in Düsseldorf",
+      },
+      {
+        initial: "K",
+        name: "Khushpreet",
+        heading: "Strong support from the entire team",
+        quote:
+          "From the very first call, the whole team made the process feel structured and calm. Sandeep provided the strategic overview, while Gagan and the team were always available for follow-ups, documents and coordination. Every step was explained clearly and communication was fast and reliable. It really felt like a well-organized team working together in my best interest.",
+        imageAlt: "Client at the notary appointment",
+      },
+      {
+        initial: "R",
+        name: "Rajesh & Meena",
+        heading: "Professional team that actually cares about details",
+        quote:
+          "What impressed me most was how well everything was handled behind the scenes. Gagan and the team took care of all the coordination, documents and questions in a very professional and patient way, while Sandeep focused on the bigger picture and strategy. Nothing felt chaotic or unclear. You can tell this team values transparency, preparation and long-term client success.",
+        imageAlt: "Clients with the team after signing",
+      },
+      {
+        initial: "A",
+        name: "Arun & Nilam",
+        heading: "Professional, transparent and very patient",
+        quote:
+          "The entire process felt very professional from the first call onwards. Every question was answered patiently, even the basic ones. I never felt judged or pushed. Everything was transparent, from numbers to risks. You really feel that long-term relationships matter more here than quick deals.",
+        imageAlt: "Clients holding their purchase contract",
+      },
+      {
+        initial: "B",
+        name: "Berkem",
+        heading: "Feels like a partner, not a broker",
+        quote:
+          "This didn't feel like talking to a broker, but more like talking to a partner who actually cares about your financial future. The advice was honest, realistic and tailored to my situation. I can genuinely recommend this to anyone who wants to invest in Germany the right way, especially as a foreigner.",
+        imageAlt: "Client receiving the keys after the notary appointment",
+      },
+    ],
+  },
+
+  contact: {
+    eyebrow: "Next step",
+    heading: "Thirty minutes, no obligation.",
+    body: "We look at your income, your equity and what that actually buys.",
+    firstNameLabel: "First name",
+    firstNamePlaceholder: "Alex",
+    lastNameLabel: "Last name",
+    lastNamePlaceholder: "Meyer",
+    emailLabel: "Email",
+    emailPlaceholder: "you@company.com",
+    phoneLabel: "Phone",
+    phonePlaceholder: "+49 151 23456789",
+    goalLabel: "Goal",
+    goalOptions: [
+      { value: "rental-income", label: "Rental income" },
+      { value: "capital-growth", label: "Capital growth" },
+      { value: "own-use", label: "Own use" },
+    ],
+    submitLabel: "Request a consultation",
+    submitPendingLabel: "Sending …",
+    successTitle: "Request received",
+    successBody: "Thank you. We'll be in touch shortly to arrange a time.",
+    errorTitle: "Something went wrong",
+    errorBody: "Please try again, or email us directly at info@sa-real.de.",
+    fieldErrors: {
+      required: "This field is required",
+      invalid_email: "Please enter a valid email address",
+      invalid_phone: "Please enter a valid phone number",
+      invalid_goal: "Please select an option",
+      generic: "Please check your details",
+    },
+  },
+} satisfies HomeContent;

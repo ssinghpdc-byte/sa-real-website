@@ -3,7 +3,8 @@ import type { ChromeContent } from "./types";
 /** English copy, carried over verbatim from the design mock. */
 export const en = {
   announcement: {
-    text: "New Leipzig portfolio — 14 units, 4.8% net yield",
+    // A band, not an exact figure — this string ships in every page's HTML.
+    text: "New Leipzig portfolio — 14 units, 4 – 5% net yield",
     ctaLabel: "See the report",
   },
 

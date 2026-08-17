@@ -58,8 +58,17 @@ const phoneSchema = z
   .max(25)
   .regex(/^[0-9+()\-.\s]+$/);
 
-/** Hidden field that must stay empty. Any non-empty value is a bot. */
-const honeypotSchema = z.string().max(0).optional().or(z.literal(""));
+/**
+ * Hidden field that must stay empty — any non-empty value is a bot.
+ *
+ * Deliberately permissive here rather than `.max(0)`: rejecting it in the
+ * schema returned `400 {website: "too_long"}`, which both made the routes'
+ * silent-success branch dead code and told the bot exactly which field is the
+ * trap. The emptiness check belongs to `honeypotTripped()`, which the routes
+ * consult *after* validation so a tripped honeypot can be answered with an
+ * indistinguishable `200 { ok: true }`.
+ */
+const honeypotSchema = z.string().max(500).optional();
 
 export const GOALS = ["rental-income", "capital-growth", "own-use"] as const;
 export type Goal = (typeof GOALS)[number];
@@ -162,6 +171,39 @@ export function honeypotTripped(website: string | undefined): boolean {
   return typeof website === "string" && website.length > 0;
 }
 
+/**
+ * BotID classification, wrapped so that failing to *classify* is never the same
+ * as failing to *submit*.
+ *
+ * `checkBotId()` throws when it cannot reach Vercel's verification layer — off
+ * the platform (a local `next start`, a self-hosted build, a `curl` in CI) the
+ * `x-vercel-oidc-token` header simply is not there. Called bare, that throw
+ * escapes the route handler and every submission becomes a 500, which would
+ * lose every real lead on the site the moment BotID misbehaves. That is the
+ * exact failure the plan's "a Brevo outage must never silently lose a lead"
+ * rule exists to prevent, so the same reasoning applies here.
+ *
+ * So: fail OPEN and say so loudly. A missed bot costs one junk contact; a
+ * closed door costs real buyers. The honeypot and the zod schema are still in
+ * front of the lead either way, and on Vercel this path never runs.
+ */
+export async function isBotRequest(): Promise<boolean> {
+  try {
+    const { checkBotId } = await import("botid/server");
+    const verification = await checkBotId();
+    return verification.isBot;
+  } catch (error) {
+    console.warn(
+      "[BOTID-UNAVAILABLE] Could not classify request; allowing it through. " +
+        "Expected off-Vercel (local `next start`, CI). If this appears in " +
+        "production, BotID is misconfigured — check withBotId() in " +
+        "next.config.ts and the protect[] list in instrumentation-client.ts.",
+      error instanceof Error ? error.message : error,
+    );
+    return false;
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Rate limiting — best-effort, in-memory, single-instance only
 // ---------------------------------------------------------------------------
@@ -239,7 +281,7 @@ export function logLeadFallback(params: {
   brevoStatus: number;
   brevoBody: unknown;
 }): void {
-  // eslint-disable-next-line no-console
+   
   console.error(
     "[LEAD-FALLBACK]",
     JSON.stringify({
