@@ -1,0 +1,325 @@
+/* ============================================================
+   Sandeep Real Estate Design System — tokens
+   Ported verbatim from the Claude Design project
+   736a4f38-a3bb-4d16-988c-9c0afb2ccfa0 (_ds/…/tokens/*.css).
+   Order: colors -> typography -> spacing -> effects -> base.
+   The Google Fonts @import is deliberately removed — fonts are
+   self-hosted through next/font (see app/layout.tsx).
+   ============================================================ */
+
+:root{
+/* ============================================================
+   RAW PALETTE
+   Flat, editorial, enterprise. White is the default surface;
+   colour arrives through photography, dark product bands, and
+   a single warm editorial accent. Never as decorative fill.
+   ============================================================ */
+
+/* --- anchors: black through ink --- */
+--black:#000000;          /* announcement bar, highest-contrast text */
+--near-black:#17171c;     /* primary CTA, dark footer, deep UI cards */
+--ink:#212121;            /* default body text on light surfaces */
+
+/* --- dark product bands --- */
+--deep-green:#003c33;     /* primary full-width product/capability band */
+--dark-navy:#071829;      /* finance- and security-oriented bands */
+
+/* --- surfaces --- */
+--canvas:#ffffff;         /* dominant page + card surface */
+--soft-stone:#eeece7;     /* warm neutral product/testimonial cards */
+--pale-green:#edfce9;     /* section backdrop behind dark panels */
+--pale-blue:#f1f5ff;      /* editorial CTA surface behind imagery */
+
+/* --- rules & containment --- */
+--hairline:#d9d9dd;       /* standard list rules and section dividers */
+--border-light:#e5e7eb;   /* secondary divider / utility rule */
+--card-border:#f2f2f2;    /* softest card containment line */
+
+/* --- de-emphasised text --- */
+--muted:#93939f;          /* footer links, dates, metadata */
+--slate:#75758a;          /* separators and tertiary text */
+--body-muted:#616161;     /* secondary body copy */
+
+/* --- accents (editorial only, never broad surfaces) --- */
+--action-blue:#1863dc;    /* editorial links, pagination */
+--focus-blue:#4c6ee6;     /* keyboard focus ring */
+--coral:#ff7759;          /* taxonomy chips, warm markers */
+--coral-soft:#ffad9b;     /* pale chip borders, segmented labels */
+--form-focus:#9b60aa;     /* text input focus border */
+--error:#b30000;          /* validation state */
+
+/* --- derived (not in the source system; added for UI completeness) --- */
+--near-black-hover:#2c2c34;   /* primary CTA hover */
+--stone-hover:#e5e2db;        /* stone card hover */
+--deep-green-soft:#0d4f45;    /* raised panel inside a green band */
+--dark-navy-soft:#122942;     /* raised panel inside a navy band */
+--error-wash:#fdecec;         /* error background wash */
+--warning:#8a3a20;            /* warning foreground, coral family */
+--warning-wash:#ffede8;       /* warning background wash */
+
+/* ============================================================
+   SEMANTIC ALIASES
+   Components reference these, never the raw palette above.
+   ============================================================ */
+
+/* --- surfaces --- */
+--surface-page:var(--canvas);
+--surface-canvas:var(--canvas);
+--surface-card:var(--canvas);
+--surface-stone:var(--soft-stone);
+--surface-stone-hover:var(--stone-hover);
+--surface-wash-green:var(--pale-green);
+--surface-wash-blue:var(--pale-blue);
+--surface-inverse:var(--near-black);
+--surface-band-green:var(--deep-green);
+--surface-band-navy:var(--dark-navy);
+--surface-panel-green:var(--deep-green-soft);
+--surface-panel-navy:var(--dark-navy-soft);
+--surface-announcement:var(--black);
+--surface-overlay:rgba(23,23,28,.55);
+
+/* --- translucent whites, for elements sitting on a dark band --- */
+--surface-on-dark-subtle:rgba(255,255,255,.08);  /* hover fill */
+--surface-on-dark:rgba(255,255,255,.12);         /* status chips, panels */
+--surface-on-dark-strong:rgba(255,255,255,.24);  /* switch track, off state */
+--canvas-hover-on-dark:rgba(255,255,255,.86);    /* white pill CTA hover */
+
+/* --- borders --- */
+--border-card:var(--card-border);
+--border-subtle:var(--border-light);
+--border-default:var(--hairline);
+--border-strong:var(--near-black);
+--border-on-dark:rgba(255,255,255,.24);
+--border-on-dark-subtle:rgba(255,255,255,.12);
+
+/* --- text --- */
+--text-primary:var(--ink);
+--text-secondary:var(--body-muted);
+--text-muted:var(--muted);
+--text-tertiary:var(--slate);
+--text-inverse:var(--canvas);
+--text-on-dark:var(--canvas);
+--text-on-dark-muted:rgba(255,255,255,.68);
+--text-on-dark-faint:rgba(255,255,255,.4);   /* idle underline rule on dark */
+--text-link:var(--action-blue);
+--text-link-hover:var(--near-black);
+
+/* --- brand --- */
+--brand-primary:var(--near-black);
+--brand-primary-hover:var(--near-black-hover);
+--brand-primary-active:var(--black);
+--brand-accent:var(--coral);
+--brand-accent-soft:var(--coral-soft);
+--brand-band:var(--deep-green);
+
+/* --- focus --- */
+--focus-ring:var(--focus-blue);
+--focus-field:var(--form-focus);
+
+/* --- semantic feedback --- */
+--state-success:var(--deep-green);
+--state-success-bg:var(--pale-green);
+--state-info:var(--action-blue);
+--state-info-bg:var(--pale-blue);
+--state-warning:var(--warning);
+--state-warning-bg:var(--warning-wash);
+--state-error:var(--error);
+--state-error-bg:var(--error-wash);
+}
+
+
+:root{
+/* ============================================================
+   FAMILIES
+   The display/UI split is load-bearing. Do not collapse the
+   three families into one generic sans.
+   - display: tight, carved, near-monospaced in spirit
+   - body:    precise, neutral, does all UI work
+   - mono:    uppercase technical labels and figures only
+   ============================================================ */
+/* Self-hosted by next/font (app/layout.tsx), which exposes the three families
+   as --font-space-grotesk / --font-inter / --font-jetbrains-mono. Only weights
+   400 and 500 are loaded — this system has no bold. */
+--font-display:var(--font-space-grotesk),"Inter",ui-sans-serif,system-ui,sans-serif;
+--font-body:var(--font-inter),Arial,ui-sans-serif,system-ui,sans-serif;
+--font-mono:var(--font-jetbrains-mono),ui-monospace,"SF Mono",Arial,monospace;
+
+/* ============================================================
+   SCALE
+   Peak sizes match the reference system (96/72/60/48/32/24/
+   18/16/14/12). Display roles clamp down on small viewports;
+   UI roles are fixed because they must not drift.
+   ============================================================ */
+--text-hero:clamp(2.75rem,7vw,6rem);            /* 96px */
+--text-product:clamp(2.5rem,6vw,4.5rem);        /* 72px */
+--text-section-display:clamp(2.25rem,5vw,3.75rem); /* 60px */
+--text-section:clamp(2rem,4vw,3rem);            /* 48px */
+--text-card:clamp(1.5rem,2.5vw,2rem);           /* 32px */
+--text-feature:1.5rem;                          /* 24px */
+--text-body-lg:1.125rem;                        /* 18px */
+--text-body:1rem;                               /* 16px */
+--text-button:.875rem;                          /* 14px */
+--text-caption:.875rem;                         /* 14px */
+--text-mono-label:.875rem;                      /* 14px */
+--text-micro:.75rem;                            /* 12px */
+
+/* ============================================================
+   LINE HEIGHT
+   Display type is set solid (1.0). Nothing above 1.5.
+   ============================================================ */
+--leading-display:1;
+--leading-tight:1.2;
+--leading-snug:1.3;
+--leading-normal:1.4;
+--leading-body:1.5;
+--leading-button:1.71;
+
+/* ============================================================
+   TRACKING
+   Negative on display, zero on UI, positive only on mono
+   labels and overlines.
+   ============================================================ */
+--tracking-hero:-0.02em;
+--tracking-product:-0.02em;
+--tracking-section-display:-0.02em;
+--tracking-section:-0.01em;
+--tracking-card:-0.01em;
+--tracking-normal:0;
+--tracking-mono:.02em;
+--tracking-overline:.08em;
+
+/* ============================================================
+   WEIGHT
+   Two weights only. Hierarchy comes from size, spacing and
+   surface contrast — never from heavy bold.
+   ============================================================ */
+--weight-regular:400;
+--weight-medium:500;
+}
+
+:root{
+/* ============================================================
+   SPACING
+   8px base with deliberate one-off alignment values. Named
+   tokens cover component-internal spacing; the numeric ladder
+   covers layout and section rhythm.
+   ============================================================ */
+--space-xxs:2px;
+--space-xs:6px;
+--space-sm:8px;
+--space-md:12px;
+--space-lg:16px;
+--space-xl:24px;
+--space-xxl:32px;
+--space-section:80px;
+
+/* --- layout ladder --- */
+--space-10:10px;
+--space-20:20px;
+--space-28:28px;
+--space-36:36px;
+--space-40:40px;
+--space-56:56px;
+--space-60:60px;
+--space-64:64px;
+--space-120:120px;
+--space-160:160px;
+
+/* ============================================================
+   CONTAINERS
+   Whitespace is the trust signal. Sections breathe at
+   --space-section minimum; hero and CTA bands go to
+   --space-120 or --space-160 on desktop.
+   ============================================================ */
+--container-max:1280px;
+--container-wide:1440px;
+--container-narrow:760px;
+--container-text:640px;
+--gutter:24px;
+}
+
+:root{
+/* ============================================================
+   RADIUS
+   Rounded but not cute. Major media never goes below 8px;
+   22px is the signature media-card radius.
+   ============================================================ */
+--radius-xs:4px;      /* small images, search fields, thumbnails */
+--radius-sm:8px;      /* chips, cards, small media, dialogs */
+--radius-md:16px;     /* medium product cards, grouped blocks */
+--radius-lg:22px;     /* signature media card / placeholder */
+--radius-xl:30px;     /* filter and topic pills */
+--radius-pill:32px;   /* primary CTA buttons */
+--radius-full:9999px; /* round status dots, fully pill controls */
+
+/* ============================================================
+   ELEVATION
+   The system is flat. Depth comes from surface alternation,
+   media contrast, radius and 1px rules — not drop shadows.
+   Cards must NOT take a shadow. Only overlays lift.
+   ============================================================ */
+--shadow-none:none;
+--shadow-focus:0 0 0 3px rgba(76,110,230,.35);
+--shadow-overlay:0 24px 64px rgba(23,23,28,.18); /* dialog, toast only */
+
+/* ============================================================
+   MOTION
+   ============================================================ */
+--ease-standard:cubic-bezier(.4,0,.2,1); /* @kind other */
+--duration-fast:120ms; /* @kind other */
+--duration-normal:200ms; /* @kind other */
+--duration-slow:340ms; /* @kind other */
+
+--border-width:1px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:var(--text-body);
+  line-height:var(--leading-body);
+  letter-spacing:var(--tracking-normal);
+  font-weight:var(--weight-regular);
+  color:var(--text-primary);
+  background:var(--surface-page);
+}
+
+/* Display type is set solid and tight. Weight stays regular —
+   size and tracking carry the hierarchy, not boldness. */
+h1,h2,h3,h4,h5,h6{
+  margin:0;
+  font-weight:var(--weight-regular);
+  line-height:var(--leading-display);
+  letter-spacing:var(--tracking-hero);
+  color:var(--text-primary);
+}
+h1{font-family:var(--font-display);font-size:var(--text-hero)}
+h2{font-family:var(--font-display);font-size:var(--text-product);letter-spacing:var(--tracking-product)}
+h3{font-family:var(--font-body);font-size:var(--text-section);line-height:var(--leading-tight);letter-spacing:var(--tracking-section)}
+h4{font-family:var(--font-body);font-size:var(--text-card);line-height:var(--leading-tight);letter-spacing:var(--tracking-card)}
+h5{font-family:var(--font-body);font-size:var(--text-feature);line-height:var(--leading-snug);letter-spacing:var(--tracking-normal)}
+h6{font-family:var(--font-body);font-size:var(--text-body-lg);line-height:var(--leading-normal);letter-spacing:var(--tracking-normal)}
+
+p{margin:0}
+
+/* Secondary actions are text links, not filled buttons. */
+a{color:var(--text-link);text-decoration:none}
+a:hover{color:var(--text-link-hover);text-decoration:underline}
+
+img,video{max-width:100%;display:block}
+
+hr{border:0;border-top:var(--border-width) solid var(--border-default);margin:0}
+
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+/* Uppercase technical label — the one place tracking goes positive. */
+.overline{
+  font-family:var(--font-mono);
+  font-size:var(--text-mono-label);
+  letter-spacing:var(--tracking-overline);
+  text-transform:uppercase;
+  color:var(--text-muted);
+}
