@@ -1,36 +1,178 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sandeep Real Estate — public website
 
-## Getting Started
+The public site for **sa-real.de**: a bilingual (DE/EN) Next.js app on the
+Sandeep Real Estate Design System. It replaces `work-sa/landing-page/site/`.
 
-First, run the development server:
+Two public pages — **Home** and **Deal of the Week** — plus the three legally
+required legal pages. The backoffice screens from the design project
+(Backoffice, Campaign Pipeline, Waiting List) are **not** in this repo; they
+remain design mocks.
+
+Built from `work-sa/plans/sa-website-nextjs-vercel-port.md`. That plan holds the
+reasoning behind the decisions below; this README is the operating manual.
+
+---
+
+## Run it
+
+Requires **Node 24** (`export PATH="/opt/homebrew/opt/node@24/bin:$PATH"`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000 → redirects to /de
+pnpm build      # production build; typechecks as part of the build
+pnpm start      # serve the production build
+pnpm lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`/` redirects into a locale. Both `/de` and `/en` are prerendered.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content — this is the whole publishing workflow
 
-## Learn More
+**No page file needs touching to change what the site says.** Every
+user-facing string lives in `content/`, and each locale is typed against one
+shared shape, so **a missing German string is a compile error, not a blank on
+the page**.
 
-To learn more about Next.js, take a look at the following resources:
+| File | What it drives |
+|---|---|
+| `content/deals.ts` | The deal inventory: nav dropdown, Home's deal band, and the Deal of the Week page |
+| `content/home/{de,en}.ts` | Every string on Home |
+| `content/deal/{de,en}.ts` | Every string on Deal of the Week |
+| `content/chrome/{de,en}.ts` | Announcement bar, nav, footer |
+| `content/legal/{de,en}.ts` | Impressum, Datenschutzerklärung, AGB |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### The one rule that matters: bands only, never exact figures
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`content/*` files are compiled into the JavaScript the visitor downloads. An
+exact price or yield in a content file is **public in the browser's network
+tab**, no matter what the UI chooses to render or round.
 
-## Deploy on Vercel
+So `content/deals.ts` stores `priceBand: "€200k – €300k"`, never `€248,000`.
+Home's deal band renders those bands and puts the withheld rows behind a locked
+`••••` block captioned "Vollständige Zahlen im Erstgespräch" — the withheld
+detail is the conversion driver.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The **one** deliberate exception is the Person A / Person B tax comparison on
+Home, which keeps exact numbers because it is a worked illustration, captioned
+"Illustrative example, not tax advice" in both locales.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Publishing a new deal
+
+Add an entry to `DEALS` in `content/deals.ts`. `status` and `dealOfTheWeek`
+alone decide where it appears:
+
+- `status` — `coming-soon` · `waitlist` · `preview` · `live` · `sold`, the
+  5-phase campaign model. Anything not `sold` shows in the nav dropdown.
+- `dealOfTheWeek: true` — the one deal `/deal-of-the-week` renders. Exactly one.
+- `releaseAt` — an ISO instant **with an explicit offset** (`+02:00`). The
+  countdown and the timeline dates derive from it. Never a bare date.
+- `image: null` renders the design's placeholder frame, not a broken image.
+
+---
+
+## Architecture, and why
+
+- **No CSS framework.** The design system is inline `style` objects keyed on
+  CSS variables; `app/globals.css` carries its 147 tokens verbatim. Tailwind
+  would fight it. Use the semantic aliases (`--surface-*`, `--text-*`,
+  `--border-*`, `--brand-*`), not the raw palette.
+- **Two font weights only — 400 and 500.** This system has no bold; hierarchy
+  comes from size, spacing and surface contrast. `next/font` loads only those
+  two, which is also why the Google Fonts `@import` was stripped from the
+  tokens.
+- **`app/[lang]/layout.tsx` is the root layout** — there is deliberately no
+  `app/layout.tsx`, so `<html lang>` can carry the real locale.
+- **`proxy.ts`** (Next 16's renamed middleware) routes `/` into a locale:
+  `?lang=` → cookie → `Accept-Language` → German. German is the default
+  because ~99% of leads arrive from German-language Instagram ads.
+- **`components/ds/`** holds the 8 design-system components the public pages
+  use, ported from the design project's `.jsx` + `.d.ts` sources. Their inline
+  styles are verbatim — **do not tidy them**, the visual fidelity is the point.
+  `_adherence.oxlintrc.json` at the repo root is the system's own lint contract.
+
+### Things that were designed out, not ported
+
+The mock had three hydration hazards. Do not reintroduce them:
+
+- the countdown computed `Date.now() + 6d 4h` in `componentDidMount`. It now
+  reads a fixed `releaseAt` and touches the clock **only inside an effect**.
+- "last sign-up N minutes ago" was `Math.random()`. It is deleted, not replaced
+  with a hardcoded number — that would be the same false claim without the
+  randomness. A real count needs a data source.
+- all date formatting pins an explicit locale **and** `timeZone: "Europe/Berlin"`.
+
+### The Instagram embed is behind a consent gate
+
+`components/consent/ClickToLoadEmbed.tsx` renders the `<iframe>` only after a
+click. It must never be rendered-and-hidden: a hidden iframe still fires the
+request, and German TDDDG §25 requires consent **before** the third party
+touches the visitor's device. Verified — no `<iframe>` and no request to Meta
+exists until the click.
+
+---
+
+## Forms
+
+Two Route Handlers, `POST /api/consultation` and `POST /api/waitlist`, both on
+the Node runtime, both server-side only.
+
+- **Double opt-in**, not plain contact-create — German consent law. The success
+  panel says a confirmation mail must be clicked; it must not claim the visitor
+  is already on the list.
+- **zod validates server-side.** The client never decides. Errors come back as
+  locale-agnostic codes (`{ ok: false, errors: { email: "invalid_email" } }`)
+  and the page picks the copy.
+- **Spam:** Vercel BotID + a honeypot. A tripped honeypot returns an
+  indistinguishable `200 { ok: true }` rather than naming the trap field.
+- **BotID needs both halves wired**: `withBotId()` in `next.config.ts` *and*
+  the `protect[]` list in `instrumentation-client.ts`. With only one,
+  `checkBotId()` never classifies. It is called through `isBotRequest()` in
+  `lib/forms.ts`, which **fails open** — a missed bot costs one junk contact, a
+  closed door costs real buyers.
+- **A Brevo outage never silently loses a lead**: the payload is logged with a
+  `[LEAD-FALLBACK]` prefix and the visitor still gets a success response. Grep
+  Vercel logs for that prefix. Wiring a real alert to it is an open task.
+
+Copy `.env.example` → `.env.local`. It documents every variable, including
+which Brevo lists, DOI templates and attributes still need creating.
+
+---
+
+## Before this can go live
+
+- [ ] **German copy review by a native speaker.** All of `content/*/de.ts` is
+      new writing, not translation. Strings the authors were unsure of are
+      marked `// REVIEW:`.
+- [ ] **The legal pages are AI-drafted and must be reviewed by a German
+      lawyer.** Each renders a visible warning banner and contains explicit
+      `[[TODO: …]]` placeholders — Impressum address and legal form, the §34c
+      GewO broker licence, Handelsregister and USt-IdNr., the AGB's commercial
+      terms. Nothing was invented. Delete the banner (one import) once reviewed.
+- [ ] **Track-record figures need a factual basis** before publishing: `€20M+`,
+      `20K+`, `50+`, `100%`, `4.6%` net yield, `21 days` to notary, `340+`
+      buyers, `€3,100` AfA saving, `12` years.
+- [ ] **Trust logos** (`SAP, Siemens, Allianz, BMW, Zalando`) are placeholder
+      fixtures. Naming employers as "trusted by" needs a defensible claim.
+- [ ] **Brevo setup**: neither target list nor a branded DOI template exists;
+      the account has `VORNAME`/`NACHNAME`, not `FIRSTNAME`/`LASTNAME`. Decide
+      whether to create the plan's attribute names or reuse the German ones.
+- [ ] **Photography.** Only 3 real photos are in use. The five testimonial
+      portraits ship photo-less by design. A transparent-background `logo.png`
+      is an open ask — the current file has no alpha, which is why the footer
+      sits it on a white chip.
+- [ ] **Confirm the Instagram reel** `DRAaHNoDK_u` is the intended one.
+- [ ] **Vercel project**: `vercel link`, set env vars, deploy a preview, get
+      sign-off.
+- [ ] **Not yet verified**: the in-browser hydration-warning check and the
+      side-by-side visual diff against the original `.dc.html` mocks at 1440px
+      and 390px. Both need a browser and are the first thing to do on a preview
+      deployment.
+
+### Domain cutover (say this out loud before anyone touches DNS)
+
+Pointing `sa-real.de` at Vercel changes only the **apex A record and the `www`
+CNAME** at Strato. The Brevo DKIM CNAMEs, the `brevo-code` TXT and the DMARC
+record are untouched, so **email keeps working**.
