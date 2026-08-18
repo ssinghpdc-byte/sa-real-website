@@ -89,6 +89,16 @@ export type DealPageContent = {
     costBreakdownCaption: string;
   };
 
+  /** Accessible names for the click-to-enlarge photo viewer. */
+  gallery: {
+    open: string;
+    close: string;
+    previous: string;
+    next: string;
+    /** Both `{current}` and `{total}` are substituted. */
+    counter: string;
+  };
+
   waitlist: {
     eyebrow: string;
     heading: string;

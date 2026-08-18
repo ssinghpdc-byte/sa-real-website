@@ -6,6 +6,7 @@ import { Card, DarkFeatureBand } from "@/components/ds";
 import { Countdown } from "@/components/deal/Countdown";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { BOOKING_URL } from "@/lib/links";
+import { PhotoLightbox, type LightboxPhoto } from "@/components/deal/PhotoLightbox";
 import { WaitlistForm } from "@/components/deal/WaitlistForm";
 import { dealOfTheWeek } from "@/content/deals";
 import { dealPageContent } from "@/content/deal";
@@ -105,6 +106,20 @@ export default async function DealOfTheWeekPage({
   const title = pick(lang, deal.title);
   const imageAlt = pick(lang, deal.imageAlt);
 
+  // One list, shared by every trigger, so the viewer can page through all of
+  // the deal's photography no matter which image was clicked. The hero is index
+  // 0; the grid tiles follow in the order `Deal.photos` declares them.
+  const gridPhotos = (deal.photos ?? []).slice(0, 3);
+  const lightboxPhotos: LightboxPhoto[] = [
+    ...(deal.image ? [{ src: deal.image, alt: imageAlt, caption: pick(lang, deal.imageCaption ?? deal.imageAlt) }] : []),
+    ...gridPhotos.map((photo) => ({
+      src: photo.src,
+      alt: pick(lang, photo.alt),
+      caption: pick(lang, photo.caption),
+    })),
+  ];
+  const heroOffset = deal.image ? 1 : 0;
+
   return (
     <main>
       {/* ---------------------------------------------------------------- Hero */}
@@ -188,7 +203,9 @@ export default async function DealOfTheWeekPage({
         <div style={{ position: "relative" }}>
           <div style={{ borderRadius: "var(--radius-lg)", overflow: "hidden", height: "560px", background: "var(--surface-stone)" }}>
             {deal.image ? (
-              <Image src={deal.image} alt={imageAlt} width={1370} height={911} priority style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <PhotoLightbox photos={lightboxPhotos} startIndex={0} copy={t.gallery}>
+                <Image src={deal.image} alt={imageAlt} width={1370} height={911} priority style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              </PhotoLightbox>
             ) : (
               <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "flex-end", padding: "20px" }}>
                 <span style={factLabelStyle}>{imageAlt}</span>
@@ -362,26 +379,28 @@ export default async function DealOfTheWeekPage({
               property. Captions stay on top of the image because they say what
               the picture is — a Musterbild, not the unit on sale. */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
-            {(deal.photos ?? []).slice(0, 3).map((photo) => (
+            {gridPhotos.map((photo, i) => (
               <div
                 key={photo.src}
                 style={{ borderRadius: "var(--radius-lg)", overflow: "hidden", height: "280px", position: "relative", background: "var(--surface-stone)" }}
               >
-                <Image src={photo.src} alt={pick(lang, photo.alt)} fill sizes="(max-width: 760px) 50vw, 25vw" style={{ objectFit: "cover" }} />
-                <span
-                  style={{
-                    ...factLabelStyle,
-                    position: "absolute",
-                    left: "16px",
-                    bottom: "14px",
-                    color: "var(--text-on-dark)",
-                    background: "rgb(0 0 0 / 0.55)",
-                    borderRadius: "var(--radius-xl)",
-                    padding: "6px 12px",
-                  }}
-                >
-                  {pick(lang, photo.caption)}
-                </span>
+                <PhotoLightbox photos={lightboxPhotos} startIndex={heroOffset + i} copy={t.gallery}>
+                  <Image src={photo.src} alt={pick(lang, photo.alt)} fill sizes="(max-width: 760px) 50vw, 25vw" style={{ objectFit: "cover" }} />
+                  <span
+                    style={{
+                      ...factLabelStyle,
+                      position: "absolute",
+                      left: "16px",
+                      bottom: "14px",
+                      color: "var(--text-on-dark)",
+                      background: "rgb(0 0 0 / 0.55)",
+                      borderRadius: "var(--radius-xl)",
+                      padding: "6px 12px",
+                    }}
+                  >
+                    {pick(lang, photo.caption)}
+                  </span>
+                </PhotoLightbox>
               </div>
             ))}
             <div style={placeholderTileStyle}>

@@ -91,6 +91,14 @@ export const en = {
     costBreakdownCaption: "Cost breakdown · waiting list only",
   },
 
+  gallery: {
+    open: "View larger",
+    close: "Close",
+    previous: "Previous image",
+    next: "Next image",
+    counter: "{current} of {total}",
+  },
+
   waitlist: {
     eyebrow: "Waiting list",
     heading: "Get first access to this building.",

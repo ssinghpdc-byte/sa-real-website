@@ -60,6 +60,8 @@ export type Deal = {
   /** Path under /public, or null to render the design's placeholder frame. */
   image: string | null;
   imageAlt: Record<Lang, string>;
+  /** Caption for the hero image in the enlarged view; falls back to `imageAlt`. */
+  imageCaption?: Record<Lang, string>;
 
   /**
    * Secondary photography for the deal page's photo grid. Per-deal data, so it
@@ -114,6 +116,7 @@ export const DEALS: Deal[] = [
       de: "Visualisierung der Fassade, Wohnhaus in der Nürnberger Südstadt",
       en: "Visualisation of the facade, apartment building in Nuremberg Südstadt",
     },
+    imageCaption: { de: "Fassade · Visualisierung", en: "Facade · visualisation" },
     photos: [
       {
         src: "/assets/deal-nuernberg-kitchen.jpg",

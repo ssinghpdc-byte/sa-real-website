@@ -95,6 +95,14 @@ export const de = {
     costBreakdownCaption: "Kostenaufstellung · nur Warteliste",
   },
 
+  gallery: {
+    open: "Bild vergrößern",
+    close: "Schließen",
+    previous: "Vorheriges Bild",
+    next: "Nächstes Bild",
+    counter: "{current} von {total}",
+  },
+
   waitlist: {
     eyebrow: "Warteliste",
     heading: "Sichern Sie sich den ersten Zugang zu diesem Objekt.",
