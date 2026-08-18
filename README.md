@@ -184,11 +184,21 @@ which Brevo lists, DOI templates and attributes still need creating.
 - [ ] **German copy review by a native speaker.** All of `content/*/de.ts` is
       new writing, not translation. Strings the authors were unsure of are
       marked `// REVIEW:`.
-- [ ] **The legal pages are AI-drafted and must be reviewed by a German
-      lawyer.** Each renders a visible warning banner and contains explicit
-      `[[TODO: …]]` placeholders — Impressum address and legal form, the §34c
-      GewO broker licence, Handelsregister and USt-IdNr., the AGB's commercial
-      terms. Nothing was invented. Delete the banner (one import) once reviewed.
+- [x] **The legal pages are the company's real ones.** Impressum, Privacy
+      Policy, Terms of Service and Cookie Policy are ported from the four
+      documents Sandeep Real Estate already publishes (`legal-source/*.pdf`,
+      supplied 2026-08-18), so the AI-draft banner is gone. Three sets of facts
+      had to be corrected on the way, because the old site's text would have
+      been false about this one: **hosting** (Vercel in Frankfurt, not STRATO -
+      which is kept as what it still is here, the DNS provider), the **form
+      processors** (Brevo double opt-in and Vercel BotID, not Typeform - though
+      Typeform and Monday.com stay listed as recipients, since the business does
+      still use them), and the **cookie banner** (this site sets no
+      consent-requiring cookie, so it has none; the Instagram embed's
+      click-to-load gate is the one consent step). Still worth a lawyer's eye:
+      those three passages, and the fact that the **German pages are a
+      translation** done here of their English originals - the substance follows
+      `content/legal/en.ts` exactly, so if you edit one, edit both.
 - [ ] **Track-record figures need a factual basis** before publishing: `€20M+`,
       `20K+`, `50+`, `100%`, `4.6%` net yield, `21 days` to notary, `340+`
       buyers, `€3,100` AfA saving, `12` years.

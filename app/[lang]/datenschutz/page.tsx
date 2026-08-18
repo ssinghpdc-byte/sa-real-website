@@ -26,6 +26,6 @@ export default async function DatenschutzPage({
   const { lang } = await params;
   if (!isLang(lang)) notFound();
 
-  const { datenschutz, draftNotice } = getLegalContent(lang);
-  return <LegalPage document={datenschutz} draftNotice={draftNotice} />;
+  const { datenschutz } = getLegalContent(lang);
+  return <LegalPage document={datenschutz} />;
 }

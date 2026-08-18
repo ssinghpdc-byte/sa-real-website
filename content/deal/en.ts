@@ -52,7 +52,6 @@ export const en = {
       "Fitted kitchen & new bathroom included",
       "Completion and first letting 08/2027",
       "Let by the room (WG standard)",
-      "Energy class D · central gas heating",
       "Four units sold with tenants in place",
     ],
     disclaimer:

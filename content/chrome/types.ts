@@ -40,6 +40,7 @@ export type ChromeContent = {
     impressum: string;
     datenschutz: string;
     agb: string;
+    cookies: string;
     copyright: string;
     badgeGdpr: string;
     badgeSsl: string;

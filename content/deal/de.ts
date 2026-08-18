@@ -56,7 +56,6 @@ export const de = {
       "Einbauküche & neues Bad inklusive",
       "Fertigstellung und Erstvermietung 08/2027",
       "Vermietung nach Zimmern (WG-Standard)",
-      "Energieklasse D · Gaszentralheizung",
       "Vier Einheiten vermietet übernehmbar",
     ],
     disclaimer:

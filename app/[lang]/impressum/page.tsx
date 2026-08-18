@@ -26,6 +26,6 @@ export default async function ImpressumPage({
   const { lang } = await params;
   if (!isLang(lang)) notFound();
 
-  const { impressum, draftNotice } = getLegalContent(lang);
-  return <LegalPage document={impressum} draftNotice={draftNotice} />;
+  const { impressum } = getLegalContent(lang);
+  return <LegalPage document={impressum} />;
 }

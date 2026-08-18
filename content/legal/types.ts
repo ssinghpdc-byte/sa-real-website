@@ -1,8 +1,9 @@
 /**
- * Shared shape for the three legal pages (Impressum, Datenschutzerklärung, AGB).
+ * Shared shape for the four legal pages (Impressum, Datenschutzerklärung,
+ * Nutzungsbedingungen, Cookie-Richtlinie).
  *
- * Each document is a list of sections — a heading plus paragraphs and/or a
- * list — rather than a single HTML blob, so the page component can render it
+ * Each document is a list of sections - a heading plus paragraphs and/or a
+ * list - rather than a single HTML blob, so the page component can render it
  * without `dangerouslySetInnerHTML` and so `content/legal/de.ts` /
  * `content/legal/en.ts` both type-check against `LegalContent`: a missing
  * German (or English) section is a compile error, not a silent gap in a
@@ -36,9 +37,9 @@ export type LegalDocument = {
 };
 
 export type LegalContent = {
-  /** Text of the visible "AI draft, needs lawyer review" banner. */
-  draftNotice: string;
   impressum: LegalDocument;
   datenschutz: LegalDocument;
+  /** Terms of Service / Nutzungsbedingungen. */
   agb: LegalDocument;
+  cookies: LegalDocument;
 };

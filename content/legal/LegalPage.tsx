@@ -1,18 +1,11 @@
-import { DraftNotice } from "./DraftNotice";
 import type { LegalDocument, LegalSection } from "./types";
 
 /**
  * Shared narrow-column renderer for the three legal documents. Structured
  * sections (heading + paragraphs/list, optionally nested) render as plain
- * semantic HTML — no `dangerouslySetInnerHTML` anywhere.
+ * semantic HTML - no `dangerouslySetInnerHTML` anywhere.
  */
-export function LegalPage({
-  document,
-  draftNotice,
-}: {
-  document: LegalDocument;
-  draftNotice: string;
-}) {
+export function LegalPage({ document }: { document: LegalDocument }) {
   return (
     <main
       style={{
@@ -21,8 +14,6 @@ export function LegalPage({
         padding: "var(--space-120) var(--gutter) var(--space-section)",
       }}
     >
-      <DraftNotice text={draftNotice} />
-
       <h1 style={{ marginBottom: "var(--space-xl)" }}>{document.title}</h1>
 
       {document.translationNote && (

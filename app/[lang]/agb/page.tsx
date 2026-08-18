@@ -26,6 +26,6 @@ export default async function AgbPage({
   const { lang } = await params;
   if (!isLang(lang)) notFound();
 
-  const { agb, draftNotice } = getLegalContent(lang);
-  return <LegalPage document={agb} draftNotice={draftNotice} />;
+  const { agb } = getLegalContent(lang);
+  return <LegalPage document={agb} />;
 }

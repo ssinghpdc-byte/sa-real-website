@@ -116,6 +116,11 @@ export function SiteFooter({ lang }: { lang: Lang }) {
                   {t.agb}
                 </Link>
               </li>
+              <li>
+                <Link href={href(lang, "/cookies")} style={columnLinkStyle}>
+                  {t.cookies}
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
