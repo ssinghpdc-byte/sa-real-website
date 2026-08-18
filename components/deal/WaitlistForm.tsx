@@ -65,6 +65,12 @@ export function WaitlistForm({
           lang,
           website,
         }),
+        // Hard timeout so a submission can never sit at "sending" forever.
+        // BotID wraps this fetch to attach its token; when its client script
+        // fails to load the wrapper simply never settles, so neither the
+        // success path nor the catch ever runs. An AbortSignal turns that
+        // silent hang into a normal rejection the catch below can report.
+        signal: AbortSignal.timeout(15_000),
       });
 
       const data: { ok: boolean; errors?: Record<string, FormErrorCode> } = await res.json();

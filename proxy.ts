@@ -17,16 +17,40 @@ import {
  *      preserving the behaviour of the site this replaces.
  */
 
-const PUBLIC_FILE = /\.(?:png|jpe?g|svg|webp|avif|ico|txt|xml|webmanifest)$/i;
+/**
+ * The only top-level paths that have a localised page. This is an ALLOWLIST on
+ * purpose, and it is load-bearing.
+ *
+ * It used to be a blocklist (`/api`, `/_next`, a list of static extensions)
+ * plus a negative-lookahead matcher. That let Vercel BotID's client script —
+ * served from a randomised, dot-containing path like
+ * `/149e9513-…/a-4-a/c.js` — fall through to the locale logic, which
+ * redirected it to `/en/149e9513-…/c.js` and 404'd it. With its script gone
+ * BotID could never issue a token, so the form's fetch hung forever and every
+ * submission sat at "sending" without a single POST reaching the function.
+ *
+ * A blocklist has to anticipate every path some third party might invent. An
+ * allowlist cannot: anything not named here passes straight through untouched.
+ * Add a page here when you add a route under `app/[lang]/`.
+ */
+const LOCALISED_PATHS = new Set([
+  "", // the locale root, e.g. /de
+  "deal-of-the-week",
+  "impressum",
+  "datenschutz",
+  "agb",
+  "danke",
+]);
 
 export function proxy(request: NextRequest) {
   const { pathname, search, searchParams } = request.nextUrl;
 
-  if (
-    pathname.startsWith("/api") ||
-    pathname.startsWith("/_next") ||
-    PUBLIC_FILE.test(pathname)
-  ) {
+  const allSegments = pathname.split("/").filter(Boolean);
+  const withoutLocale = isLang(allSegments[0]) ? allSegments.slice(1) : allSegments;
+
+  // Not one of our pages (BotID scripts, assets, /api, /_next, anything else) —
+  // never rewrite it.
+  if (!LOCALISED_PATHS.has(withoutLocale[0] ?? "")) {
     return NextResponse.next();
   }
 
@@ -67,5 +91,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const proxyConfig = {
-  matcher: ["/((?!_next|api|.*\\..*).*)"],
+  matcher: ["/((?!_next/|api/).*)"],
 };
