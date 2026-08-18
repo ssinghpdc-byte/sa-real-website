@@ -18,7 +18,7 @@ export const en = {
     subheadline: "", // left empty on purpose — page falls back to deal.district
     body: "What makes this building unusual is not the rent. It is the tax: the whole refurbishment is booked as Erhaltungsaufwand, so it comes off your taxable income in the year you buy rather than being spread over decades. On top of that, an established Südstadt address with consistently strong rental demand.",
     ctaJoin: "Join the waiting list",
-    ctaCall: "Call us directly",
+    ctaCall: "Request a first call",
     listNote: "Seven of the 17 units are already reserved - and they are the seven smallest. Everything still open is 60 m² or larger.",
     // Kept for a future deal with a real release date ahead of it: this
     // building is already selling, so the page renders the "registration open"

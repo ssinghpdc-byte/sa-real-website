@@ -22,7 +22,7 @@ export const de = {
     subheadline: "", // left empty on purpose — page falls back to deal.district
     body: "Das Besondere an diesem Haus ist nicht die Miete, sondern die Steuer: Die komplette Sanierung wird als Erhaltungsaufwand gebucht und ist damit im Jahr des Kaufs abzugsfähig - nicht über Jahrzehnte verteilt. Dazu eine etablierte Südstadt-Adresse mit stabiler Mietnachfrage.",
     ctaJoin: "Zur Warteliste anmelden",
-    ctaCall: "Direkt anrufen",
+    ctaCall: "Erstgespräch anfragen",
     listNote: "Sieben der 17 Einheiten sind bereits reserviert - es sind die sieben kleinsten. Alles, was noch offen ist, hat 60 m² oder mehr.",
     // Bleiben für künftige Objekte mit echtem Verkaufsstart in der Zukunft:
     // dieses Haus verkauft bereits, deshalb rendert die Seite die Karte

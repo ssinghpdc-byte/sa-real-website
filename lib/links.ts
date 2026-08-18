@@ -6,8 +6,16 @@
  * the only edit.
  */
 
-/** Gagan's Calendly introduction meeting — every "book a call" CTA lands here. */
+/** Gagan's Calendly introduction meeting - the "book a call" CTA on Home. */
 export const BOOKING_URL = "https://calendly.com/g-singh-sa-real/introduction-meeting";
+
+/**
+ * The Typeform qualification form. Used by the deal page in place of the
+ * Calendly link: a visitor arriving on a specific property is asked to answer
+ * a few questions first, so the call is booked against known criteria rather
+ * than cold. Home still books straight into Calendly.
+ */
+export const QUALIFY_FORM_URL = "https://form.typeform.com/to/djBZh9mP";
 
 /** The mailbox offered as the fallback when a form submission fails. */
 export const CONTACT_EMAIL = "info@sa-real.de";

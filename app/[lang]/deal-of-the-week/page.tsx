@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { Card, DarkFeatureBand } from "@/components/ds";
 import { Countdown } from "@/components/deal/Countdown";
 import { CtaLink } from "@/components/ui/CtaLink";
-import { BOOKING_URL } from "@/lib/links";
+import { QUALIFY_FORM_URL } from "@/lib/links";
 import { PhotoLightbox, type LightboxPhoto } from "@/components/deal/PhotoLightbox";
 import { WaitlistForm } from "@/components/deal/WaitlistForm";
 import { dealOfTheWeek } from "@/content/deals";
@@ -188,7 +188,7 @@ export default async function DealOfTheWeekPage({
             <CtaLink href="#waitlist" variant="primary" size="lg">
               {t.hero.ctaJoin}
             </CtaLink>
-            <CtaLink href={BOOKING_URL} variant="outline">
+            <CtaLink href={QUALIFY_FORM_URL} variant="outline">
               {t.hero.ctaCall}
             </CtaLink>
           </div>
