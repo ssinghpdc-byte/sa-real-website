@@ -7,9 +7,9 @@ import type { HomeContent } from "@/content/home";
  */
 export function TrackRecord({ t }: { t: HomeContent["trackRecord"] }) {
   return (
-    <section id="numbers" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px 120px" }}>
+    <section id="numbers" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 var(--gutter) 120px" }}>
       <DarkFeatureBand tone="green" eyebrow={t.eyebrow} heading={t.heading}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 24 }}>
+        <div className="sre-autofit" style={{ ["--min" as string]: "200px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 24 }}>
           {t.stats.map((stat) => (
             <StatCard key={stat.label} label={stat.label} value={stat.value} sublabel={stat.sublabel} onDark />
           ))}

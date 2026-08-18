@@ -37,10 +37,10 @@ export function SiteFooter({ lang }: { lang: Lang }) {
   const t = chromeContent(lang).footer;
 
   return (
-    <footer style={{ background: "var(--near-black,#17171c)", color: "#ffffff", padding: "96px 0 40px" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
+    <footer style={{ background: "var(--near-black,#17171c)", color: "#ffffff", padding: "96px 0 var(--gutter)" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 var(--gutter)" }}>
         <div
-          className="sre-split"
+          className="sre-footer-cols"
           style={{
             display: "grid",
             gridTemplateColumns: "2fr 1fr 1fr 1fr",

@@ -27,14 +27,14 @@ export function HowItWorks({ t }: { t: HomeContent["howItWorks"] }) {
   const hrefs = ["#tax-example", "#deals", "#pathway"];
 
   return (
-    <section className="sre-sec" id="how" style={{ maxWidth: 1280, margin: "0 auto", padding: "120px 40px" }}>
+    <section className="sre-sec sre-sec-tight-top" id="how" style={{ maxWidth: 1280, margin: "0 auto", padding: "120px var(--gutter)" }}>
       <div className="overline" style={{ marginBottom: 24 }}>
         {t.eyebrow}
       </div>
       <h2 style={{ fontSize: "var(--text-section)", fontWeight: 400, lineHeight: 1.2, letterSpacing: "-.01em", margin: "0 0 56px", maxWidth: "20ch" }}>
         {t.heading}
       </h2>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 32 }}>
+      <div className="sre-autofit" style={{ ["--min" as string]: "280px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 32 }}>
         {t.cards.map((card, i) => (
           <CapabilityCard key={card.heading} icon={<Icon d={icons[i]} />} heading={card.heading} body={card.body} linkLabel={card.linkLabel} href={hrefs[i]} />
         ))}

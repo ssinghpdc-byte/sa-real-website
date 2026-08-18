@@ -10,7 +10,7 @@ export function TaxExample({ t }: { t: HomeContent["taxExample"] }) {
   const b = t.personB;
 
   return (
-    <section className="sre-sec" id="tax-example" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px 120px" }}>
+    <section className="sre-sec" id="tax-example" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 var(--gutter) 120px" }}>
       <div className="overline" style={{ marginBottom: 24 }}>
         {t.eyebrow}
       </div>
@@ -19,7 +19,7 @@ export function TaxExample({ t }: { t: HomeContent["taxExample"] }) {
       </h2>
 
       <div className="sre-split" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, alignItems: "stretch" }}>
-        <div style={{ border: "1px solid var(--hairline)", borderRadius: 22, padding: "36px 40px" }}>
+        <div style={{ border: "1px solid var(--hairline)", borderRadius: 22, padding: "36px var(--gutter)" }}>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--slate)", marginBottom: 28 }}>
             {a.label}
           </div>
@@ -49,7 +49,7 @@ export function TaxExample({ t }: { t: HomeContent["taxExample"] }) {
           </div>
         </div>
 
-        <div style={{ background: "var(--deep-green)", color: "#ffffff", borderRadius: 22, padding: "36px 40px" }}>
+        <div style={{ background: "var(--deep-green)", color: "#ffffff", borderRadius: 22, padding: "36px var(--gutter)" }}>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: ".08em", textTransform: "uppercase", color: "rgba(255,255,255,.62)", marginBottom: 28 }}>
             {b.label}
           </div>

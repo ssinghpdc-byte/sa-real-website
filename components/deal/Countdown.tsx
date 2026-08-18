@@ -111,7 +111,7 @@ export function Countdown({ releaseAt, copy }: { releaseAt: string; copy: Countd
 
   if (tick.kind === "elapsed") {
     return (
-      <div style={wrapperStyle}>
+      <div className="sre-hero-card" style={wrapperStyle}>
         <div style={eyebrowStyle}>{copy.elapsedEyebrow}</div>
         <div style={{ ...valueStyle, fontFamily: "var(--font-display)", fontSize: "var(--text-feature)" }}>
           {copy.elapsedHeadline}
@@ -122,7 +122,7 @@ export function Countdown({ releaseAt, copy }: { releaseAt: string; copy: Countd
   }
 
   return (
-    <div style={wrapperStyle}>
+    <div className="sre-hero-card" style={wrapperStyle}>
       <div style={eyebrowStyle}>{copy.eyebrow}</div>
       <div style={valueStyle}>{tick.kind === "counting" ? tick.text : PLACEHOLDER}</div>
       <div style={footerStyle}>{copy.footer}</div>

@@ -27,6 +27,8 @@ export type ChromeContent = {
     bookConsultation: string;
     /** Alt text for the logo image in the nav. */
     logoAlt: string;
+    /** Accessible name of the mobile menu button. */
+    menu: string;
   };
 
   footer: {

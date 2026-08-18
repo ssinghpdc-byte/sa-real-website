@@ -18,6 +18,7 @@ export const en = {
     clientLogin: "Client login",
     bookConsultation: "Book a consultation",
     logoAlt: "Sandeep Real Estate",
+    menu: "Menu",
   },
 
   footer: {

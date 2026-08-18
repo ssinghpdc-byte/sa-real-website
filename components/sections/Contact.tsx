@@ -8,7 +8,7 @@ export function Contact({ t, lang }: { t: HomeContent["contact"]; lang: Lang }) 
     <section id="contact" style={{ background: "var(--pale-blue)", padding: "96px 0" }}>
       <div
         className="sre-split"
-        style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}
+        style={{ maxWidth: 1280, margin: "0 auto", padding: "0 var(--gutter)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}
       >
         <div>
           <div className="overline" style={{ marginBottom: 24 }}>

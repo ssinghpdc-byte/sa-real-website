@@ -13,21 +13,3 @@
 .sre-pathway-step:hover {
   background: linear-gradient(135deg, #e6e3dc 0%, #ffffff 78%);
 }
-
-/* Responsive rules ported verbatim from the mock's inline <style> block
-   (Home.dc.html <helmet>). `.sre-split` / `.sre-sec` / `.sre-hero` are
-   applied as classNames on the relevant section wrappers below. */
-@media (max-width: 1024px) {
-  .sre-split {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-@media (max-width: 760px) {
-  .sre-sec {
-    padding: 64px 0 !important;
-  }
-  .sre-hero {
-    padding: 56px 0 40px !important;
-  }
-}

@@ -112,7 +112,7 @@ export function WaitlistForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <div style={rowStyle}>
+      <div className="sre-field-pair" style={rowStyle}>
         <Input
           id={`${formIdPrefix}-first-name`}
           label={t.firstNameLabel}
@@ -131,7 +131,7 @@ export function WaitlistForm({
         />
       </div>
 
-      <div style={rowStyle}>
+      <div className="sre-field-pair" style={rowStyle}>
         <Input
           id={`${formIdPrefix}-email`}
           label={t.emailLabel}

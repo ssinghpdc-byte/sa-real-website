@@ -6,6 +6,7 @@ import { chromeContent } from "@/content/chrome";
 import { navDeals } from "@/content/deals";
 import { BOOKING_URL, EXTERNAL_LINK_PROPS } from "@/lib/links";
 import { LangSwitcher } from "./LangSwitcher";
+import { MobileNav } from "./MobileNav";
 
 /**
  * Sticky nav: `rgba(255,255,255,.92)` + `backdrop-filter: blur(8px)`, ported
@@ -33,10 +34,11 @@ export function SiteNav({ lang }: { lang: Lang }) {
       }}
     >
       <nav
+        className="sre-navbar"
         style={{
           maxWidth: 1280,
           margin: "0 auto",
-          padding: "14px 40px",
+          padding: "14px var(--gutter)",
           display: "flex",
           alignItems: "center",
           gap: 24,
@@ -143,6 +145,23 @@ export function SiteNav({ lang }: { lang: Lang }) {
           </Link>
         </div>
 
+        {/* Below 1024px `.sre-navmenu` above is hidden and this takes over -
+            exactly one of the two is ever visible. */}
+        <MobileNav
+          label={t.nav.menu}
+          items={[
+            { label: t.nav.dropdownSeeAll, href: dealOfTheWeekHref },
+            ...deals.map((deal) => ({
+              label: deal.title[lang],
+              href: dealOfTheWeekHref,
+              note: deal.city[lang],
+            })),
+            { label: t.nav.howItWorks, href: `${homeHref}#how` },
+            { label: t.nav.trackRecord, href: `${homeHref}#numbers` },
+            { label: t.nav.contact, href: `${homeHref}#contact` },
+          ]}
+        />
+
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
           <LangSwitcher lang={lang} labels={t.langSwitch} />
           {/* The mock's "Client login" link pointed at #login, a section that
@@ -151,6 +170,7 @@ export function SiteNav({ lang }: { lang: Lang }) {
           <a
             href={BOOKING_URL}
             {...EXTERNAL_LINK_PROPS}
+            className="sre-navbook"
             style={{
               display: "inline-flex",
               alignItems: "center",

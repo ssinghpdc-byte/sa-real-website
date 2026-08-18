@@ -9,7 +9,7 @@ import type { HomeContent } from "@/content/home";
  */
 export function Pathway({ t }: { t: HomeContent["pathway"] }) {
   return (
-    <section className="sre-sec" id="pathway" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px 120px" }}>
+    <section className="sre-sec" id="pathway" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 var(--gutter) 120px" }}>
       <div className="overline" style={{ marginBottom: 24 }}>
         {t.eyebrow}
       </div>

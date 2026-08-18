@@ -14,7 +14,7 @@ import type { HomeContent } from "@/content/home";
  */
 export function Testimonials({ t }: { t: HomeContent["testimonials"] }) {
   return (
-    <section className="sre-sec" id="testimonials" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px 120px" }}>
+    <section className="sre-sec" id="testimonials" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 var(--gutter) 120px" }}>
       <div className="overline" style={{ marginBottom: 24 }}>
         {t.eyebrow}
       </div>
@@ -22,7 +22,7 @@ export function Testimonials({ t }: { t: HomeContent["testimonials"] }) {
         {t.heading}
       </h2>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(320px,1fr))", gap: 40 }}>
+      <div className="sre-autofit" style={{ ["--min" as string]: "320px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(320px,1fr))", gap: 40 }}>
         {t.items.map((item) => (
           <article key={item.name} style={{ display: "flex", flexDirection: "column", gap: 24 }}>
             <div

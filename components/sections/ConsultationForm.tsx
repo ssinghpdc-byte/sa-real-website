@@ -119,7 +119,7 @@ export function ConsultationForm({ t, lang }: { t: HomeContent["contact"]; lang:
           />
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
+        <div className="sre-field-pair" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
           <Input
             label={t.firstNameLabel}
             placeholder={t.firstNamePlaceholder}
@@ -135,7 +135,7 @@ export function ConsultationForm({ t, lang }: { t: HomeContent["contact"]; lang:
             error={fieldErrors.lastName}
           />
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
+        <div className="sre-field-pair" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
           <Input
             label={t.emailLabel}
             type="email"

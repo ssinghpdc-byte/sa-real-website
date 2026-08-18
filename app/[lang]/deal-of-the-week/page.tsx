@@ -124,6 +124,7 @@ export default async function DealOfTheWeekPage({
     <main>
       {/* ---------------------------------------------------------------- Hero */}
       <header
+        className="sre-split sre-pad-block"
         style={{
           maxWidth: "var(--container-max)",
           margin: "0 auto",
@@ -201,7 +202,7 @@ export default async function DealOfTheWeekPage({
         </div>
 
         <div style={{ position: "relative" }}>
-          <div style={{ borderRadius: "var(--radius-lg)", overflow: "hidden", height: "560px", background: "var(--surface-stone)" }}>
+          <div className="sre-hero-media" style={{ borderRadius: "var(--radius-lg)", overflow: "hidden", height: "560px", background: "var(--surface-stone)" }}>
             {deal.image ? (
               <PhotoLightbox photos={lightboxPhotos} startIndex={0} copy={t.gallery}>
                 <Image src={deal.image} alt={imageAlt} width={1370} height={911} priority style={{ width: "100%", height: "100%", objectFit: "cover" }} />
@@ -246,7 +247,7 @@ export default async function DealOfTheWeekPage({
 
       {/* --------------------------------------------------------- Facts grid */}
       <section style={{ maxWidth: "var(--container-max)", margin: "0 auto", padding: "24px var(--gutter) 96px" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: "16px" }}>
+        <div className="sre-autofit" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: "16px" }}>
           <div style={factCardStyle}>
             <div style={factLabelStyle}>{t.facts.locationLabel}</div>
             <div style={factValueStyle}>{t.facts.locationValue}</div>
@@ -306,7 +307,7 @@ export default async function DealOfTheWeekPage({
       {/* --------------------------------------------------- Why sign up first */}
       <section style={{ maxWidth: "var(--container-max)", margin: "0 auto", padding: "0 var(--gutter) 96px" }}>
         <DarkFeatureBand tone="green" eyebrow={t.whySignUp.eyebrow} heading={t.whySignUp.heading}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: "32px" }}>
+          <div className="sre-autofit" style={{ ["--min" as string]: "240px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: "32px" }}>
             {t.whySignUp.points.map((point) => (
               <div key={point.number}>
                 <div style={{ fontFamily: "var(--font-mono)", fontSize: "var(--text-caption)", letterSpacing: "var(--tracking-overline)", color: "var(--text-on-dark-muted)", marginBottom: "14px" }}>
@@ -326,7 +327,7 @@ export default async function DealOfTheWeekPage({
 
       {/* -------------------------------------------------------------- Timeline */}
       <section style={{ maxWidth: "var(--container-max)", margin: "0 auto", padding: "0 var(--gutter) 96px" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: "56px", alignItems: "start" }}>
+        <div className="sre-split sre-split-gap" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: "56px", alignItems: "start" }}>
           <div>
             <div style={{ ...factLabelStyle, marginBottom: "24px" }}>{t.timeline.eyebrow}</div>
             <h2
@@ -347,6 +348,7 @@ export default async function DealOfTheWeekPage({
               {t.timeline.rows.map((row, i, rows) => (
                 <div
                   key={i}
+                  className="sre-timeline-row"
                   style={{
                     display: "grid",
                     gridTemplateColumns: "120px minmax(0,1fr)",
@@ -378,10 +380,11 @@ export default async function DealOfTheWeekPage({
               renders fewer tiles rather than a hardcoded stand-in from another
               property. Captions stay on top of the image because they say what
               the picture is — a Musterbild, not the unit on sale. */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+          <div className="sre-photo-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
             {gridPhotos.map((photo, i) => (
               <div
                 key={photo.src}
+                className="sre-photo-tile"
                 style={{ borderRadius: "var(--radius-lg)", overflow: "hidden", height: "280px", position: "relative", background: "var(--surface-stone)" }}
               >
                 <PhotoLightbox photos={lightboxPhotos} startIndex={heroOffset + i} copy={t.gallery}>
@@ -411,8 +414,8 @@ export default async function DealOfTheWeekPage({
       </section>
 
       {/* -------------------------------------------------------------- Waitlist */}
-      <section id="waitlist" style={{ background: "var(--surface-wash-blue)", padding: "96px 0" }}>
-        <div style={{ maxWidth: "var(--container-max)", margin: "0 auto", padding: "0 var(--gutter)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "64px", alignItems: "center" }}>
+      <section id="waitlist" className="sre-sec" style={{ background: "var(--surface-wash-blue)", padding: "96px 0" }}>
+        <div className="sre-split sre-split-gap" style={{ maxWidth: "var(--container-max)", margin: "0 auto", padding: "0 var(--gutter)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "64px", alignItems: "center" }}>
           <div>
             <div style={{ ...factLabelStyle, marginBottom: "24px" }}>{t.waitlist.eyebrow}</div>
             <h2
@@ -454,6 +457,7 @@ export default async function DealOfTheWeekPage({
 function OpenCard({ eyebrow, headline, body }: { eyebrow: string; headline: string; body: string }) {
   return (
     <div
+      className="sre-hero-card"
       style={{
         position: "absolute",
         left: "-24px",

@@ -18,7 +18,7 @@ export function DealBand({ t, lang }: { t: HomeContent["dealBand"]; lang: Lang }
   const dealHref = href(lang, "/deal-of-the-week");
 
   return (
-    <section className="sre-sec" id="deals" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px 120px" }}>
+    <section className="sre-sec" id="deals" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 var(--gutter) 120px" }}>
       <Link href={dealHref} style={{ textDecoration: "none", color: "inherit", display: "block" }}>
         <div
           className="sre-split"

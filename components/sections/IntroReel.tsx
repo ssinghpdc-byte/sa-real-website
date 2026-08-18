@@ -18,7 +18,7 @@ export function IntroReel({ t, lang }: { t: HomeContent["reel"]; lang: Lang }) {
       style={{
         maxWidth: 1280,
         margin: "0 auto",
-        padding: "120px 40px 0",
+        padding: "120px var(--gutter) 0",
         display: "grid",
         gridTemplateColumns: "minmax(0,1fr) minmax(0,.75fr)",
         gap: 64,

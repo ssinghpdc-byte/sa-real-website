@@ -71,7 +71,7 @@ export function DarkFeatureBand({ tone = "green", eyebrow, heading, body, childr
   };
 
   return (
-    <section style={sectionStyle}>
+    <section className="sre-band" style={sectionStyle}>
       {eyebrow && <div style={eyebrowStyle}>{eyebrow}</div>}
 
       {heading && <h3 style={headingStyle}>{heading}</h3>}

@@ -113,6 +113,18 @@ distinct for it to lead.
 
 ## Architecture, and why
 
+- **Every breakpoint lives in one place.** The design system is inline `style`
+  objects, and an inline style cannot hold a media query - so `app/globals.css`
+  ends with a documented "Responsive layer" that is the only place the site is
+  made to work on a phone. Its collapse rules use `!important` on purpose:
+  inline styles beat class selectors, so the desktop layout stays inline in the
+  component and the small-screen override lives in that layer. Two traps worth
+  knowing before touching it: `repeat(auto-fit, minmax(320px, 1fr))` does *not*
+  shrink below 320px and will push a 360px phone sideways (hence
+  `.sre-autofit`, which wraps the track in `min(100%, …)`), and a bare `1fr`
+  track floors at its content's min-content width - two `<input>`s side by side
+  set a ~460px floor that no parent can undo, which is why `input, select,
+  textarea` are given `min-width: 0` globally.
 - **No CSS framework.** The design system is inline `style` objects keyed on
   CSS variables; `app/globals.css` carries its 147 tokens verbatim. Tailwind
   would fight it. Use the semantic aliases (`--surface-*`, `--text-*`,

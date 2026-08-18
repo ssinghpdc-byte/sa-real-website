@@ -11,7 +11,7 @@ export function Hero({ t }: { t: HomeContent["hero"] }) {
       style={{
         maxWidth: 1280,
         margin: "0 auto",
-        padding: "88px 40px 56px",
+        padding: "88px var(--gutter) 56px",
         display: "grid",
         gridTemplateColumns: "minmax(0,1.05fr) minmax(0,.95fr)",
         gap: 64,
@@ -73,6 +73,7 @@ export function Hero({ t }: { t: HomeContent["hero"] }) {
 
       <div style={{ position: "relative" }}>
         <div
+          className="sre-hero-media"
           style={{
             borderRadius: 22,
             overflow: "hidden",

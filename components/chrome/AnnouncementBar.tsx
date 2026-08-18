@@ -10,6 +10,7 @@ export function AnnouncementBar({ lang }: { lang: Lang }) {
 
   return (
     <div
+      className="sre-announce"
       style={{
         background: "#000000",
         color: "#ffffff",

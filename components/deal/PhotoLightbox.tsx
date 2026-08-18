@@ -159,7 +159,7 @@ export function PhotoLightbox({
               </button>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: "16px", minHeight: 0 }}>
+            <div className="sre-lightbox-row" style={{ display: "flex", alignItems: "center", gap: "16px", minHeight: 0 }}>
               {photos.length > 1 && (
                 <button type="button" onClick={() => step(-1)} aria-label={copy.previous} style={controlStyle}>
                   ‹
