@@ -26,6 +26,7 @@
 
 import { NextResponse } from "next/server";
 import { sendDoiContact } from "@/lib/brevo";
+import { dealBySlug } from "@/content/deals";
 import {
   EQUITY_BAND_LABELS,
   clientKey,
@@ -37,6 +38,13 @@ import {
 } from "@/lib/forms";
 
 export const runtime = "nodejs";
+
+/** Street address if we have one, else the district — never the slug alone. */
+function dealLabel(slug: string): string {
+  const deal = dealBySlug(slug);
+  if (!deal) return slug;
+  return deal.address ?? deal.district.de;
+}
 
 export async function POST(request: Request) {
   if (await isBotRequest()) {
@@ -87,7 +95,11 @@ export async function POST(request: Request) {
       NACHNAME: data.lastName,
       SMS: data.phone,
       EQUITY_BAND: EQUITY_BAND_LABELS[data.equityBand],
+      SOURCE: "Website — Warteliste",
+      // DEAL_ID is the machine key a future backoffice matches on; DEAL is the
+      // human-readable one so the contact is recognisable in Brevo's UI.
       DEAL_ID: data.dealId,
+      DEAL: dealLabel(data.dealId),
     },
   });
 

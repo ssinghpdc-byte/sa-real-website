@@ -32,6 +32,15 @@ export type Deal = {
   city: Record<Lang, string>;
   /** "Leipzig · Südvorstadt" — the district line above a card title. */
   district: Record<Lang, string>;
+  /**
+   * Street address, e.g. "Landgrabenstraße 65, 90441 Nürnberg-Steinbühl".
+   *
+   * NOT rendered on the website — it exists so a waitlist signup arrives in
+   * Brevo tagged with the property a human can recognise, rather than only the
+   * `slug`. Falls back to `district` when absent. Safe to hold here because it
+   * is an address, not a figure; the bands-only rule is about prices.
+   */
+  address?: string;
   title: Record<Lang, string>;
 
   /** Bands, never exact values. Rendered verbatim. */
@@ -60,6 +69,7 @@ export const DEALS: Deal[] = [
     dealOfTheWeek: true,
     city: { de: "Leipzig", en: "Leipzig" },
     district: { de: "Leipzig · Südvorstadt", en: "Leipzig · Südvorstadt" },
+    address: "[[TODO: Straße und Hausnummer]], Leipzig-Südvorstadt",
     title: {
       de: "Sanierter Altbau, 12 Einheiten",
       en: "Renovated Altbau, 12 units",

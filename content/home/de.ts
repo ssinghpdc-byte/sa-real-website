@@ -175,7 +175,12 @@ export const de = {
         heading: "Großes Verständnis und Transparenz",
         quote:
           "Ich möchte mich hiermit bei Sandeep und seinem Team für alles bedanken. Sie haben für uns den gesamten Prozess reibungslos gestaltet — von der Objektauswahl über die Besichtigung, die Finanzierung bis zum Notartermin und allen weiteren behördlichen Schritten. Das Beste daran ist ihre Transparenz und ihr Verständnis. Sandeep ist einer der wenigen, denen das Wohl der Kunden wichtiger ist als der eigene Gewinn. Alle Achtung vor seiner Arbeit. Ich wünsche ihm weiterhin viel Erfolg — und auf viele weitere gemeinsame Wohnungen.",
-        imageAlt: "Kunden mit dem Team von Sandeep Real Estate in Düsseldorf",
+        imageAlt:
+          "Kundin und Kunde mit einem Berater von Sandeep Real Estate vor einem Bürogebäude in Düsseldorf",
+        photo: "/assets/testimonial-debarshi.jpg",
+        photoWidth: 1200,
+        photoHeight: 1600,
+        photoPosition: "center 38%",
       },
       {
         initial: "K",
@@ -183,7 +188,12 @@ export const de = {
         heading: "Starke Unterstützung durch das ganze Team",
         quote:
           "Schon ab dem ersten Gespräch fühlte sich der gesamte Prozess strukturiert und ruhig an. Sandeep lieferte den strategischen Überblick, während Gagan und das Team für Rückfragen, Unterlagen und Koordination jederzeit erreichbar waren. Jeder Schritt wurde klar erklärt, die Kommunikation war schnell und zuverlässig. Es fühlte sich wirklich wie ein gut organisiertes Team an, das in meinem besten Interesse zusammenarbeitet.",
-        imageAlt: "Kunde beim Notartermin",
+        imageAlt:
+          "Kunde mit Vertragsunterlagen in der Hand, gemeinsam mit einem Berater vor dem Gebäudeeingang",
+        photo: "/assets/testimonial-khushpreet.jpg",
+        photoWidth: 900,
+        photoHeight: 1600,
+        photoPosition: "center 30%",
       },
       {
         initial: "R",
@@ -191,7 +201,12 @@ export const de = {
         heading: "Professionelles Team mit Blick fürs Detail",
         quote:
           "Am meisten beeindruckt hat mich, wie gut alles im Hintergrund organisiert war. Gagan und das Team haben sich um sämtliche Koordination, Unterlagen und Fragen sehr professionell und geduldig gekümmert, während Sandeep sich auf das große Ganze und die Strategie konzentrierte. Nichts wirkte chaotisch oder unklar. Man merkt, dass diesem Team Transparenz, Vorbereitung und langfristiger Erfolg der Kunden wichtig sind.",
-        imageAlt: "Kunden mit dem Team nach der Unterzeichnung",
+        imageAlt:
+          "Kundenpaar mit einem Berater von Sandeep Real Estate vor einem Bürogebäude in Düsseldorf",
+        photo: "/assets/testimonial-rajesh-meena.jpg",
+        photoWidth: 1200,
+        photoHeight: 1600,
+        photoPosition: "center 38%",
       },
       {
         initial: "A",
@@ -199,7 +214,12 @@ export const de = {
         heading: "Professionell, transparent und sehr geduldig",
         quote:
           "Der gesamte Prozess wirkte von Anfang an sehr professionell. Jede Frage wurde geduldig beantwortet, auch die einfachen. Ich habe mich zu keinem Zeitpunkt verurteilt oder gedrängt gefühlt. Alles war transparent, von den Zahlen bis zu den Risiken. Man spürt wirklich, dass hier langfristige Beziehungen mehr zählen als schnelle Abschlüsse.",
-        imageAlt: "Kunden mit ihrem Kaufvertrag",
+        imageAlt:
+          "Kundenpaar mit Vertragsunterlagen auf der Treppe vor einem Gebäude, mit einem Berater",
+        photo: "/assets/testimonial-arun-nilam.jpg",
+        photoWidth: 1200,
+        photoHeight: 1600,
+        photoPosition: "center 32%",
       },
       {
         initial: "B",
@@ -207,7 +227,12 @@ export const de = {
         heading: "Fühlt sich an wie ein Partner, nicht wie ein Makler",
         quote:
           "Das hier fühlte sich nicht an wie ein Gespräch mit einem Makler, sondern eher wie mit einem Partner, dem meine finanzielle Zukunft tatsächlich am Herzen liegt. Die Beratung war ehrlich, realistisch und auf meine Situation zugeschnitten. Ich kann das jedem nur empfehlen, der in Deutschland richtig investieren möchte — gerade als Ausländer.",
-        imageAlt: "Kunde bei der Schlüsselübergabe nach dem Notartermin",
+        imageAlt:
+          "Kunde im Gespräch mit einem Berater von Sandeep Real Estate",
+        photo: "/assets/testimonial-berkem.jpg",
+        photoWidth: 1080,
+        photoHeight: 1350,
+        photoPosition: "center 26%",
       },
     ],
   },

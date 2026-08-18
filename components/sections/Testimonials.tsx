@@ -44,7 +44,7 @@ export function Testimonials({ t }: { t: HomeContent["testimonials"] }) {
                   width={item.photoWidth ?? 1200}
                   height={item.photoHeight ?? 800}
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: item.photoPosition ?? "center 35%" }}
                 />
               ) : (
                 <span

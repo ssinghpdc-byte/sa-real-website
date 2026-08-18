@@ -274,6 +274,43 @@ export function clientKey(request: Request, route: string): string {
  * this repo has no such integration to point it at yet. Whoever wires that
  * up only needs to add a call at the end of this function.
  */
+/**
+ * Which Brevo settings the running deployment can actually see.
+ *
+ * Values are NEVER read or logged — only whether each name resolves to a
+ * non-empty string, plus the names of any BREVO_* vars that are present. That
+ * is enough to tell "the variable is missing from this environment" apart from
+ * "the variable is set but Brevo rejected it", which is the exact ambiguity
+ * that made a submission look like a Brevo problem when it was a Vercel env
+ * scoping problem.
+ *
+ * Vercel snapshots env vars into a deployment at build time and scopes them per
+ * environment, so a var added after the last build — or with Production
+ * unticked — is simply absent at runtime even though the dashboard shows it.
+ */
+export function brevoConfigPresence(): Record<string, unknown> {
+  const expected = [
+    "BREVO_API_KEY",
+    "BREVO_LIST_ID_CONSULTATION",
+    "BREVO_LIST_ID_WAITLIST",
+    "BREVO_DOI_TEMPLATE_ID_CONSULTATION",
+    "BREVO_DOI_TEMPLATE_ID_WAITLIST",
+    "NEXT_PUBLIC_SITE_URL",
+  ];
+  const present: Record<string, boolean> = {};
+  for (const name of expected) {
+    present[name] = Boolean(process.env[name] && process.env[name]!.trim().length > 0);
+  }
+  return {
+    present,
+    // Catches typos and stray whitespace in a variable NAME, e.g. "BREVO_APIKEY".
+    brevoVarNamesSeen: Object.keys(process.env)
+      .filter((k) => k.startsWith("BREVO"))
+      .sort(),
+    vercelEnv: process.env.VERCEL_ENV ?? "(unset)",
+  };
+}
+
 export function logLeadFallback(params: {
   route: "consultation" | "waitlist";
   lang: Lang;
@@ -289,6 +326,7 @@ export function logLeadFallback(params: {
       lang: params.lang,
       at: new Date().toISOString(),
       payload: params.payload,
+      config: brevoConfigPresence(),
       brevoStatus: params.brevoStatus,
       brevoBody: params.brevoBody,
     }),

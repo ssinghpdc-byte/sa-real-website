@@ -147,6 +147,16 @@ export type HomeContent = {
       /** Intrinsic pixel size of `photo`. Required by next/image when set. */
       photoWidth?: number;
       photoHeight?: number;
+      /**
+       * CSS `object-position` for the crop, e.g. "center 32%".
+       *
+       * These are portrait phone photos dropped into a short, near-square
+       * frame, so `cover` shows a horizontal band and a plain centre crop
+       * pushes faces towards the top edge. Each value below is set from
+       * where the faces actually sit in that particular shot. Defaults to
+       * "center 35%".
+       */
+      photoPosition?: string;
     }[];
   };
 

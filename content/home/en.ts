@@ -164,7 +164,12 @@ export const en = {
         heading: "Great understanding & transparency",
         quote:
           "Hereby I would like to thank Sandeep and his team for everything. They just made everything smooth for us from property selection, viewing, financing till notary and all other bureaucratic process. And the best part is their transparency and understanding. Sandeep is one of those few guys who concerns more about clients' betterment over his own profit. Hats off to his work. I wish him all the success in his life, and cheers for many more apartments to go with him together.",
-        imageAlt: "Clients with the Sandeep Real Estate team in Düsseldorf",
+        imageAlt:
+          "Clients with a Sandeep Real Estate adviser outside an office building in Düsseldorf",
+        photo: "/assets/testimonial-debarshi.jpg",
+        photoWidth: 1200,
+        photoHeight: 1600,
+        photoPosition: "center 38%",
       },
       {
         initial: "K",
@@ -172,7 +177,12 @@ export const en = {
         heading: "Strong support from the entire team",
         quote:
           "From the very first call, the whole team made the process feel structured and calm. Sandeep provided the strategic overview, while Gagan and the team were always available for follow-ups, documents and coordination. Every step was explained clearly and communication was fast and reliable. It really felt like a well-organized team working together in my best interest.",
-        imageAlt: "Client at the notary appointment",
+        imageAlt:
+          "Client holding contract documents alongside an adviser outside the building entrance",
+        photo: "/assets/testimonial-khushpreet.jpg",
+        photoWidth: 900,
+        photoHeight: 1600,
+        photoPosition: "center 30%",
       },
       {
         initial: "R",
@@ -180,7 +190,12 @@ export const en = {
         heading: "Professional team that actually cares about details",
         quote:
           "What impressed me most was how well everything was handled behind the scenes. Gagan and the team took care of all the coordination, documents and questions in a very professional and patient way, while Sandeep focused on the bigger picture and strategy. Nothing felt chaotic or unclear. You can tell this team values transparency, preparation and long-term client success.",
-        imageAlt: "Clients with the team after signing",
+        imageAlt:
+          "A client couple with a Sandeep Real Estate adviser outside an office building in Düsseldorf",
+        photo: "/assets/testimonial-rajesh-meena.jpg",
+        photoWidth: 1200,
+        photoHeight: 1600,
+        photoPosition: "center 38%",
       },
       {
         initial: "A",
@@ -188,7 +203,12 @@ export const en = {
         heading: "Professional, transparent and very patient",
         quote:
           "The entire process felt very professional from the first call onwards. Every question was answered patiently, even the basic ones. I never felt judged or pushed. Everything was transparent, from numbers to risks. You really feel that long-term relationships matter more here than quick deals.",
-        imageAlt: "Clients holding their purchase contract",
+        imageAlt:
+          "A client couple holding contract documents on the steps of a building, with an adviser",
+        photo: "/assets/testimonial-arun-nilam.jpg",
+        photoWidth: 1200,
+        photoHeight: 1600,
+        photoPosition: "center 32%",
       },
       {
         initial: "B",
@@ -196,7 +216,12 @@ export const en = {
         heading: "Feels like a partner, not a broker",
         quote:
           "This didn't feel like talking to a broker, but more like talking to a partner who actually cares about your financial future. The advice was honest, realistic and tailored to my situation. I can genuinely recommend this to anyone who wants to invest in Germany the right way, especially as a foreigner.",
-        imageAlt: "Client receiving the keys after the notary appointment",
+        imageAlt:
+          "Client in conversation with a Sandeep Real Estate adviser",
+        photo: "/assets/testimonial-berkem.jpg",
+        photoWidth: 1080,
+        photoHeight: 1350,
+        photoPosition: "center 26%",
       },
     ],
   },
