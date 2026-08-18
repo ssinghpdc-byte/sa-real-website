@@ -4,7 +4,7 @@
  * Request  (application/json):
  *   {
  *     firstName: string, lastName: string, email: string, phone: string,
- *     equityBand: "10k" | "20k-50k" | "over-50k",
+ *     equityBand: "up-to-20k" | "20k-50k" | "over-50k",
  *     dealId: string,     // a slug from content/deals.ts — the mock's hidden `deal_id`
  *     lang: "de" | "en",
  *     website?: string    // honeypot — must stay empty

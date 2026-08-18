@@ -119,7 +119,7 @@ export const de = {
       phonePlaceholder: "+49 …",
       equityLabel: "Verfügbares Eigenkapital",
       equityOptions: {
-        "10k": "10.000 €",
+        "up-to-20k": "Bis 20.000 €",
         "20k-50k": "20.000 € - 50.000 €",
         "over-50k": "Über 50.000 €",
       },

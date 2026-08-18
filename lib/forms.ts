@@ -73,7 +73,7 @@ const honeypotSchema = z.string().max(500).optional();
 export const GOALS = ["rental-income", "capital-growth", "own-use"] as const;
 export type Goal = (typeof GOALS)[number];
 
-export const EQUITY_BANDS = ["10k", "20k-50k", "over-50k"] as const;
+export const EQUITY_BANDS = ["up-to-20k", "20k-50k", "over-50k"] as const;
 export type EquityBand = (typeof EQUITY_BANDS)[number];
 
 /**
@@ -82,7 +82,7 @@ export type EquityBand = (typeof EQUITY_BANDS)[number];
  * so it must not change with the visitor's language.
  */
 export const EQUITY_BAND_LABELS: Record<EquityBand, string> = {
-  "10k": "€10,000",
+  "up-to-20k": "Up to €20,000",
   "20k-50k": "€20,000 - €50,000",
   "over-50k": "Over €50,000",
 };

@@ -115,7 +115,7 @@ export const en = {
       phonePlaceholder: "+49 …",
       equityLabel: "Equity available",
       equityOptions: {
-        "10k": "€10,000",
+        "up-to-20k": "Up to €20,000",
         "20k-50k": "€20,000 - €50,000",
         "over-50k": "Over €50,000",
       },
