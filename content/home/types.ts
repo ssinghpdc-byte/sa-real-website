@@ -135,6 +135,18 @@ export type HomeContent = {
       heading: string;
       quote: string;
       imageAlt: string;
+      /**
+       * Optional path under /public, e.g. "/assets/testimonial-debarshi.jpg".
+       * Omit it and the card renders the initial-avatar placeholder instead —
+       * which is the honest default, since a stock photo of a stranger under a
+       * named client's quote would be a misrepresentation. Only add a real
+       * photo of the person (or of them with the team) that you have their
+       * permission to publish.
+       */
+      photo?: string;
+      /** Intrinsic pixel size of `photo`. Required by next/image when set. */
+      photoWidth?: number;
+      photoHeight?: number;
     }[];
   };
 

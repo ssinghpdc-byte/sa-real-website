@@ -216,3 +216,37 @@ which Brevo lists, DOI templates and attributes still need creating.
 Pointing `sa-real.de` at Vercel changes only the **apex A record and the `www`
 CNAME** at Strato. The Brevo DKIM CNAMEs, the `brevo-code` TXT and the DMARC
 record are untouched, so **email keeps working**.
+
+### Adding a testimonial photo
+
+Photos are a **data change**, not a component change — and each card falls back
+to its initial-avatar placeholder until a photo exists, so you can add them one
+at a time.
+
+1. Put the file in `public/assets/`, e.g. `public/assets/testimonial-debarshi.jpg`.
+   Roughly 1200×800 or larger, landscape; the frame is 320px tall and crops to
+   `object-fit: cover`. `next/image` handles compression and modern formats, so
+   commit the good original rather than a pre-squashed one.
+2. Add `photo` (and ideally the real pixel dimensions) to that person's entry in
+   **both** `content/home/de.ts` and `content/home/en.ts`:
+
+   ```ts
+   {
+     initial: "D",
+     name: "Debarshi",
+     heading: "…",
+     quote: "…",
+     imageAlt: "Debarshi mit dem Team von Sandeep Real Estate in Düsseldorf",
+     photo: "/assets/testimonial-debarshi.jpg",
+     photoWidth: 1200,
+     photoHeight: 800,
+   }
+   ```
+
+`imageAlt` is already there and is used as the `alt` text, so write it as a
+description of the actual picture.
+
+**Only use a real photo of that person**, or of them with the team, that you
+have their permission to publish. A stock face under a named client's quote is
+a misrepresentation, not a placeholder — which is why the fallback exists and
+why it is fine to ship cards without photos indefinitely.
