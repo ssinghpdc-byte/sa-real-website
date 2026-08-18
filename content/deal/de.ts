@@ -119,10 +119,9 @@ export const de = {
       phonePlaceholder: "+49 …",
       equityLabel: "Verfügbares Eigenkapital",
       equityOptions: {
-        "under-50k": "Unter 50.000 €",
-        "50k-100k": "50.000 € – 100.000 €",
-        "100k-200k": "100.000 € – 200.000 €",
-        "over-200k": "Über 200.000 €",
+        "10k": "10.000 €",
+        "20k-50k": "20.000 € - 50.000 €",
+        "over-50k": "Über 50.000 €",
       },
       submitLabel: "Zur Warteliste anmelden",
       submittingLabel: "Wird gesendet …",

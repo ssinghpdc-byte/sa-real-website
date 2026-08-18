@@ -115,10 +115,9 @@ export const en = {
       phonePlaceholder: "+49 …",
       equityLabel: "Equity available",
       equityOptions: {
-        "under-50k": "Under €50,000",
-        "50k-100k": "€50,000 – €100,000",
-        "100k-200k": "€100,000 – €200,000",
-        "over-200k": "Over €200,000",
+        "10k": "€10,000",
+        "20k-50k": "€20,000 - €50,000",
+        "over-50k": "Over €50,000",
       },
       submitLabel: "Join the waiting list",
       submittingLabel: "Submitting …",

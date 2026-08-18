@@ -14,8 +14,8 @@ import { Button, Input, Select } from "@/components/ds";
 import type { Lang } from "@/lib/i18n";
 import type { DealPageContent } from "@/content/deal/types";
 
-type EquityBand = "under-50k" | "50k-100k" | "100k-200k" | "over-200k";
-const EQUITY_BANDS: EquityBand[] = ["under-50k", "50k-100k", "100k-200k", "over-200k"];
+type EquityBand = "10k" | "20k-50k" | "over-50k";
+const EQUITY_BANDS: EquityBand[] = ["10k", "20k-50k", "over-50k"];
 
 type FormErrorCode = keyof DealPageContent["waitlist"]["form"]["errors"];
 

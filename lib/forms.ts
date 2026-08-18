@@ -73,15 +73,18 @@ const honeypotSchema = z.string().max(500).optional();
 export const GOALS = ["rental-income", "capital-growth", "own-use"] as const;
 export type Goal = (typeof GOALS)[number];
 
-export const EQUITY_BANDS = ["under-50k", "50k-100k", "100k-200k", "over-200k"] as const;
+export const EQUITY_BANDS = ["10k", "20k-50k", "over-50k"] as const;
 export type EquityBand = (typeof EQUITY_BANDS)[number];
 
-/** The exact label Brevo's `EQUITY_BAND` attribute gets, per the plan. */
+/**
+ * The exact label Brevo's `EQUITY_BAND` attribute gets. Locale-independent on
+ * purpose: the attribute is read by humans in Brevo and matched by automations,
+ * so it must not change with the visitor's language.
+ */
 export const EQUITY_BAND_LABELS: Record<EquityBand, string> = {
-  "under-50k": "Under €50,000",
-  "50k-100k": "€50,000 – €100,000",
-  "100k-200k": "€100,000 – €200,000",
-  "over-200k": "Over €200,000",
+  "10k": "€10,000",
+  "20k-50k": "€20,000 - €50,000",
+  "over-50k": "Over €50,000",
 };
 
 // ---------------------------------------------------------------------------

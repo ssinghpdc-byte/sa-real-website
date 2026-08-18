@@ -114,7 +114,8 @@ export type DealPageContent = {
       phoneLabel: string;
       phonePlaceholder: string;
       equityLabel: string;
-      equityOptions: Record<"under-50k" | "50k-100k" | "100k-200k" | "over-200k", string>;
+      /** Keys must stay in step with `EQUITY_BANDS` in `lib/forms.ts`. */
+      equityOptions: Record<"10k" | "20k-50k" | "over-50k", string>;
       submitLabel: string;
       submittingLabel: string;
       disclaimer: string;
