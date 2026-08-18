@@ -186,8 +186,26 @@ which Brevo lists, DOI templates and attributes still need creating.
 - [ ] **BotID only classifies on Vercel.** Off-platform it fails open by design
       (see `isBotRequest()`), so locally the honeypot and zod are the only spam
       defences.
-- [ ] **Vercel project**: `vercel link`, set env vars, deploy a preview, get
-      sign-off.
+- [x] **Vercel project** — `sa-real` (team `danmullerstrava-9771s-projects`),
+      linked to this repo on `main`, Node 24. **Every push to `main` now
+      auto-deploys.**
+- [ ] **Five env vars still unset in Vercel.** `BREVO_API_KEY` is set; the
+      forms also need `BREVO_LIST_ID_CONSULTATION=3`,
+      `BREVO_LIST_ID_WAITLIST=4`, `BREVO_DOI_TEMPLATE_ID_CONSULTATION=10`,
+      `BREVO_DOI_TEMPLATE_ID_WAITLIST=11` and `NEXT_PUBLIC_SITE_URL`. Until
+      then Brevo rejects the call and the lead only reaches the
+      `[LEAD-FALLBACK]` log.
+- [ ] **Deployment protection hides the site.** Vercel Authentication is on
+      for `all_except_custom_domains`, so every `.vercel.app` URL — including
+      `/api/*` — redirects to Vercel SSO. Two consequences: to show someone
+      the preview, generate a `?_vercel_share=` link (expires in 23h) rather
+      than turning protection off, and **the forms cannot be tested from a
+      `.vercel.app` URL** because the API route is protected too. Pointing
+      `sa-real.de` at the project exempts it and makes both work.
+- [ ] **End-to-end email test not yet run.** The DOI setup is verified
+      structurally (sender, `optin` tag, `{{ doubleoptin }}`,
+      `doiTemplate:true`, request body matches Brevo's required fields) but no
+      confirmation mail has actually been sent.
 - [ ] **Not yet verified**: the in-browser hydration-warning check and the
       side-by-side visual diff against the original `.dc.html` mocks at 1440px
       and 390px. Both need a browser and are the first thing to do on a preview
