@@ -28,17 +28,19 @@ export type Deal = {
   /** True for the single deal surfaced at /deal-of-the-week. */
   dealOfTheWeek?: boolean;
 
-  /** "Leipzig" — used by the nav dropdown and the city filter. */
+  /** "Nürnberg" — used by the nav dropdown and the city filter. */
   city: Record<Lang, string>;
-  /** "Leipzig · Südvorstadt" — the district line above a card title. */
+  /** "Nürnberg · Südstadt" — the district line above a card title. */
   district: Record<Lang, string>;
   /**
-   * Street address, e.g. "Landgrabenstraße 65, 90441 Nürnberg-Steinbühl".
+   * Optional locality label, e.g. "Nürnberg-Südstadt", carried so a waitlist
+   * signup arrives in Brevo tagged with something a human recognises rather
+   * than only the `slug`. Falls back to `district` when absent.
    *
-   * NOT rendered on the website — it exists so a waitlist signup arrives in
-   * Brevo tagged with the property a human can recognise, rather than only the
-   * `slug`. Falls back to `district` when absent. Safe to hold here because it
-   * is an address, not a figure; the bands-only rule is about prices.
+   * Never the street and house number. This file is compiled into the
+   * JavaScript the visitor downloads, so anything here is public whether or not
+   * the UI renders it - and the exact address of a building that is still
+   * selling off-market is not ours to publish.
    */
   address?: string;
   title: Record<Lang, string>;
@@ -47,10 +49,30 @@ export type Deal = {
   priceBand: string;
   sizeBand: string;
   yieldBand: string;
+  /**
+   * First-year deductible refurbishment cost (Erhaltungsaufwand), as a band.
+   * Optional: only refurbishment deals have one. Whatever renders it must also
+   * carry the "deduction, not a refund" caveat — read as cash it overstates
+   * the benefit by roughly the inverse of the marginal rate.
+   */
+  taxBand?: string;
 
   /** Path under /public, or null to render the design's placeholder frame. */
   image: string | null;
   imageAlt: Record<Lang, string>;
+
+  /**
+   * Secondary photography for the deal page's photo grid. Per-deal data, so it
+   * lives here rather than in `content/deal/*.ts` — swapping the deal is then a
+   * single-file edit. `caption` is rendered over the tile; keep it honest about
+   * what the image actually is (a render, a Musterbild) rather than implying it
+   * is the unit being sold.
+   */
+  photos?: {
+    src: string;
+    alt: Record<Lang, string>;
+    caption: Record<Lang, string>;
+  }[];
 
   /**
    * ISO 8601 instant the release countdown runs to, with an explicit offset.
@@ -64,25 +86,73 @@ export type Deal = {
 
 export const DEALS: Deal[] = [
   {
-    slug: "leipzig-suedvorstadt-altbau",
+    slug: "nuernberg-suedstadt",
     status: "waitlist",
     dealOfTheWeek: true,
-    city: { de: "Leipzig", en: "Leipzig" },
-    district: { de: "Leipzig · Südvorstadt", en: "Leipzig · Südvorstadt" },
-    address: "[[TODO: Straße und Hausnummer]], Leipzig-Südvorstadt",
+    city: { de: "Nürnberg", en: "Nuremberg" },
+    district: { de: "Nürnberg · Südstadt", en: "Nuremberg · Südstadt" },
+    // Street deliberately omitted - the exact address stays off the public site
+    // and out of the client bundle. `district` is what a signup is tagged with.
     title: {
-      de: "Sanierter Altbau, 12 Einheiten",
-      en: "Renovated Altbau, 12 units",
+      de: "Wohnhaus von 1958, 17 Einheiten",
+      en: "1958 building, 17 units",
     },
-    priceBand: "€200k – €300k",
-    sizeBand: "52 – 78 m²",
-    yieldBand: "4 – 5%",
-    image: "/assets/property-balcony.jpg",
+    // Bands over the ten units still available (WE1, 2, 4, 5, 6, 7, 9, 10, 11,
+    // 13). The seven reserved units are the seven smallest in the building, so
+    // the size band starts higher than the building's own range.
+    priceBand: "€215k – €450k",
+    sizeBand: "60 – 82 m²",
+    // Gross yield (Bruttorendite) — that is what the exposés state. 4.4% on the
+    // tenanted units, 5.2 – 5.3% on the refurbished WG units.
+    yieldBand: "4.4 – 5.3%",
+    // Erhaltungsaufwand in year one across the available refurbished units
+    // (€46,200 – €53,500). The building as a whole starts at €28,500, but those
+    // smaller units are all reserved.
+    taxBand: "€46k – €54k",
+    image: "/assets/deal-nuernberg-facade.jpg",
     imageAlt: {
-      de: "Sanierte Wohnung in Leipzig-Südvorstadt",
-      en: "Renovated apartment in Leipzig Südvorstadt",
+      de: "Visualisierung der Fassade, Wohnhaus in der Nürnberger Südstadt",
+      en: "Visualisation of the facade, apartment building in Nuremberg Südstadt",
     },
-    releaseAt: "2026-08-24T18:00:00+02:00",
+    photos: [
+      {
+        src: "/assets/deal-nuernberg-kitchen.jpg",
+        alt: {
+          de: "Einbauküche und Arbeitsplatz nach der Sanierung",
+          en: "Fitted kitchen and workspace after refurbishment",
+        },
+        caption: { de: "Küche · Musterbild", en: "Kitchen · sample image" },
+      },
+      {
+        src: "/assets/deal-nuernberg-bathroom.jpg",
+        alt: {
+          de: "Neues Badezimmer mit Walk-in-Dusche nach der Sanierung",
+          en: "New bathroom with walk-in shower after refurbishment",
+        },
+        caption: { de: "Bad · Musterbild", en: "Bathroom · sample image" },
+      },
+      {
+        src: "/assets/deal-nuernberg-bedroom-balcony.jpg",
+        alt: {
+          de: "Zimmer mit Balkonzugang und Arbeitsplatz nach der Sanierung",
+          en: "Room with balcony access and desk after refurbishment",
+        },
+        caption: { de: "Zimmer · Musterbild", en: "Room · sample image" },
+      },
+      {
+        src: "/assets/deal-nuernberg-bedroom.jpg",
+        alt: {
+          de: "Möbliertes Zimmer mit Einbauschrank nach der Sanierung",
+          en: "Furnished room with fitted wardrobe after refurbishment",
+        },
+        caption: { de: "Zimmer · Musterbild", en: "Room · sample image" },
+      },
+    ],
+    // No `releaseAt`: this building is already selling — seven of the 17 units
+    // are reserved — so there is nothing to count down to. The deal page reads
+    // the absence as "reservation open" and renders the open card instead of a
+    // countdown. Set this again for the next deal that has a real release date
+    // ahead of it.
   },
   // Only the deal that actually has a page lives here. The design mock listed
   // three, but there is one deal page, so the other two rendered in the nav

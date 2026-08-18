@@ -95,7 +95,7 @@ export async function POST(request: Request) {
       NACHNAME: data.lastName,
       SMS: data.phone,
       EQUITY_BAND: EQUITY_BAND_LABELS[data.equityBand],
-      SOURCE: "Website — Warteliste",
+      SOURCE: "Website - Warteliste",
       // DEAL_ID is the machine key a future backoffice matches on; DEAL is the
       // human-readable one so the contact is recognisable in Brevo's UI.
       DEAL_ID: data.dealId,

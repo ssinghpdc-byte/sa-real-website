@@ -26,7 +26,7 @@ export type DealPageContent = {
     overline: string;
     pillStatus: string;
     pillWaitlist: string;
-    /** "Leipzig · Südvorstadt" — falls back to deal.district if unset. */
+    /** "Nürnberg · Südstadt" — falls back to deal.district if unset. */
     subheadline: string;
     body: string;
     ctaJoin: string;
@@ -56,6 +56,10 @@ export type DealPageContent = {
     builtRenovatedValue: string;
     priceRangeLabel: string;
     yieldLabel: string;
+    /** Label over `deal.taxBand`; the card renders only when the deal has one. */
+    taxLabel: string;
+    /** Sits under the tax card's band — the "deduction, not a refund" guard. */
+    taxNote: string;
     chips: string[];
     disclaimer: string;
   };
@@ -69,13 +73,20 @@ export type DealPageContent = {
   timeline: {
     eyebrow: string;
     heading: string;
-    documentsBody: string;
-    reservationBody: string;
-    publicBody: string;
-    floorPlanCaption: string;
-    facadeCaption: string;
+    /**
+     * The schedule rows, written per deal rather than derived from
+     * `deal.releaseAt`: once a building is already selling, "release + 2 days"
+     * stops describing anything real. `date` is a short label ("18. Aug.",
+     * "Laufend", "08/2027") and is rendered verbatim, so it must be updated
+     * with the deal. The last row renders muted, as the one still ahead.
+     */
+    rows: { date: string; body: string }[];
+    /**
+     * The one tile in the photo grid that stays a placeholder on purpose: the
+     * cost breakdown is waiting-list-only, so the empty frame is the point.
+     * Photo alts and captions are per-deal data — see `Deal.photos`.
+     */
     costBreakdownCaption: string;
-    bathroomAlt: string;
   };
 
   waitlist: {

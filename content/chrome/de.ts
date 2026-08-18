@@ -8,7 +8,7 @@ import type { ChromeContent } from "./types";
 export const de = {
   announcement: {
     // Eine Bandbreite, keine exakte Zahl — dieser String steht im HTML jeder Seite.
-    text: "Neues Leipzig-Portfolio — 14 Einheiten, 4 – 5 % Nettorendite",
+    text: "Nürnberg Südstadt - 17 Einheiten, Sanierung im Kaufjahr abzugsfähig",
     ctaLabel: "Zum Angebot",
   },
 

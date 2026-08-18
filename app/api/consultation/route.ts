@@ -91,7 +91,7 @@ export async function POST(request: Request) {
       GOAL: GOAL_ATTRIBUTE[data.goal] ?? data.goal,
       // Where the lead came from. The list already implies it, but having it
       // on the contact means one glance answers "deal or general enquiry?".
-      SOURCE: "Website — Erstgespräch",
+      SOURCE: "Website - Erstgespräch",
     },
   });
 

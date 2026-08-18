@@ -4,7 +4,7 @@ import type { ChromeContent } from "./types";
 export const en = {
   announcement: {
     // A band, not an exact figure — this string ships in every page's HTML.
-    text: "New Leipzig portfolio — 14 units, 4 – 5% net yield",
+    text: "Nuremberg Südstadt - 17 units, refurbishment deductible in year one",
     ctaLabel: "See the deal",
   },
 

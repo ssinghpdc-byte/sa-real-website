@@ -77,9 +77,32 @@ alone decide where it appears:
 - `status` — `coming-soon` · `waitlist` · `preview` · `live` · `sold`, the
   5-phase campaign model. Anything not `sold` shows in the nav dropdown.
 - `dealOfTheWeek: true` — the one deal `/deal-of-the-week` renders. Exactly one.
-- `releaseAt` — an ISO instant **with an explicit offset** (`+02:00`). The
-  countdown and the timeline dates derive from it. Never a bare date.
+- `releaseAt` — an ISO instant **with an explicit offset** (`+02:00`) for a deal
+  whose release is still ahead of it; the hero then renders the live countdown.
+  Never a bare date. **Omit it** for a deal that is already selling: the page
+  reads the absence as "reservation open" and server-renders the open card
+  instead, which is what the countdown's elapsed state cannot do before
+  hydration (until the client effect runs it would show an all-zero clock).
 - `image: null` renders the design's placeholder frame, not a broken image.
+- `photos` — up to three fill the deal page's photo grid alongside the
+  deliberately empty "cost breakdown" tile. Captions render over the image and
+  must say what the picture *is* (`Musterbild`, a visualisation), never imply it
+  is the unit on sale.
+- `taxBand` — optional first-year `Erhaltungsaufwand` band. Whatever renders it
+  also renders `facts.taxNote` ("a deduction, not a refund"); read as cash in
+  hand the band overstates the benefit by roughly the inverse of the marginal
+  rate.
+- The timeline's date labels are written per deal in `content/deal/*.ts`
+  (`timeline.rows`), not derived from `releaseAt` — once a building is already
+  selling, "release + 2 days" describes nothing. Update them with the deal.
+
+The deal currently live is the **Nürnberg-Südstadt** building: 1958, 17 units, seven reserved, ten available; the tax case is the lead
+argument. Facts come from the 17 exposés in `work-sa/newsletter/Alexanderstr/`
+and match the reviewed Brevo campaign there. **Deliberately not on the site:**
+that campaign's "close to €60,000 in tax back over ten years" line — it is a
+projection assembled from Sandeep's own cashflow assumptions, not a
+seller-supplied figure, and it needs his sign-off. The page states the deduction
+as a band and leaves the cash arithmetic to the Erstgespräch.
 
 There is currently **one** deal in the list, on purpose: there is one deal page,
 so extra entries showed up in the nav dropdown as separate links that all
@@ -174,7 +197,9 @@ which Brevo lists, DOI templates and attributes still need creating.
 - [ ] **Brevo setup**: neither target list nor a branded DOI template exists;
       the account has `VORNAME`/`NACHNAME`, not `FIRSTNAME`/`LASTNAME`. Decide
       whether to create the plan's attribute names or reuse the German ones.
-- [ ] **Photography.** Only 3 real photos are in use. The five testimonial
+- [ ] **Photography.** The deal page now runs on five real photos of the
+      Nürnberg building (one facade *visualisation*, four Musterbilder — captioned as
+      such); Home still uses the two generic property photos. The five testimonial
       portraits ship photo-less by design. A transparent-background `logo.png`
       is an open ask — the current file has no alpha, which is why the footer
       sits it on a white chip.

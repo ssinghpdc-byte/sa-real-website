@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     template: "%s · Sandeep Real Estate",
   },
   description:
-    "Kapitalanlage-Immobilien in Deutschland — begleitet von der ersten Frage bis zum Notartermin.",
+    "Kapitalanlage-Immobilien in Deutschland - begleitet von der ersten Frage bis zum Notartermin.",
 };
 
 export default async function RootLayout({

@@ -20,13 +20,13 @@ import { CtaLink } from "@/components/ui/CtaLink";
 const COPY: Record<Lang, { overline: string; heading: string; body: string; cta: string }> = {
   de: {
     overline: "Anmeldung bestätigt",
-    heading: "Danke — Sie stehen auf der Liste.",
+    heading: "Danke - Sie stehen auf der Liste.",
     body: "Wir melden uns, sobald das Objekt freigegeben wird. Wenn Sie nicht warten möchten: buchen Sie direkt ein Erstgespräch, dann gehen wir Ihre Zahlen gemeinsam durch.",
     cta: "Erstgespräch buchen",
   },
   en: {
     overline: "Signup confirmed",
-    heading: "Thank you — you're on the list.",
+    heading: "Thank you - you're on the list.",
     body: "We'll be in touch as soon as the property is released. If you'd rather not wait, book a first call and we'll go through your figures together.",
     cta: "Book a first call",
   },

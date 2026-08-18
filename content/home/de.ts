@@ -13,7 +13,7 @@ export const de = {
     eyebrow: "Über 20.000 Investoren und Fachkräfte folgen uns",
     heading: "Strukturierte Immobilieninvestments in Deutschland",
     subheading: "Für internationale Fachkräfte",
-    body: "Wir helfen Expats und internationalen Fachkräften, durch steuerlich durchdachte, strukturierte Immobilieninvestments langfristig Vermögen aufzubauen — auf dem deutschen Markt.",
+    body: "Wir helfen Expats und internationalen Fachkräften, durch steuerlich durchdachte, strukturierte Immobilieninvestments langfristig Vermögen aufzubauen - auf dem deutschen Markt.",
     ctaPrimary: "Kostenloses Strategiegespräch vereinbaren",
     ctaSecondary: "Mehr erfahren",
     portraitAlt: "Sandeep, lizenzierter Immobilienmakler",
@@ -62,7 +62,7 @@ export const de = {
       },
       {
         heading: "Bis zum Notartermin begleitet",
-        body: "Finanzierung, Vertragsprüfung und Notartermin — wir übernehmen das, auf Deutsch.",
+        body: "Finanzierung, Vertragsprüfung und Notartermin - wir übernehmen das, auf Deutsch.",
         linkLabel: "Was wir übernehmen",
       },
     ],
@@ -83,7 +83,7 @@ export const de = {
     eyebrow: "Der Prozess",
     heading: "The Expat Property Pathway™",
     intro:
-      "Ein durchgängiges, bewährtes System für Expats, die in deutsche Immobilien investieren — von der Strategie bis zum Eigentum.",
+      "Ein durchgängiges, bewährtes System für Expats, die in deutsche Immobilien investieren - von der Strategie bis zum Eigentum.",
     steps: [
       {
         heading: "Strategie & Klarheit über die Investition",
@@ -99,18 +99,18 @@ export const de = {
       },
       {
         heading: "Due Diligence, Zahlen & Risikotransparenz",
-        body: "Kein Kauf ins Blaue hinein. Jede Entscheidung muss auf dem Papier funktionieren — klare Kosten- und Cashflow-Übersicht, Marktbewertung und offen erklärte Risikofaktoren.",
+        body: "Kein Kauf ins Blaue hinein. Jede Entscheidung muss auf dem Papier funktionieren - klare Kosten- und Cashflow-Übersicht, Marktbewertung und offen erklärte Risikofaktoren.",
       },
       {
         heading: "Notartermin & Abwicklung",
-        body: "Deutschland ist ein notargeführter Markt. Wir übernehmen Vorbereitung, Koordination und die verständliche Erklärung des Kaufprozesses — keine Verwirrung, keine Überraschungen, volle Transparenz.",
+        body: "Deutschland ist ein notargeführter Markt. Wir übernehmen Vorbereitung, Koordination und die verständliche Erklärung des Kaufprozesses - keine Verwirrung, keine Überraschungen, volle Transparenz.",
       },
       {
         heading: "After-Sales, Übergabe & Vermietung",
         body: "Mit dem Notartermin endet die Reise nicht. Wir begleiten Sie bei Übergabe, Mietersuche und den nächsten Schritten. Der Kauf ist der Anfang, nicht das Ende.",
       },
     ],
-    photoAlt: "Sanierte Wohnung in Leipzig",
+    photoAlt: "Sanierte Wohnung, Beispielobjekt",
     yearsLabel: "Jahre Erfahrung in der Immobilienbranche",
     yearsValue: "12",
   },
@@ -119,7 +119,7 @@ export const de = {
     eyebrow: "Angebot der Woche",
     heading: "Jede Woche ein Objekt, zuerst für die Warteliste.",
     bodyPrefix: "Diese Woche:",
-    bodyMiddle: "ab",
+    bodyMiddle: "Preise",
     ctaLabel: "Zum Angebot der Woche",
     lockedRows: [
       { label: "Monatsmiete" },
@@ -159,7 +159,7 @@ export const de = {
       taxSavedValue: "18.000 €",
       taxSavedNote: "plus der Wertzuwachs der Immobilie",
     },
-    closingLine: "Das sind 1.500 € im Monat — allein durch den Besitz einer Anlageimmobilie.",
+    closingLine: "Das sind 1.500 € im Monat - allein durch den Besitz einer Anlageimmobilie.",
     ctaLabel: "Für mein Einkommen durchrechnen lassen",
     disclaimer:
       "Illustratives Beispiel, keine Steuerberatung. Ihre tatsächlichen Zahlen hängen von Einkommen, Steuerklasse und der jeweiligen Immobilie ab.",
@@ -174,7 +174,7 @@ export const de = {
         name: "Debarshi",
         heading: "Großes Verständnis und Transparenz",
         quote:
-          "Ich möchte mich hiermit bei Sandeep und seinem Team für alles bedanken. Sie haben für uns den gesamten Prozess reibungslos gestaltet — von der Objektauswahl über die Besichtigung, die Finanzierung bis zum Notartermin und allen weiteren behördlichen Schritten. Das Beste daran ist ihre Transparenz und ihr Verständnis. Sandeep ist einer der wenigen, denen das Wohl der Kunden wichtiger ist als der eigene Gewinn. Alle Achtung vor seiner Arbeit. Ich wünsche ihm weiterhin viel Erfolg — und auf viele weitere gemeinsame Wohnungen.",
+          "Ich möchte mich hiermit bei Sandeep und seinem Team für alles bedanken. Sie haben für uns den gesamten Prozess reibungslos gestaltet - von der Objektauswahl über die Besichtigung, die Finanzierung bis zum Notartermin und allen weiteren behördlichen Schritten. Das Beste daran ist ihre Transparenz und ihr Verständnis. Sandeep ist einer der wenigen, denen das Wohl der Kunden wichtiger ist als der eigene Gewinn. Alle Achtung vor seiner Arbeit. Ich wünsche ihm weiterhin viel Erfolg - und auf viele weitere gemeinsame Wohnungen.",
         imageAlt:
           "Kundin und Kunde mit einem Berater von Sandeep Real Estate vor einem Bürogebäude in Düsseldorf",
         photo: "/assets/testimonial-debarshi.jpg",
@@ -226,7 +226,7 @@ export const de = {
         name: "Berkem",
         heading: "Fühlt sich an wie ein Partner, nicht wie ein Makler",
         quote:
-          "Das hier fühlte sich nicht an wie ein Gespräch mit einem Makler, sondern eher wie mit einem Partner, dem meine finanzielle Zukunft tatsächlich am Herzen liegt. Die Beratung war ehrlich, realistisch und auf meine Situation zugeschnitten. Ich kann das jedem nur empfehlen, der in Deutschland richtig investieren möchte — gerade als Ausländer.",
+          "Das hier fühlte sich nicht an wie ein Gespräch mit einem Makler, sondern eher wie mit einem Partner, dem meine finanzielle Zukunft tatsächlich am Herzen liegt. Die Beratung war ehrlich, realistisch und auf meine Situation zugeschnitten. Ich kann das jedem nur empfehlen, der in Deutschland richtig investieren möchte - gerade als Ausländer.",
         imageAlt:
           "Kunde im Gespräch mit einem Berater von Sandeep Real Estate",
         photo: "/assets/testimonial-berkem.jpg",

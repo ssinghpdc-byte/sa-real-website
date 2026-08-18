@@ -29,7 +29,7 @@ export const de = {
         paragraphs: [
           "Sandeep Real Estate",
           "Inhaber / Geschäftsführer: Sandeep Singh",
-          "[[TODO: Rechtsform angeben, z. B. Einzelunternehmen, GmbH, UG (haftungsbeschränkt) — bestimmt auch, ob eine Handelsregisternummer unten überhaupt zutrifft]]",
+          "[[TODO: Rechtsform angeben, z. B. Einzelunternehmen, GmbH, UG (haftungsbeschränkt) - bestimmt auch, ob eine Handelsregisternummer unten überhaupt zutrifft]]",
         ],
       },
       {
@@ -49,7 +49,7 @@ export const de = {
       {
         heading: "Handelsregister",
         paragraphs: [
-          "[[TODO: Falls im Handelsregister eingetragen — Registergericht und Handelsregisternummer angeben, z. B. „Amtsgericht München, HRB XXXXXX“. Falls kein Handelsregistereintrag besteht (z. B. bei einem Einzelunternehmen ohne Kaufmannseigenschaft), diesen Abschnitt entfernen.]]",
+          "[[TODO: Falls im Handelsregister eingetragen - Registergericht und Handelsregisternummer angeben, z. B. „Amtsgericht München, HRB XXXXXX“. Falls kein Handelsregistereintrag besteht (z. B. bei einem Einzelunternehmen ohne Kaufmannseigenschaft), diesen Abschnitt entfernen.]]",
         ],
       },
       {
@@ -66,7 +66,7 @@ export const de = {
         list: [
           "[[TODO: Zuständige Erlaubnisbehörde (i. d. R. das Gewerbe-/Ordnungsamt bzw. die IHK am Sitz des Unternehmens)]]",
           "[[TODO: Erlaubnisnummer/Aktenzeichen der Erlaubnis nach § 34c GewO]]",
-          "[[TODO: Falls stattdessen ausschließlich beratend/vermittelnd ohne Maklererlaubnis tätig — klarstellen und diesen Abschnitt anpassen]]",
+          "[[TODO: Falls stattdessen ausschließlich beratend/vermittelnd ohne Maklererlaubnis tätig - klarstellen und diesen Abschnitt anpassen]]",
         ],
       },
       {
@@ -86,7 +86,7 @@ export const de = {
         heading: "EU-Streitschlichtung",
         paragraphs: [
           "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit, abrufbar unter https://ec.europa.eu/consumers/odr/.",
-          "[[TODO: Angabe, ob eine Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle erfolgt (freiwillig, sofern keine gesetzliche Pflicht besteht) — Sandeep entscheidet.]]",
+          "[[TODO: Angabe, ob eine Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle erfolgt (freiwillig, sofern keine gesetzliche Pflicht besteht) - Sandeep entscheidet.]]",
         ],
       },
       {
@@ -102,7 +102,7 @@ export const de = {
   datenschutz: {
     metaTitle: "Datenschutzerklärung",
     metaDescription:
-      "Wie sa-real.de personenbezogene Daten verarbeitet — Brevo, Instagram-Einbettung, Hosting bei Vercel und Ihre Rechte nach der DSGVO.",
+      "Wie sa-real.de personenbezogene Daten verarbeitet - Brevo, Instagram-Einbettung, Hosting bei Vercel und Ihre Rechte nach der DSGVO.",
     title: "Datenschutzerklärung",
     intro: [
       "Der Schutz Ihrer personenbezogenen Daten ist uns wichtig. Diese Datenschutzerklärung informiert Sie darüber, welche Daten wir beim Besuch dieser Website und bei Nutzung unserer Formulare verarbeiten, zu welchem Zweck dies geschieht und welche Rechte Ihnen zustehen.",
@@ -129,7 +129,7 @@ export const de = {
         paragraphs: [
           "Diese Website wird bei Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA, gehostet.",
           "Bei jedem Aufruf dieser Website erfasst Vercel im Rahmen des technischen Betriebs automatisch Server-Logdaten, die Ihr Browser übermittelt (u. a. IP-Adresse, Datum und Uhrzeit der Anfrage, aufgerufene Seite, Referrer-URL, Browsertyp und Betriebssystem). Diese Verarbeitung erfolgt zur Gewährleistung eines sicheren und stabilen Betriebs der Website (Art. 6 Abs. 1 lit. f DSGVO).",
-          "Da Vercel Inc. ihren Sitz in den USA hat, kann eine Datenübermittlung in ein Land außerhalb der EU/des EWR stattfinden. Die Übermittlung stützt sich [[TODO: konkrete Übermittlungsgrundlage bestätigen/ergänzen — z. B. EU-US Data Privacy Framework, sofern Vercel dort zertifiziert ist, und/oder EU-Standardvertragsklauseln gemäß Vercels Data Processing Addendum]]. Eine Kopie der Garantien kann bei uns angefragt werden.",
+          "Da Vercel Inc. ihren Sitz in den USA hat, kann eine Datenübermittlung in ein Land außerhalb der EU/des EWR stattfinden. Die Übermittlung stützt sich [[TODO: konkrete Übermittlungsgrundlage bestätigen/ergänzen - z. B. EU-US Data Privacy Framework, sofern Vercel dort zertifiziert ist, und/oder EU-Standardvertragsklauseln gemäß Vercels Data Processing Addendum]]. Eine Kopie der Garantien kann bei uns angefragt werden.",
           "[[TODO: Prüfen, ob und wo eine bestimmte Server-/Edge-Region für die Vercel-Bereitstellung ausgewählt wurde, und diesen Absatz entsprechend präzisieren.]]",
         ],
       },
@@ -150,14 +150,14 @@ export const de = {
         ],
       },
       {
-        heading: "6. Warteliste (Deal of the Week) und Newsletter — Brevo",
+        heading: "6. Warteliste (Deal of the Week) und Newsletter - Brevo",
         paragraphs: [
           "Für die Warteliste zu einzelnen Angeboten sowie für den Versand von E-Mails setzen wir den E-Mail-Marketing-Dienstleister Brevo (Sendinblue GmbH, Köpenicker Straße 126, 10179 Berlin, Deutschland) als Auftragsverarbeiter im Sinne von Art. 28 DSGVO ein.",
           "Wenn Sie sich für eine Warteliste anmelden, versenden wir eine Bestätigungs-E-Mail (Double-Opt-in-Verfahren): Ihre Anmeldung wird erst aktiv, nachdem Sie den in dieser E-Mail enthaltenen Bestätigungslink angeklickt haben. Damit stellen wir sicher, dass sich niemand ohne Ihr Wissen mit Ihrer E-Mail-Adresse anmelden kann; zugleich dokumentieren wir Ihre Einwilligung.",
           "Verarbeitete Daten sind u. a. E-Mail-Adresse, Vor-/Nachname, ggf. Telefonnummer sowie inhaltsbezogene Angaben aus dem jeweiligen Formular (z. B. Ihr grobes Eigenkapital-Segment oder das Objekt, für das Sie sich interessieren).",
           "Rechtsgrundlage ist Ihre Einwilligung, Art. 6 Abs. 1 lit. a DSGVO. Sie können diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, z. B. über den Abmeldelink in jeder E-Mail oder per Nachricht an info@sa-real.de.",
           "Bitte beachten Sie: Brevo erfasst technisch bedingt, ob und wann eine E-Mail geöffnet wurde (Tracking-Pixel) und ersetzt Links in der E-Mail durch eigene Tracking-Links, um Klicks zu messen. Diese Messung dient der Erfolgskontrolle unserer Kommunikation und läuft mit, solange die genannte Einwilligung besteht; sie endet mit dem Widerruf/der Abmeldung.",
-          "Da Brevo/Sendinblue seinen Hauptsitz in Frankreich hat und Daten innerhalb der EU verarbeitet [[TODO: mit Brevos aktuellem Auftragsverarbeitungsvertrag/Rechenzentrumsstandort abgleichen — Brevo bietet nach eigenen Angaben EU-Hosting an, das sollte hier bestätigt werden]], ist im Regelfall keine Drittlandübermittlung erforderlich; sollte dies im Einzelfall doch der Fall sein, erfolgt sie auf Grundlage von EU-Standardvertragsklauseln.",
+          "Da Brevo/Sendinblue seinen Hauptsitz in Frankreich hat und Daten innerhalb der EU verarbeitet [[TODO: mit Brevos aktuellem Auftragsverarbeitungsvertrag/Rechenzentrumsstandort abgleichen - Brevo bietet nach eigenen Angaben EU-Hosting an, das sollte hier bestätigt werden]], ist im Regelfall keine Drittlandübermittlung erforderlich; sollte dies im Einzelfall doch der Fall sein, erfolgt sie auf Grundlage von EU-Standardvertragsklauseln.",
           "Weitere Informationen zum Datenschutz bei Brevo finden Sie unter https://www.brevo.com/de/legal/privacypolicy/.",
         ],
       },
@@ -173,7 +173,7 @@ export const de = {
         heading: "8. Analyse-/Statistik-Tools",
         paragraphs: [
           "Zum Zeitpunkt der Veröffentlichung dieser Datenschutzerklärung sind auf dieser Website keine Webanalyse- oder Statistik-Tools (z. B. Google Analytics, Plausible, Vercel Analytics) im Einsatz.",
-          "[[TODO: Analytics ergänzen falls eingesetzt — inkl. Anbieter, verarbeitete Daten, Rechtsgrundlage (Einwilligung vs. berechtigtes Interesse), Aufbewahrungsdauer und ggf. Anpassung des Cookie-Abschnitts oben, sobald ein Tool eingebunden wird.]]",
+          "[[TODO: Analytics ergänzen falls eingesetzt - inkl. Anbieter, verarbeitete Daten, Rechtsgrundlage (Einwilligung vs. berechtigtes Interesse), Aufbewahrungsdauer und ggf. Anpassung des Cookie-Abschnitts oben, sobald ein Tool eingebunden wird.]]",
         ],
       },
       {
@@ -189,7 +189,7 @@ export const de = {
           "Datenübertragbarkeit (Art. 20 DSGVO)",
           "Widerspruch gegen die Verarbeitung, die auf Art. 6 Abs. 1 lit. f DSGVO gestützt ist (Art. 21 DSGVO)",
           "Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)",
-          "Beschwerde bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO) — zuständig ist regelmäßig das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 27, 91522 Ansbach, sofern Sandeep Real Estate seinen Sitz in Bayern hat [[TODO: bestätigen, sobald der Unternehmenssitz feststeht]]",
+          "Beschwerde bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO) - zuständig ist regelmäßig das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 27, 91522 Ansbach, sofern Sandeep Real Estate seinen Sitz in Bayern hat [[TODO: bestätigen, sobald der Unternehmenssitz feststeht]]",
         ],
       },
       {
@@ -214,20 +214,20 @@ export const de = {
       "Allgemeine Geschäftsbedingungen (AGB) von Sandeep Real Estate.",
     title: "Allgemeine Geschäftsbedingungen (AGB)",
     intro: [
-      "⚠️ Diese AGB sind ein unvollständiges Gerüst. Sie enthalten keine kommerziellen Konditionen (Vergütung, Provisionshöhe, Kündigungsfristen o. Ä.) — diese sind als [[TODO]] markiert und müssen von Sandeep Real Estate ergänzt und anschließend anwaltlich geprüft werden, bevor diese Seite live geht.",
+      "⚠️ Diese AGB sind ein unvollständiges Gerüst. Sie enthalten keine kommerziellen Konditionen (Vergütung, Provisionshöhe, Kündigungsfristen o. Ä.) - diese sind als [[TODO]] markiert und müssen von Sandeep Real Estate ergänzt und anschließend anwaltlich geprüft werden, bevor diese Seite live geht.",
     ],
     sections: [
       {
         heading: "1. Geltungsbereich",
         paragraphs: [
           "Diese Allgemeinen Geschäftsbedingungen (nachfolgend „AGB“) gelten für die Nutzung der Website sa-real.de sowie für alle darüber angebahnten oder abgeschlossenen Verträge zwischen Sandeep Real Estate (nachfolgend „wir“, „uns“) und ihren Nutzern bzw. Kunden (nachfolgend „Sie“).",
-          "[[TODO: Klären, ob sich das Angebot ausschließlich an Verbraucher (§ 13 BGB), ausschließlich an Unternehmer (§ 14 BGB) oder an beide richtet — das beeinflusst insbesondere Abschnitt 6 (Widerrufsrecht).]]",
+          "[[TODO: Klären, ob sich das Angebot ausschließlich an Verbraucher (§ 13 BGB), ausschließlich an Unternehmer (§ 14 BGB) oder an beide richtet - das beeinflusst insbesondere Abschnitt 6 (Widerrufsrecht).]]",
         ],
       },
       {
         heading: "2. Art der Dienstleistung",
         paragraphs: [
-          "[[TODO: Klarstellen, welches Vertragsverhältnis über die Website angebahnt wird — insbesondere ob es sich um eine Maklertätigkeit (Nachweis/Vermittlung von Kaufgelegenheiten gegen Provision, Maklervertrag nach §§ 652 ff. BGB) und/oder um eine reine Beratungsleistung (z. B. Investitionsberatung ohne Vermittlung) handelt. Beide Modelle haben unterschiedliche Informationspflichten, Provisionsregeln (§ 656a–656d BGB bei Maklerverträgen über Wohnimmobilien) und Musterbelehrungen und dürfen hier nicht vermischt werden.]]",
+          "[[TODO: Klarstellen, welches Vertragsverhältnis über die Website angebahnt wird - insbesondere ob es sich um eine Maklertätigkeit (Nachweis/Vermittlung von Kaufgelegenheiten gegen Provision, Maklervertrag nach §§ 652 ff. BGB) und/oder um eine reine Beratungsleistung (z. B. Investitionsberatung ohne Vermittlung) handelt. Beide Modelle haben unterschiedliche Informationspflichten, Provisionsregeln (§ 656a–656d BGB bei Maklerverträgen über Wohnimmobilien) und Musterbelehrungen und dürfen hier nicht vermischt werden.]]",
           "Über die Website werden unverbindliche Informationen zu Kapitalanlage-Immobilien bereitgestellt sowie die Möglichkeit angeboten, ein unverbindliches Beratungsgespräch zu vereinbaren bzw. sich für die Warteliste zu einem Angebot einzutragen. Ein Immobilienkauf kommt ausschließlich durch gesonderten notariellen Kaufvertrag zwischen Ihnen und dem jeweiligen Verkäufer zustande; wir sind daran nicht als Vertragspartei beteiligt.",
         ],
       },
@@ -255,7 +255,7 @@ export const de = {
         heading: "6. Widerrufsrecht für Verbraucher",
         paragraphs: [
           "Soweit Sie als Verbraucher (§ 13 BGB) mit uns einen Fernabsatzvertrag über eine entgeltliche Dienstleistung (z. B. eine kostenpflichtige Beratungsleistung) abschließen, steht Ihnen grundsätzlich ein gesetzliches Widerrufsrecht nach §§ 355, 356 BGB zu.",
-          "[[TODO: Vollständige, rechtssichere Widerrufsbelehrung samt Muster-Widerrufsformular ergänzen, sobald feststeht, ob und welche Leistungen entgeltlich und außerhalb von Geschäftsräumen bzw. im Fernabsatz angeboten werden. Bei reiner Maklertätigkeit gelten unter Umständen Sonderregeln bzw. Ausnahmen (z. B. § 312g Abs. 2 BGB) — anwaltlich prüfen lassen, nicht selbst auslegen.]]",
+          "[[TODO: Vollständige, rechtssichere Widerrufsbelehrung samt Muster-Widerrufsformular ergänzen, sobald feststeht, ob und welche Leistungen entgeltlich und außerhalb von Geschäftsräumen bzw. im Fernabsatz angeboten werden. Bei reiner Maklertätigkeit gelten unter Umständen Sonderregeln bzw. Ausnahmen (z. B. § 312g Abs. 2 BGB) - anwaltlich prüfen lassen, nicht selbst auslegen.]]",
         ],
       },
       {
@@ -263,7 +263,7 @@ export const de = {
         paragraphs: [
           "Wir haften unbeschränkt für Vorsatz und grobe Fahrlässigkeit sowie nach Maßgabe des Produkthaftungsgesetzes. Für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit haften wir stets unbeschränkt.",
           "Bei leicht fahrlässiger Verletzung einer wesentlichen Vertragspflicht (Kardinalpflicht) ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt; im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.",
-          "[[TODO: Haftungsklausel von einem Rechtsanwalt final formulieren und prüfen lassen — insbesondere Abstimmung mit einer eventuellen Vermögensschadenhaftpflichtversicherung, sofern eine Maklererlaubnis nach § 34c GewO besteht.]]",
+          "[[TODO: Haftungsklausel von einem Rechtsanwalt final formulieren und prüfen lassen - insbesondere Abstimmung mit einer eventuellen Vermögensschadenhaftpflichtversicherung, sofern eine Maklererlaubnis nach § 34c GewO besteht.]]",
         ],
       },
       {
@@ -282,7 +282,7 @@ export const de = {
         heading: "10. Schlussbestimmungen",
         paragraphs: [
           "Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Ist der Kunde Verbraucher, gilt dies nur insoweit, als dadurch der ihm durch zwingende Bestimmungen des Rechts seines gewöhnlichen Aufenthaltsortes gewährte Schutz nicht entzogen wird.",
-          "[[TODO: Gerichtsstand festlegen — bei Verbrauchern als Kunden ist eine Gerichtsstandsvereinbarung ohnehin nur eingeschränkt zulässig (§ 38 ZPO); anwaltlich klären, ob und welche Klausel hier überhaupt zulässig ist.]]",
+          "[[TODO: Gerichtsstand festlegen - bei Verbrauchern als Kunden ist eine Gerichtsstandsvereinbarung ohnehin nur eingeschränkt zulässig (§ 38 ZPO); anwaltlich klären, ob und welche Klausel hier überhaupt zulässig ist.]]",
         ],
       },
     ],

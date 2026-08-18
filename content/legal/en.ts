@@ -28,7 +28,7 @@ export const en = {
         paragraphs: [
           "Sandeep Real Estate",
           "Owner / Managing Director: Sandeep Singh",
-          "[[TODO: legal form, e.g. sole proprietorship, GmbH, UG (haftungsbeschränkt) — also determines whether a commercial register number below applies at all]]",
+          "[[TODO: legal form, e.g. sole proprietorship, GmbH, UG (haftungsbeschränkt) - also determines whether a commercial register number below applies at all]]",
         ],
       },
       {
@@ -65,7 +65,7 @@ export const en = {
         list: [
           "[[TODO: competent licensing authority (typically the local trade/regulatory office or Chamber of Commerce at the company's seat)]]",
           "[[TODO: licence/file number under §34c GewO]]",
-          "[[TODO: if instead acting purely as an advisor/introducer without a broker licence — clarify and adjust this section accordingly]]",
+          "[[TODO: if instead acting purely as an advisor/introducer without a broker licence - clarify and adjust this section accordingly]]",
         ],
       },
       {
@@ -85,7 +85,7 @@ export const en = {
         heading: "EU dispute resolution",
         paragraphs: [
           "The European Commission provides a platform for online dispute resolution (ODR), available at https://ec.europa.eu/consumers/odr/.",
-          "[[TODO: state whether participation in dispute resolution proceedings before a consumer arbitration board takes place (voluntary, unless legally required) — Sandeep to decide.]]",
+          "[[TODO: state whether participation in dispute resolution proceedings before a consumer arbitration board takes place (voluntary, unless legally required) - Sandeep to decide.]]",
         ],
       },
       {
@@ -101,7 +101,7 @@ export const en = {
   datenschutz: {
     metaTitle: "Privacy Policy",
     metaDescription:
-      "How sa-real.de processes personal data — Brevo, the Instagram embed, hosting on Vercel, and your rights under the GDPR.",
+      "How sa-real.de processes personal data - Brevo, the Instagram embed, hosting on Vercel, and your rights under the GDPR.",
     title: "Privacy Policy",
     translationNote,
     intro: [
@@ -129,7 +129,7 @@ export const en = {
         paragraphs: [
           "This website is hosted by Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA.",
           "Every time this website is accessed, Vercel automatically collects server log data transmitted by your browser as part of technical operation (including IP address, date and time of the request, page requested, referrer URL, browser type and operating system). This processing serves to ensure secure and stable operation of the website (Art. 6(1)(f) GDPR).",
-          "Because Vercel Inc. is based in the USA, data may be transferred to a country outside the EU/EEA. The transfer is based on [[TODO: confirm/add the specific transfer mechanism — e.g. the EU-US Data Privacy Framework, if Vercel is certified under it, and/or EU Standard Contractual Clauses under Vercel's Data Processing Addendum]]. A copy of the safeguards can be requested from us.",
+          "Because Vercel Inc. is based in the USA, data may be transferred to a country outside the EU/EEA. The transfer is based on [[TODO: confirm/add the specific transfer mechanism - e.g. the EU-US Data Privacy Framework, if Vercel is certified under it, and/or EU Standard Contractual Clauses under Vercel's Data Processing Addendum]]. A copy of the safeguards can be requested from us.",
           "[[TODO: check whether a specific server/edge region was chosen for the Vercel deployment and refine this paragraph accordingly.]]",
         ],
       },
@@ -150,21 +150,21 @@ export const en = {
         ],
       },
       {
-        heading: "6. Waitlist (Deal of the Week) and newsletter — Brevo",
+        heading: "6. Waitlist (Deal of the Week) and newsletter - Brevo",
         paragraphs: [
           "For the waitlist on individual deals and for sending emails, we use the email marketing provider Brevo (Sendinblue GmbH, Köpenicker Straße 126, 10179 Berlin, Germany) as a processor within the meaning of Art. 28 GDPR.",
           "When you sign up for a waitlist, we send a confirmation email (double opt-in): your signup only becomes active once you click the confirmation link contained in that email. This ensures nobody can sign up with your email address without your knowledge, and documents your consent.",
           "Data processed includes email address, first/last name, optionally a phone number, and content-related details from the respective form (e.g. your rough equity band or the property you're interested in).",
           "The legal basis is your consent, Art. 6(1)(a) GDPR. You may withdraw this consent at any time with future effect, e.g. via the unsubscribe link in every email or by messaging info@sa-real.de.",
           "Please note: Brevo technically records whether and when an email was opened (tracking pixel) and replaces links in the email with its own tracking links to measure clicks. This measurement serves to evaluate the effectiveness of our communication and runs for as long as the consent above exists; it ends upon withdrawal/unsubscription.",
-          "Because Brevo/Sendinblue is headquartered in France and processes data within the EU [[TODO: confirm against Brevo's current data processing agreement/data-center location — Brevo states it offers EU hosting, which should be confirmed here]], no third-country transfer is generally required; should this nonetheless occur in an individual case, it takes place on the basis of EU Standard Contractual Clauses.",
+          "Because Brevo/Sendinblue is headquartered in France and processes data within the EU [[TODO: confirm against Brevo's current data processing agreement/data-center location - Brevo states it offers EU hosting, which should be confirmed here]], no third-country transfer is generally required; should this nonetheless occur in an individual case, it takes place on the basis of EU Standard Contractual Clauses.",
           "Further information on data protection at Brevo is available at https://www.brevo.com/legal/privacypolicy/.",
         ],
       },
       {
         heading: "7. Instagram reel embed",
         paragraphs: [
-          "The homepage may include an embedded Instagram reel. To prevent a connection to Meta's servers — and the resulting transfer of data such as your IP address to Meta — from being established merely by loading the page, this embed is technically hidden behind a click-to-load gate.",
+          "The homepage may include an embedded Instagram reel. To prevent a connection to Meta's servers - and the resulting transfer of data such as your IP address to Meta - from being established merely by loading the page, this embed is technically hidden behind a click-to-load gate.",
           "As long as you do not actively click the placeholder, no contact with Instagram/Meta is established and no cookies from Meta are set. Only once you click do we load the content; from that point on, Meta Platforms Ireland Limited, 4 Grand Canal Square, Grand Canal Harbour, Dublin 2, Ireland (or, for users outside the EEA, Meta Platforms, Inc., USA) may collect technical data such as your IP address and set its own cookies.",
           "The legal basis for loading the content after your click is your consent, Art. 6(1)(a) GDPR. We have no influence over the scope and further use of the data by Meta. Information on data processing by Meta can be found in Meta's data policy: https://www.facebook.com/privacy/policy/.",
         ],
@@ -173,7 +173,7 @@ export const en = {
         heading: "8. Analytics/statistics tools",
         paragraphs: [
           "As of the publication of this privacy policy, no web analytics or statistics tools (e.g. Google Analytics, Plausible, Vercel Analytics) are in use on this website.",
-          "[[TODO: add analytics details if/when deployed — including provider, data processed, legal basis (consent vs. legitimate interest), retention period, and update the cookies section above accordingly once a tool is integrated.]]",
+          "[[TODO: add analytics details if/when deployed - including provider, data processed, legal basis (consent vs. legitimate interest), retention period, and update the cookies section above accordingly once a tool is integrated.]]",
         ],
       },
       {
@@ -189,7 +189,7 @@ export const en = {
           "Data portability (Art. 20 GDPR)",
           "Objection to processing based on Art. 6(1)(f) GDPR (Art. 21 GDPR)",
           "Withdrawal of consent already given, with future effect (Art. 7(3) GDPR)",
-          "Lodging a complaint with a data protection supervisory authority (Art. 77 GDPR) — typically the Bavarian State Office for Data Protection Supervision (BayLDA), Promenade 27, 91522 Ansbach, if Sandeep Real Estate is seated in Bavaria [[TODO: confirm once the company's registered seat is finalized]]",
+          "Lodging a complaint with a data protection supervisory authority (Art. 77 GDPR) - typically the Bavarian State Office for Data Protection Supervision (BayLDA), Promenade 27, 91522 Ansbach, if Sandeep Real Estate is seated in Bavaria [[TODO: confirm once the company's registered seat is finalized]]",
         ],
       },
       {
@@ -214,20 +214,20 @@ export const en = {
     title: "General Terms and Conditions (AGB)",
     translationNote,
     intro: [
-      "⚠️ These terms are an incomplete skeleton. They contain no commercial terms (fees, commission rate, cancellation periods, etc.) — these are marked [[TODO]] and must be completed by Sandeep Real Estate and then reviewed by a lawyer before this page goes live.",
+      "⚠️ These terms are an incomplete skeleton. They contain no commercial terms (fees, commission rate, cancellation periods, etc.) - these are marked [[TODO]] and must be completed by Sandeep Real Estate and then reviewed by a lawyer before this page goes live.",
     ],
     sections: [
       {
         heading: "1. Scope",
         paragraphs: [
           "These General Terms and Conditions (\"Terms\") apply to the use of the website sa-real.de and to all agreements initiated or concluded through it between Sandeep Real Estate (\"we\", \"us\") and its users or clients (\"you\").",
-          "[[TODO: clarify whether the offering targets consumers only (§13 BGB), businesses only (§14 BGB), or both — this particularly affects section 6 (right of withdrawal).]]",
+          "[[TODO: clarify whether the offering targets consumers only (§13 BGB), businesses only (§14 BGB), or both - this particularly affects section 6 (right of withdrawal).]]",
         ],
       },
       {
         heading: "2. Nature of the service",
         paragraphs: [
-          "[[TODO: clarify which type of contractual relationship is initiated via the website — in particular whether this is a brokerage activity (introducing/arranging purchase opportunities for a commission, a broker agreement under §§652 ff. BGB) and/or a pure advisory service (e.g. investment consulting without brokerage). Both models carry different disclosure obligations, commission rules (§§656a–656d BGB for residential property broker agreements) and model notices, and must not be conflated here.]]",
+          "[[TODO: clarify which type of contractual relationship is initiated via the website - in particular whether this is a brokerage activity (introducing/arranging purchase opportunities for a commission, a broker agreement under §§652 ff. BGB) and/or a pure advisory service (e.g. investment consulting without brokerage). Both models carry different disclosure obligations, commission rules (§§656a–656d BGB for residential property broker agreements) and model notices, and must not be conflated here.]]",
           "The website provides non-binding information on investment properties and the option to schedule a non-binding consultation or join the waitlist for a given deal. Any property purchase is concluded exclusively via a separate notarized purchase agreement between you and the respective seller; we are not a party to that agreement.",
         ],
       },
@@ -255,7 +255,7 @@ export const en = {
         heading: "6. Right of withdrawal for consumers",
         paragraphs: [
           "Insofar as you, as a consumer (§13 BGB), conclude a distance contract with us for a paid service (e.g. a fee-based consultation), you are generally entitled to a statutory right of withdrawal under §§355, 356 BGB.",
-          "[[TODO: add a complete, legally compliant withdrawal notice together with a model withdrawal form, once it is established whether and which services are offered for a fee and outside of business premises or at a distance. Special rules/exceptions may apply for pure brokerage activity (e.g. §312g(2) BGB) — have a lawyer review this rather than drafting it in-house.]]",
+          "[[TODO: add a complete, legally compliant withdrawal notice together with a model withdrawal form, once it is established whether and which services are offered for a fee and outside of business premises or at a distance. Special rules/exceptions may apply for pure brokerage activity (e.g. §312g(2) BGB) - have a lawyer review this rather than drafting it in-house.]]",
         ],
       },
       {
@@ -263,7 +263,7 @@ export const en = {
         paragraphs: [
           "We are liable without limitation for intent and gross negligence, and in accordance with the Product Liability Act. We are always liable without limitation for damage arising from injury to life, body, or health.",
           "In the case of slightly negligent breach of a material contractual obligation (cardinal obligation), liability is limited to the foreseeable damage typical for this type of contract; liability for slight negligence is otherwise excluded.",
-          "[[TODO: have a lawyer finalize and review the liability clause — in particular alignment with any professional indemnity insurance, if a broker's licence under §34c GewO is held.]]",
+          "[[TODO: have a lawyer finalize and review the liability clause - in particular alignment with any professional indemnity insurance, if a broker's licence under §34c GewO is held.]]",
         ],
       },
       {
@@ -282,7 +282,7 @@ export const en = {
         heading: "10. Final provisions",
         paragraphs: [
           "These Terms are governed by the law of the Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods. Where the customer is a consumer, this choice of law applies only insofar as it does not deprive the consumer of protection granted by mandatory provisions of the law of their habitual residence.",
-          "[[TODO: determine the place of jurisdiction — where the customer is a consumer, a jurisdiction clause is only permissible to a limited extent (§38 ZPO) in any event; have a lawyer confirm whether and which clause is permissible here at all.]]",
+          "[[TODO: determine the place of jurisdiction - where the customer is a consumer, a jurisdiction clause is only permissible to a limited extent (§38 ZPO) in any event; have a lawyer confirm whether and which clause is permissible here at all.]]",
         ],
       },
     ],

@@ -12,91 +12,95 @@ export const de = {
   meta: {
     title: "Angebot der Woche",
     description:
-      "Sanierter Altbau in Leipzig-Südvorstadt, 12 Einheiten — vor Markteinführung nur für die Warteliste sichtbar.",
+      "Wohnhaus von 1958 in der Nürnberger Südstadt, 17 Einheiten - die Sanierung ist im Jahr des Kaufs als Erhaltungsaufwand abzugsfähig. Sieben Einheiten sind reserviert, zehn noch verfügbar.",
   },
 
   hero: {
     overline: "Angebot der Woche · Jeden Montag aktualisiert",
-    pillStatus: "Noch nicht veröffentlicht",
+    pillStatus: "Reservierung geöffnet",
     pillWaitlist: "Nur für die Warteliste",
     subheadline: "", // left empty on purpose — page falls back to deal.district
-    body: "Verkaufsstart in wenigen Tagen. Die Warteliste sieht das Objekt zuerst und kann zuerst reservieren.",
+    body: "Das Besondere an diesem Haus ist nicht die Miete, sondern die Steuer: Die komplette Sanierung wird als Erhaltungsaufwand gebucht und ist damit im Jahr des Kaufs abzugsfähig - nicht über Jahrzehnte verteilt. Dazu eine etablierte Südstadt-Adresse mit stabiler Mietnachfrage.",
     ctaJoin: "Zur Warteliste anmelden",
     ctaCall: "Direkt anrufen",
-    listNote: "So funktioniert die Warteliste: Unterlagen zuerst, Reservierung 48 Stunden vor Veröffentlichung.",
+    listNote: "Sieben der 17 Einheiten sind bereits reserviert - es sind die sieben kleinsten. Alles, was noch offen ist, hat 60 m² oder mehr.",
+    // Bleiben für künftige Objekte mit echtem Verkaufsstart in der Zukunft:
+    // dieses Haus verkauft bereits, deshalb rendert die Seite die Karte
+    // „Anmeldung geöffnet“ statt eines Countdowns.
     countdownEyebrow: "Reservierung öffnet in",
     countdownFooter: "Die Warteliste erhält 48 Stunden Vorsprung.",
   },
 
   countdown: {
     elapsedEyebrow: "Reservierung",
-    elapsedHeadline: "Das Fenster ist geöffnet.",
-    elapsedBody: "Wenden Sie sich direkt an uns — verbliebene Einheiten werden nach Eingang vergeben.", // REVIEW
+    elapsedHeadline: "Die Anmeldung ist jetzt geöffnet.",
+    elapsedBody: "Zehn der 17 Einheiten sind noch offen. Unterlagen und Reservierungen werden in der Reihenfolge der Anfragen bearbeitet.",
   },
 
   facts: {
     locationLabel: "Lage",
-    locationValue: "Leipzig, Südvorstadt",
+    locationValue: "Nürnberg, Südstadt",
     unitsLabel: "Einheiten",
-    unitsValue: "12 auf 4 Etagen",
+    unitsValue: "17 im Haus · 10 verfügbar",
     roomsLabel: "Zimmer",
-    roomsValue: "2 – 3 Zimmer",
+    roomsValue: "2 – 4 Zimmer",
     livingSpaceLabel: "Wohnfläche",
     builtRenovatedLabel: "Baujahr · Sanierung",
-    builtRenovatedValue: "1908 · 2025",
+    builtRenovatedValue: "1958 · Fertigstellung 2027",
     priceRangeLabel: "Preisspanne",
-    yieldLabel: "Indikative Nettorendite",
+    yieldLabel: "Indikative Bruttorendite",
+    taxLabel: "Erhaltungsaufwand im 1. Jahr",
+    taxNote: "Abzug von der Steuerbemessungsgrundlage, keine Rückzahlung.",
     chips: [
-      "Balkon bei den meisten Einheiten",
-      "Aufzug",
-      "Kellerabteil",
-      "Einbauküchen",
-      "Straßenbahn in 4 Minuten",
-      "Vermietet oder frei bei Übergabe",
+      "Sanierung zum Festpreis",
+      "Einbauküche & neues Bad inklusive",
+      "Fertigstellung und Erstvermietung 08/2027",
+      "Vermietung nach Zimmern (WG-Standard)",
+      "Energieklasse D · Gaszentralheizung",
+      "Vier Einheiten vermietet übernehmbar",
     ],
     disclaimer:
-      "Exakte Preise, Angaben je Einheit und die vollständige Kostenaufstellung erhält ausschließlich die Warteliste — nicht auf dieser Seite.",
+      "Exakte Kaufpreise, der Erhaltungsaufwand je Einheit und die vollständige Kostenaufstellung erhält ausschließlich die Warteliste - nicht auf dieser Seite. Der Erhaltungsaufwand mindert Ihr zu versteuerndes Einkommen; was tatsächlich bei Ihnen ankommt, ist die Steuer, die Sie darauf nicht mehr zahlen. Keine Steuerberatung - die Prüfung übernimmt Ihr Steuerberater.",
   },
 
   whySignUp: {
-    eyebrow: "Warum sich früh anmelden",
-    heading: "Die Warteliste kauft, bevor der Markt es sieht.", // REVIEW: literal-ish, may want a punchier German equivalent
+    eyebrow: "Warum dieses Objekt",
+    heading: "Der Steuervorteil ist der Grund. Die Lage ist der zweite.",
     points: [
       {
         number: "01",
-        title: "Sie sehen es Tage früher",
-        body: "Grundrisse, Kosten und Besichtigungstermine erreichen die Warteliste, bevor das Gebäude irgendwo beworben wird.",
+        title: "Die Sanierung ist im Kaufjahr abzugsfähig",
+        body: "Elf der 17 Einheiten werden vor Übergabe auf WG-Standard saniert. Die Kosten werden als Erhaltungsaufwand gebucht, nicht aktiviert - sie mindern Ihr zu versteuerndes Einkommen im Jahr des Kaufs, statt über Jahrzehnte abgeschrieben zu werden.",
       },
       {
         number: "02",
-        title: "Sie wählen die Einheit — nicht das, was übrig bleibt",
-        body: "48 Stunden lang kann ausschließlich die Warteliste reservieren. Sechs Einheiten, und die besten Grundrisse gehen in diesem Fenster.",
+        title: "Etablierte Südstadt-Adresse, Vermietung nach Zimmern",
+        body: "Ein Haus von 1958 in einer Straße mit konstant starker Mietnachfrage. Vermietet wird nach Zimmern, nicht als ganze Wohnung - deshalb liegt die Bruttorendite bei den sanierten Einheiten näher an 5,2 % als an 4 %.",
       },
       {
         number: "03",
-        title: "Sie entscheiden anhand echter Zahlen",
-        body: "AfA, Finanzierung und Nettorendite werden vor Öffnung des Fensters gegen Ihr Einkommen durchgerechnet.",
+        title: "Das Baurisiko liegt beim Verkäufer",
+        body: "Die Baufirma des Verkäufers saniert zum Festpreis nach Sanierungsvereinbarung - Umfang und Kosten stehen vor der Unterschrift fest. Fertigstellung und Erstvermietung sind für August 2027 vorgesehen. Sie sind Käufer, nicht Bauträger.",
       },
     ],
   },
 
   timeline: {
     eyebrow: "Zeitplan",
-    heading: "Drei Termine, die entscheiden.",
-    documentsBody: "Unterlagen und Besichtigungstermine gehen an die Warteliste",
-    reservationBody: "Reservierungsfenster öffnet — 48 Stunden, nur Warteliste",
-    publicBody: "Verbleibende Einheiten werden öffentlich veröffentlicht",
-    floorPlanCaption: "Grundriss · Veröffentlichung siehe oben",
-    facadeCaption: "Fassade · Veröffentlichung siehe oben",
+    heading: "Drei Termine, die zählen.",
+    rows: [
+      { date: "Jetzt", body: "Unterlagen, Grundrisse und die Steuerrechnung je Einheit gehen an die Warteliste" },
+      { date: "Laufend", body: "Reservierung geöffnet - sieben Einheiten sind vergeben, zehn noch offen" },
+      { date: "08/2027", body: "Fertigstellung der Sanierung und garantierte Erstvermietung" },
+    ],
     costBreakdownCaption: "Kostenaufstellung · nur Warteliste",
-    bathroomAlt: "Saniertes Badezimmer",
   },
 
   waitlist: {
     eyebrow: "Warteliste",
     heading: "Sichern Sie sich den ersten Zugang zu diesem Objekt.",
     body: "Die Anmeldung ist kostenlos und unverbindlich. Sie können die Warteliste jederzeit mit einem Klick wieder verlassen.",
-    phoneNote: "Lieber persönlich? +49 151 1234 5678",
+    phoneNote: "Lieber persönlich? +49 178 6265463",
     form: {
       firstNameLabel: "Vorname",
       firstNamePlaceholder: "Alex",
@@ -119,7 +123,7 @@ export const de = {
       success: {
         eyebrow: "Fast geschafft",
         heading: "Bitte bestätigen Sie Ihre E-Mail-Adresse.",
-        body: "Wir haben Ihnen eine E-Mail geschickt. Erst nach Klick auf den Bestätigungslink sind Sie auf der Warteliste — bitte prüfen Sie auch Ihren Spam-Ordner.",
+        body: "Wir haben Ihnen eine E-Mail geschickt. Erst nach Klick auf den Bestätigungslink sind Sie auf der Warteliste - bitte prüfen Sie auch Ihren Spam-Ordner.",
       },
       errors: {
         required: "Bitte füllen Sie dieses Feld aus.",

@@ -93,6 +93,14 @@ export default async function DealOfTheWeekPage({
   const deal = dealOfTheWeek();
   const t = dealPageContent(lang);
 
+  // Openness is data, not a clock reading: a deal with no `releaseAt` has
+  // nothing to count down to, so the reservation is open. Comparing `releaseAt`
+  // against `Date.now()` here would be an impure read in a component (and, on a
+  // prerendered page, a comparison frozen at build time anyway) — a deal that
+  // does carry a future `releaseAt` keeps the client-side countdown, which
+  // switches itself to the elapsed card the moment it passes.
+  const reservationOpen = !deal.releaseAt;
+
   const districtLine = t.hero.subheadline || pick(lang, deal.district);
   const title = pick(lang, deal.title);
   const imageAlt = pick(lang, deal.imageAlt);
@@ -188,17 +196,33 @@ export default async function DealOfTheWeekPage({
             )}
           </div>
 
-          {deal.releaseAt && (
-            <Countdown
-              releaseAt={deal.releaseAt}
-              copy={{
-                eyebrow: t.hero.countdownEyebrow,
-                footer: t.hero.countdownFooter,
-                elapsedEyebrow: t.countdown.elapsedEyebrow,
-                elapsedHeadline: t.countdown.elapsedHeadline,
-                elapsedBody: t.countdown.elapsedBody,
-              }}
+          {/* A deal whose reservation window is already open gets the open card
+              rendered on the server, not via the countdown's elapsed branch:
+              that branch is only reachable after the client effect runs, so
+              until then the card would show a fake all-zero clock under
+              "Reservierung öffnet in". Deciding it here is safe because the
+              window would show a fake all-zero clock under "Reservierung
+              öffnet in" until then. A deal that does have a release date ahead
+              of it still renders the live countdown. */}
+          {reservationOpen ? (
+            <OpenCard
+              eyebrow={t.countdown.elapsedEyebrow}
+              headline={t.countdown.elapsedHeadline}
+              body={t.countdown.elapsedBody}
             />
+          ) : (
+            deal.releaseAt && (
+              <Countdown
+                releaseAt={deal.releaseAt}
+                copy={{
+                  eyebrow: t.hero.countdownEyebrow,
+                  footer: t.hero.countdownFooter,
+                  elapsedEyebrow: t.countdown.elapsedEyebrow,
+                  elapsedHeadline: t.countdown.elapsedHeadline,
+                  elapsedBody: t.countdown.elapsedBody,
+                }}
+              />
+            )
           )}
         </div>
       </header>
@@ -234,6 +258,19 @@ export default async function DealOfTheWeekPage({
             <div style={factLabelStyle}>{t.facts.yieldLabel}</div>
             <div style={factValueStyle}>{deal.yieldBand}</div>
           </div>
+          {/* The tax card is the lead benefit of this deal, but it is optional
+              data: a deal without a refurbishment has no Erhaltungsaufwand, and
+              a band with no "deduction, not a refund" note under it would read
+              as cash in hand. Both travel together or neither renders. */}
+          {deal.taxBand && (
+            <div style={factCardStyle}>
+              <div style={factLabelStyle}>{t.facts.taxLabel}</div>
+              <div style={{ ...factValueStyle, marginTop: "auto" }}>{deal.taxBand}</div>
+              <div style={{ fontSize: "var(--text-caption)", lineHeight: "var(--leading-normal)", color: "var(--text-tertiary)" }}>
+                {t.facts.taxNote}
+              </div>
+            </div>
+          )}
         </div>
 
         <div style={{ ...chipRowStyle, marginTop: "40px" }}>
@@ -290,11 +327,7 @@ export default async function DealOfTheWeekPage({
             </h2>
 
             <div>
-              {[
-                { date: releaseDateLabel(deal.releaseAt, 0, lang), body: t.timeline.documentsBody, tone: "var(--brand-band)" },
-                { date: releaseDateLabel(deal.releaseAt, 2, lang), body: t.timeline.reservationBody, tone: "var(--brand-band)" },
-                { date: releaseDateLabel(deal.releaseAt, 4, lang), body: t.timeline.publicBody, tone: "var(--text-tertiary)", lastBorder: true },
-              ].map((row, i) => (
+              {t.timeline.rows.map((row, i, rows) => (
                 <div
                   key={i}
                   style={{
@@ -303,10 +336,17 @@ export default async function DealOfTheWeekPage({
                     gap: "24px",
                     padding: "20px 0",
                     borderTop: "1px solid var(--border-default)",
-                    borderBottom: row.lastBorder ? "1px solid var(--border-default)" : undefined,
+                    borderBottom: i === rows.length - 1 ? "1px solid var(--border-default)" : undefined,
                   }}
                 >
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "var(--text-caption)", letterSpacing: "var(--tracking-mono)", color: row.tone }}>
+                  <span
+                    style={{
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "var(--text-caption)",
+                      letterSpacing: "var(--tracking-mono)",
+                      color: i === rows.length - 1 ? "var(--text-tertiary)" : "var(--brand-band)",
+                    }}
+                  >
                     {row.date}
                   </span>
                   <span style={{ fontSize: "var(--text-body)", lineHeight: "var(--leading-body)", color: "var(--text-secondary)" }}>{row.body}</span>
@@ -315,16 +355,35 @@ export default async function DealOfTheWeekPage({
             </div>
           </div>
 
+          {/* Photography is per-deal data (`Deal.photos`), so swapping the deal
+              swaps the grid. Three photos plus the deliberately empty
+              cost-breakdown tile fill the 2×2; a deal with fewer photos just
+              renders fewer tiles rather than a hardcoded stand-in from another
+              property. Captions stay on top of the image because they say what
+              the picture is — a Musterbild, not the unit on sale. */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
-            <div style={{ borderRadius: "var(--radius-lg)", overflow: "hidden", height: "280px", position: "relative", background: "var(--surface-stone)" }}>
-              <Image src="/assets/property-bathroom.jpg" alt={t.timeline.bathroomAlt} fill sizes="(max-width: 760px) 50vw, 25vw" style={{ objectFit: "cover" }} />
-            </div>
-            <div style={placeholderTileStyle}>
-              <span style={factLabelStyle}>{t.timeline.floorPlanCaption}</span>
-            </div>
-            <div style={placeholderTileStyle}>
-              <span style={factLabelStyle}>{t.timeline.facadeCaption}</span>
-            </div>
+            {(deal.photos ?? []).slice(0, 3).map((photo) => (
+              <div
+                key={photo.src}
+                style={{ borderRadius: "var(--radius-lg)", overflow: "hidden", height: "280px", position: "relative", background: "var(--surface-stone)" }}
+              >
+                <Image src={photo.src} alt={pick(lang, photo.alt)} fill sizes="(max-width: 760px) 50vw, 25vw" style={{ objectFit: "cover" }} />
+                <span
+                  style={{
+                    ...factLabelStyle,
+                    position: "absolute",
+                    left: "16px",
+                    bottom: "14px",
+                    color: "var(--text-on-dark)",
+                    background: "rgb(0 0 0 / 0.55)",
+                    borderRadius: "var(--radius-xl)",
+                    padding: "6px 12px",
+                  }}
+                >
+                  {pick(lang, photo.caption)}
+                </span>
+              </div>
+            ))}
             <div style={placeholderTileStyle}>
               <span style={factLabelStyle}>{t.timeline.costBreakdownCaption}</span>
             </div>
@@ -368,18 +427,44 @@ export default async function DealOfTheWeekPage({
 }
 
 /**
- * Formats `releaseAt + offsetDays` pinned to Europe/Berlin, in a fixed
- * locale per language — never a bare `toLocaleString()`. Purely a display
- * helper computed at render time on the server (this page has no client
- * component doing date math), so there is no hydration risk: the value is
- * baked into the HTML the same way any other server-rendered text is.
+ * The static twin of `Countdown`'s elapsed state, for a deal whose reservation
+ * window is already open. Server-rendered — no clock to read, so no client
+ * component and nothing to hydrate. Styling is kept in step with `Countdown`'s
+ * card deliberately: the two occupy the same slot over the hero photo.
  */
-function releaseDateLabel(releaseAt: string | undefined, offsetDays: number, lang: Lang): string {
-  if (!releaseAt) return "—";
-  const date = new Date(new Date(releaseAt).getTime() + offsetDays * 24 * 3600 * 1000);
-  return new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", {
-    day: "2-digit",
-    month: "short",
-    timeZone: "Europe/Berlin",
-  }).format(date);
+function OpenCard({ eyebrow, headline, body }: { eyebrow: string; headline: string; body: string }) {
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: "-24px",
+        bottom: "32px",
+        background: "var(--surface-inverse)",
+        color: "var(--text-on-dark)",
+        borderRadius: "var(--radius-md)",
+        padding: "22px 26px",
+        minWidth: "260px",
+        maxWidth: "340px",
+      }}
+    >
+      <div
+        style={{
+          fontFamily: "var(--font-mono)",
+          fontSize: "var(--text-mono-label)",
+          letterSpacing: "var(--tracking-overline)",
+          textTransform: "uppercase",
+          color: "var(--text-on-dark-muted)",
+          marginBottom: "12px",
+        }}
+      >
+        {eyebrow}
+      </div>
+      <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-feature)", lineHeight: "var(--leading-snug)" }}>
+        {headline}
+      </div>
+      <div style={{ fontSize: "var(--text-body)", lineHeight: "var(--leading-normal)", color: "var(--text-on-dark-muted)", marginTop: "12px" }}>
+        {body}
+      </div>
+    </div>
+  );
 }
