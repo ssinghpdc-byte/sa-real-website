@@ -63,7 +63,7 @@
   min-height: 64px;
   padding: 18px 40px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #5878a4 0%, var(--accent-strong) 100%);
+  background: linear-gradient(180deg, #4a7fcb 0%, var(--accent-strong) 100%);
   box-shadow: var(--shadow-cta), inset 0 1px 0 rgba(255, 255, 255, .22);
   color: #fff;
   font-size: 19px;
@@ -111,16 +111,18 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(60% 70% at 85% 30%, rgba(142, 169, 204, .22) 0%, rgba(142, 169, 204, 0) 70%),
-    linear-gradient(180deg, var(--pale-blue) 0%, #fff 100%);
-  padding: 64px 0 72px;
+    radial-gradient(55% 75% at 80% 45%, rgba(63, 116, 192, .14) 0%, rgba(63, 116, 192, 0) 70%),
+    linear-gradient(180deg, var(--accent-wash) 0%, #fff 100%);
+  /* No bottom padding: the cut-out portrait stands on the band below. */
+  padding: 48px 0 0;
 }
 .lp-hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-  gap: 56px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  gap: 40px;
+  align-items: end;
 }
+.lp-hero__copy { padding-bottom: 64px; }
 .lp-badge {
   display: inline-flex;
   align-items: center;
@@ -156,19 +158,18 @@
   100% { transform: scale(1.4); opacity: 0; }
 }
 .lp-hero h1 {
-  /* Smaller than --text-hero: the reference sets its H1 modestly and lets the
-     accent line carry it. No auto-hyphenation, which split "inter-nationale". */
-  font-size: clamp(2.1rem, 3.4vw, 3.1rem);
+  /* Modest, as on the reference: three short lines, the middle one in accent. */
+  font-size: clamp(2rem, 3vw, 2.6rem);
   hyphens: manual;
-  line-height: 1.08;
-  letter-spacing: var(--tracking-hero);
-  margin-bottom: 22px;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  margin-bottom: 16px;
   text-wrap: balance;
 }
 .lp-hero h1 .lp-accent { display: block; }
 .lp-head h2 { hyphens: manual; }
 .lp-hero__sub {
-  font-size: clamp(19px, 1.8vw, 23px);
+  font-size: clamp(18px, 1.6vw, 21px);
   line-height: 1.45;
   font-weight: var(--weight-medium);
   color: #3a4252;
@@ -188,7 +189,7 @@
   color: var(--ink);
 }
 .lp-chip svg { color: var(--accent); }
-.lp-hero .lp-btn { max-width: 520px; }
+.lp-hero .lp-btn { max-width: 600px; padding: 18px 28px; font-size: 18px; }
 .lp-proof { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
 .lp-avatars { display: flex; }
 .lp-avatars img {
@@ -203,50 +204,70 @@
 .lp-avatars img:first-child { margin-left: 0; }
 .lp-proof__text { font-size: 15px; line-height: 1.3; font-weight: var(--weight-black); letter-spacing: -.02em; color: var(--near-black); max-width: 22ch; }
 
-.lp-hero__media { position: relative; }
-/* The logo's three slanted towers, drawn large behind the portrait. */
-.lp-hero__towers {
+.lp-hero__media { position: relative; height: 560px; display: flex; justify-content: center; align-items: flex-end; }
+.lp-hero__chart {
   position: absolute;
-  right: -6%;
-  bottom: 4%;
-  width: 92%;
+  inset: 40px -40px 30px -20px;
+  width: calc(100% + 60px);
   height: auto;
-  color: var(--accent-light);
-  opacity: .45;
+  color: var(--coral-soft);
   pointer-events: none;
 }
-.lp-hero__photo {
+.lp-hero__cutout {
   position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  max-height: 600px;
-  margin-left: auto;
-  box-shadow: 0 30px 60px -30px rgba(38, 50, 72, .45);
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  filter: drop-shadow(0 20px 30px rgba(31, 43, 64, .18));
 }
-.lp-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
-.lp-hero__verified {
+/* The reference's "SPIEGEL Bestseller" stamp, in our accent. */
+.lp-hero__stamp {
   position: absolute;
-  left: -28px;
-  bottom: 40px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 22px;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: var(--shadow-card), 0 12px 32px rgba(38, 50, 72, .12);
+  left: -8px;
+  bottom: 96px;
+  transform: rotate(-4deg);
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--accent-strong);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 14px 28px -10px rgba(47, 98, 168, .6);
+  border: 3px solid #fff;
 }
-.lp-hero__verified strong { display: block; font-size: 15px; font-weight: var(--weight-bold); color: var(--near-black); }
-.lp-hero__verified span { display: block; font-size: 13px; color: var(--slate); }
+.lp-hero__stamp strong { display: block; font-size: 15px; font-weight: var(--weight-black); letter-spacing: -.01em; }
+.lp-hero__stamp span { display: block; font-size: 12px; opacity: .9; }
 
-/* ── Stat band under the hero (the reference's press-logo band) ───────── */
+/* ── Moving strip under the hero (the reference's press-logo marquee) ─── */
 
-.lp-statband { background: linear-gradient(90deg, var(--accent-strong) 0%, var(--accent) 100%); color: #fff; padding: 44px 0; }
-.lp-statband__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; text-align: center; }
-.lp-statband__value { font-size: clamp(30px, 3.4vw, 44px); font-weight: var(--weight-black); letter-spacing: -.04em; line-height: 1; }
-.lp-statband__label { margin-top: 10px; font-size: 13px; font-weight: var(--weight-semibold); letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
-.lp-statband__grid > div + div { border-left: 1px solid rgba(255, 255, 255, .22); }
+.lp-marquee {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--accent-strong) 0%, var(--accent) 100%);
+  color: #fff;
+  padding: 34px 0;
+}
+.lp-marquee__track { display: flex; width: max-content; animation: lp-marquee 36s linear infinite; }
+.lp-marquee:hover .lp-marquee__track { animation-play-state: paused; }
+.lp-marquee__list { display: flex; list-style: none; margin: 0; padding: 0; }
+.lp-marquee__item { display: flex; align-items: baseline; gap: 14px; padding: 0 56px; white-space: nowrap; position: relative; }
+.lp-marquee__item::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .45);
+  transform: translateY(-50%) rotate(45deg);
+}
+.lp-marquee__item strong { font-size: clamp(28px, 3vw, 40px); font-weight: var(--weight-black); letter-spacing: -.04em; line-height: 1; }
+.lp-marquee__item span { font-size: 14px; font-weight: var(--weight-semibold); letter-spacing: .06em; text-transform: uppercase; opacity: .88; }
+@keyframes lp-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ── Feature cards (how it works) ─────────────────────────────────────── */
 
@@ -290,6 +311,7 @@
   color: var(--accent-strong);
   box-shadow: var(--shadow-card);
 }
+.lp-deal__link { display: inline-block; margin-top: 22px; font-size: 15px; font-weight: var(--weight-semibold); color: var(--accent-strong); }
 .lp-deal__tag--sold { background: var(--near-black); color: #fff; letter-spacing: .06em; text-transform: uppercase; }
 .lp-deal__card { padding: 44px 44px 40px; border-color: var(--coral-soft); }
 .lp-deal__card h2 { font-size: clamp(26px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.04em; margin-bottom: 18px; }
@@ -395,6 +417,23 @@
 .lp-mark .lp-wrap { position: relative; }
 .lp-reel { display: flex; justify-content: center; }
 
+/* ── Before / after lists ─────────────────────────────────────────────── */
+
+.lp-ba { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
+.lp-ba__col { padding: 32px 32px 20px; }
+.lp-ba__col--before { background: #f6f7f9; box-shadow: none; }
+.lp-ba__col--after { border: 2px solid var(--accent); }
+.lp-ba__title { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: var(--weight-bold); color: var(--near-black); padding-bottom: 18px; border-bottom: 1px solid var(--hairline); }
+.lp-ba__title .lp-icon-disc { width: 40px; height: 40px; }
+.lp-ba__col--before .lp-icon-disc { background: #e7eaef; color: var(--slate); }
+.lp-ba ul { list-style: none; margin: 0; padding: 0; }
+.lp-ba li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 16px 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.lp-ba li + li { border-top: 1px solid var(--card-border); }
+.lp-ba li svg { margin-top: 1px; }
+.lp-ba__col--before li { color: var(--body-muted); }
+.lp-ba__col--before li svg { color: #9aa3b2; }
+.lp-ba__col--after li svg { color: var(--accent); }
+
 /* ── Tax comparison (the reference's before / after cards) ────────────── */
 
 .lp-compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
@@ -478,17 +517,17 @@
   .lp-deal,
   .lp-story,
   .lp-compare,
+  .lp-ba,
   .lp-contact,
   .lp-path { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .lp-contact__photo { max-width: 420px; width: 100%; margin: 0 auto; aspect-ratio: 4 / 5; }
   .lp-story--flip .lp-story__photo { order: 0; }
   .lp-features { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 0 auto; }
-  .lp-hero__media { max-width: 480px; margin: 0 auto; width: 100%; }
+  .lp-hero__copy { padding-bottom: 8px; }
+  .lp-hero__media { max-width: 420px; height: 440px; margin: 0 auto; width: 100%; }
   .lp-path__aside { position: static; max-width: 520px; margin: 0 auto; width: 100%; }
-  .lp-dark__stats,
-  .lp-statband__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  .lp-dark__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
   .lp-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .lp-statband__grid > div:nth-child(3) { border-left: 0; }
 }
 
 @media (max-width: 760px) {
@@ -496,10 +535,11 @@
   .lp-sec--tight-top { padding-top: 0; }
   .lp-head { margin-bottom: 44px; }
   .lp-head__intro { font-size: 17px; }
-  .lp-hero { padding: 36px 0 56px; }
+  .lp-hero { padding: 32px 0 0; }
   .lp-badge { font-size: 13px; padding: 8px 16px 8px 12px; margin-bottom: 20px; }
   .lp-btn { min-height: 56px; padding: 16px 22px; font-size: 17px; }
-  .lp-hero__verified { left: 12px; bottom: 16px; padding: 12px 16px; }
+  .lp-hero__media { height: 380px; }
+  .lp-hero__stamp { left: 0; bottom: 60px; }
   .lp-deal__card,
   .lp-story__text,
   .lp-compare__card { padding: 28px 22px; }
@@ -512,13 +552,14 @@
 }
 
 @media (max-width: 480px) {
-  .lp-statband__grid > div + div { border-left: 0; }
   .lp-dark__value { font-size: 32px; }
   .lp-dark__label { font-size: 12px; }
-  .lp-hero__towers { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lp-badge__dot::after { animation: none; }
+  .lp-marquee__track { animation: none; width: auto; justify-content: center; }
+  .lp-marquee__list { flex-wrap: wrap; justify-content: center; row-gap: 16px; }
+  .lp-marquee__list[aria-hidden] { display: none; }
   .lp-btn, .lp-feature, .lp-btn svg { transition: none; }
 }

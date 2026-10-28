@@ -8,7 +8,7 @@ import { PrimaryCta, SectionHeading } from "./parts";
  * reference's "Für wen ist dieser Workshop" block: a tilted-frame photo with a
  * CTA under it, beside a list card ruled down its left edge in the accent.
  */
-export function Pathway({ t }: { t: HomeContent["pathway"] }) {
+export function Pathway({ t, cta }: { t: HomeContent["pathway"]; cta: string }) {
   return (
     <section className="lp-sec lp-sec--tight-top" id="pathway">
       <div className="lp-wrap">
@@ -23,7 +23,7 @@ export function Pathway({ t }: { t: HomeContent["pathway"] }) {
               </div>
             </div>
             <PrimaryCta href={BOOKING_URL} block>
-              {t.ctaLabel}
+              {cta}
             </PrimaryCta>
           </div>
 

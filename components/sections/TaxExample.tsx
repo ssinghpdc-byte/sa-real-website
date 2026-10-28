@@ -5,7 +5,7 @@ import { LineIcon, PrimaryCta, SectionHeading, ICON_CHECK_CIRCLE, ICON_X_CIRCLE 
 type Person = HomeContent["taxExample"]["personA"] & { taxSavedNote?: string };
 
 /** `#tax-example` - Person A / Person B as the reference's before / after cards. */
-export function TaxExample({ t }: { t: HomeContent["taxExample"] }) {
+export function TaxExample({ t, cta }: { t: HomeContent["taxExample"]; cta: string }) {
   return (
     <section className="lp-sec" id="tax-example">
       <div className="lp-wrap">
@@ -16,7 +16,7 @@ export function TaxExample({ t }: { t: HomeContent["taxExample"] }) {
         </div>
         <p className="lp-closing">{t.closingLine}</p>
         <div className="lp-cta-row">
-          <PrimaryCta href={BOOKING_URL}>{t.ctaLabel}</PrimaryCta>
+          <PrimaryCta href={BOOKING_URL}>{cta}</PrimaryCta>
         </div>
         <p className="lp-disclaimer">{t.disclaimer}</p>
       </div>

@@ -2,15 +2,16 @@ import type { HomeContent } from "./types";
 
 /** English copy, carried over from the design mock (bands/testimonials verbatim). */
 export const en = {
+  cta: "Yes, I want my free strategy call!",
+
   hero: {
     badge: "Free strategy call",
     eyebrow: "Followed by 20,000+ Investors & Professionals",
-    heading: "How international professionals",
-    headingAccent: "invest tax-aware",
-    headingTail: "in German real estate",
-    subheading: "... and build long-term wealth - guided all the way to the notary.",
+    heading: "How expats",
+    headingAccent: "save tax with property",
+    headingTail: "and build long-term wealth",
+    subheading: "... guided from the first question to the notary.",
     chips: ["30 minutes", "No obligation", "100% free"],
-    ctaPrimary: "Book Your Free Strategy Call",
     portraitAlt: "Sandeep, licensed real estate agent",
     verifiedTitle: "Verified Expert",
     verifiedSubtitle: "Licensed Real Estate Agent",
@@ -116,7 +117,6 @@ export const en = {
     photoAlt: "Sandeep at a chessboard",
     yearsLabel: "Years of experience in real estate",
     yearsValue: "12",
-    ctaLabel: "Book Your Free Strategy Call",
   },
 
   dealBand: {
@@ -165,9 +165,32 @@ export const en = {
       taxSavedNote: "plus the property gain",
     },
     closingLine: "That is €1,500 a month, from owning one investment property.",
-    ctaLabel: "Model this on my income",
     disclaimer:
       "Illustrative example, not tax advice. Your figures depend on income, tax band and the property itself.",
+  },
+
+  beforeAfter: {
+    eyebrow: "The difference",
+    heading: "Buying property as an expat:",
+    headingAccent: "on your own, or guided.",
+    beforeTitle: "On your own",
+    afterTitle: "With Sandeep Real Estate",
+    before: [
+      "You pay high taxes and don't know what an investment property would change.",
+      "Your savings sit in an account and don't work for you.",
+      "You don't know which bank will finance international income at all.",
+      "Exposés quote gross yields - what is left net stays unclear.",
+      "The notary, Grunderwerbsteuer and a contract in German feel opaque.",
+      "You search alone and only see what the portals show.",
+    ],
+    after: [
+      "Before you buy, you see what AfA depreciation does to your income.",
+      "You have a clear strategy for goals, timeline, budget and risk.",
+      "You talk to banks that are experienced with expats.",
+      "Every yield is stated net, after Nebenkosten and management.",
+      "We prepare the notary appointment and explain every step plainly.",
+      "You get access to on- and off-market properties.",
+    ],
   },
 
   gallery: {

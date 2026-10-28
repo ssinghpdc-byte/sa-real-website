@@ -9,15 +9,16 @@ import type { HomeContent } from "./types";
  * should sanity-check before launch (see the report for the full list).
  */
 export const de = {
+  cta: "Ja, ich will mein kostenloses Strategiegespräch!",
+
   hero: {
     badge: "Kostenloses Strategiegespräch",
     eyebrow: "Über 20.000 Investoren und Fachkräfte folgen uns",
-    heading: "Wie Sie als internationale Fachkraft",
-    headingAccent: "steuerlich durchdacht",
-    headingTail: "in deutsche Immobilien investieren",
-    subheading: "... und langfristig Vermögen aufbauen - begleitet bis zum Notartermin.",
+    heading: "Wie Sie als Expat",
+    headingAccent: "mit Immobilien Steuern sparen",
+    headingTail: "und Vermögen aufbauen",
+    subheading: "... begleitet von der ersten Frage bis zum Notartermin.",
     chips: ["30 Minuten", "Unverbindlich", "100 % kostenlos"],
-    ctaPrimary: "Kostenloses Strategiegespräch vereinbaren",
     portraitAlt: "Sandeep, lizenzierter Immobilienmakler",
     verifiedTitle: "Verifizierter Experte",
     verifiedSubtitle: "Lizenzierter Immobilienmakler",
@@ -123,7 +124,6 @@ export const de = {
     photoAlt: "Sandeep am Schachbrett",
     yearsLabel: "Jahre Erfahrung in der Immobilienbranche",
     yearsValue: "12",
-    ctaLabel: "Kostenloses Strategiegespräch vereinbaren",
   },
 
   dealBand: {
@@ -176,9 +176,32 @@ export const de = {
       taxSavedNote: "plus der Wertzuwachs der Immobilie",
     },
     closingLine: "Das sind 1.500 € im Monat - allein durch den Besitz einer Anlageimmobilie.",
-    ctaLabel: "Für mein Einkommen durchrechnen lassen",
     disclaimer:
       "Illustratives Beispiel, keine Steuerberatung. Ihre tatsächlichen Zahlen hängen von Einkommen, Steuerklasse und der jeweiligen Immobilie ab.",
+  },
+
+  beforeAfter: {
+    eyebrow: "Der Unterschied",
+    heading: "Immobilien kaufen als Expat:",
+    headingAccent: "allein oder begleitet.",
+    beforeTitle: "Ohne Begleitung",
+    afterTitle: "Mit Sandeep Real Estate",
+    before: [
+      "Sie zahlen hohe Steuern und wissen nicht, was eine Anlageimmobilie daran ändern würde.",
+      "Ihr Erspartes liegt auf dem Konto und arbeitet nicht für Sie.",
+      "Sie wissen nicht, welche Bank internationales Einkommen überhaupt finanziert.",
+      "Exposés nennen Bruttorenditen - was netto übrig bleibt, bleibt unklar.",
+      "Notar, Grunderwerbsteuer und ein Kaufvertrag auf Deutsch wirken undurchsichtig.",
+      "Sie suchen allein und sehen nur, was auf den Portalen steht.",
+    ],
+    after: [
+      "Sie sehen vor dem Kauf, was die AfA-Abschreibung bei Ihrem Einkommen bewirkt.",
+      "Sie haben eine klare Strategie für Ziele, Zeithorizont, Budget und Risiko.",
+      "Sie sprechen mit Banken, die Erfahrung mit Expats haben.",
+      "Jede Rendite wird netto ausgewiesen, nach Nebenkosten und Verwaltung.",
+      "Wir bereiten den Notartermin vor und erklären jeden Schritt verständlich.",
+      "Sie erhalten Zugang zu Objekten am und abseits des freien Marktes.",
+    ],
   },
 
   gallery: {

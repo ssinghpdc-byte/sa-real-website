@@ -16,13 +16,15 @@ const CHIP_ICONS = [ICON_CLOCK, ICON_HANDSHAKE, ICON_TAG];
 /**
  * Home hero, in the reference's format: pill badge with a live dot, a
  * three-line H1 with the middle line in the accent, a short "... und" line,
- * three fact chips, one wide CTA, then the avatar stack as social proof.
+ * three fact chips, one wide CTA, the avatar stack as social proof - and on
+ * the right a cut-out portrait standing on the band below, with a rising
+ * chart behind it and a stamp beside it.
  */
-export function Hero({ t }: { t: HomeContent["hero"] }) {
+export function Hero({ t, cta }: { t: HomeContent["hero"]; cta: string }) {
   return (
     <header className="lp-hero">
       <div className="lp-wrap lp-hero__grid">
-        <div>
+        <div className="lp-hero__copy">
           <div className="lp-badge">
             <span className="lp-badge__dot" aria-hidden="true" />
             {t.badge}
@@ -44,7 +46,7 @@ export function Hero({ t }: { t: HomeContent["hero"] }) {
           </ul>
 
           <PrimaryCta href={BOOKING_URL} block>
-            {t.ctaPrimary}
+            {cta}
           </PrimaryCta>
 
           <div className="lp-proof">
@@ -58,23 +60,19 @@ export function Hero({ t }: { t: HomeContent["hero"] }) {
         </div>
 
         <div className="lp-hero__media">
-          <Towers />
-          <div className="lp-hero__photo">
-            <Image
-              src="/assets/founder-portrait.jpg"
-              alt={t.portraitAlt}
-              width={1200}
-              height={1800}
-              priority
-              sizes="(max-width: 1024px) 480px, 45vw"
-            />
-          </div>
-          <div className="lp-hero__verified">
-            <span style={{ width: 10, height: 10, borderRadius: 9999, background: "#5ab431", flex: "none" }} />
-            <div>
-              <strong>{t.verifiedTitle}</strong>
-              <span>{t.verifiedSubtitle}</span>
-            </div>
+          <Chart />
+          <Image
+            className="lp-hero__cutout"
+            src="/assets/founder-cutout.png"
+            alt={t.portraitAlt}
+            width={900}
+            height={1349}
+            priority
+            sizes="(max-width: 1024px) 360px, 420px"
+          />
+          <div className="lp-hero__stamp">
+            <strong>{t.verifiedTitle}</strong>
+            <span>{t.verifiedSubtitle}</span>
           </div>
         </div>
       </div>
@@ -82,13 +80,31 @@ export function Hero({ t }: { t: HomeContent["hero"] }) {
   );
 }
 
-/** The logo's three slanted towers, traced from `public/assets/logo.png`. */
-function Towers() {
+/**
+ * Rising bars and a trend arrow behind the portrait - the reference draws a
+ * candlestick chart there. Bars echo the logo's towers by slanting their tops.
+ */
+function Chart() {
+  const bars = [
+    [40, 330, 60],
+    [100, 290, 100],
+    [160, 300, 90],
+    [220, 240, 150],
+    [280, 250, 140],
+    [340, 180, 210],
+    [400, 150, 240],
+    [460, 90, 300],
+  ];
   return (
-    <svg className="lp-hero__towers" viewBox="0 0 520 600" fill="currentColor" aria-hidden="true">
-      <path d="M45 0 195 150V594H45z" opacity=".55" />
-      <path d="M0 475 306 169V594H0z" />
-      <path d="M333 340 516 523V594H333z" />
+    <svg className="lp-hero__chart" viewBox="0 0 520 420" aria-hidden="true">
+      {bars.map(([x, y, h]) => (
+        <g key={x}>
+          <line x1={x + 9} x2={x + 9} y1={y - 18} y2={y + h + 12} stroke="currentColor" strokeWidth={2} opacity={0.5} />
+          <rect x={x} y={y} width={18} height={h} rx={3} fill="currentColor" />
+        </g>
+      ))}
+      <path d="M20 360 C 140 330, 220 250, 300 220 S 420 120, 490 60" fill="none" stroke="var(--accent)" strokeWidth={6} strokeLinecap="round" />
+      <path d="M462 58 L494 56 L486 88" fill="none" stroke="var(--accent)" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

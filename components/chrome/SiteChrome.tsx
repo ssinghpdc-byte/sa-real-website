@@ -4,17 +4,26 @@ import "./chrome.css";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { SiteNav } from "./SiteNav";
 import { SiteFooter } from "./SiteFooter";
+import { HeaderSwitch } from "./HeaderSwitch";
+import { LandingHeader } from "./LandingHeader";
 
 /**
- * Marketing chrome shared by every page: announcement bar, sticky nav,
- * page content, footer. Server component — the only client piece is the
- * language switcher nested inside SiteNav.
+ * Marketing chrome shared by every page: header, page content, footer.
+ * Home gets the minimal landing header; every other page the announcement
+ * bar and full nav (see `HeaderSwitch`).
  */
 export function SiteChrome({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
     <>
-      <AnnouncementBar lang={lang} />
-      <SiteNav lang={lang} />
+      <HeaderSwitch
+        landing={<LandingHeader lang={lang} />}
+        site={
+          <>
+            <AnnouncementBar lang={lang} />
+            <SiteNav lang={lang} />
+          </>
+        }
+      />
       {children}
       <SiteFooter lang={lang} />
     </>

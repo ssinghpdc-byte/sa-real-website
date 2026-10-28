@@ -49,22 +49,25 @@
 --body-muted:#5f6573;     /* secondary body copy */
 
 /* --- accents (editorial only, never broad surfaces) --- */
---action-blue:#4a6a96;    /* editorial links, pagination */
---focus-blue:#6080aa;     /* keyboard focus ring */
---coral:#6080aa;          /* THE accent - the logo's mid blue */
---coral-soft:#b7c9e2;     /* pale chip borders, segmented labels */
---form-focus:#6080aa;     /* text input focus border */
+--action-blue:#2f62a8;    /* editorial links, pagination */
+--focus-blue:#3f74c0;     /* keyboard focus ring */
+--coral:#3f74c0;          /* THE accent */
+--coral-soft:#b9cfee;     /* pale chip borders, segmented labels */
+--form-focus:#3f74c0;     /* text input focus border */
 
-/* --- brand accent (the reference layout's single highlight colour) --- */
---accent:#6080aa;         /* logo mid blue: accent words, rules, icons */
---accent-strong:#4a6a96;  /* CTA fill - 5.4:1 on white, passes AA */
---accent-hover:#3d5a82;   /* CTA hover */
---accent-light:#8ea9cc;   /* logo light blue: decorative only */
---accent-wash:#eef3fa;    /* section wash, icon discs */
+/* --- brand accent (the reference layout's single highlight colour) ---
+   The logo's own blues (#6080aa / #8ea9cc) read grey at page scale, so the
+   accent is the same hue pushed to more saturation; the reference's pink
+   is used boldly, and a muted accent cannot be. */
+--accent:#3f74c0;         /* accent words, rules, icons, bands */
+--accent-strong:#2f62a8;  /* CTA fill - 5.9:1 on white, passes AA */
+--accent-hover:#25528f;   /* CTA hover */
+--accent-light:#9dbbe6;   /* decorative only */
+--accent-wash:#edf3fc;    /* section wash, icon discs */
 --error:#b30000;          /* validation state */
 
 /* --- derived (not in the source system; added for UI completeness) --- */
---near-black-hover:#3d5a82;   /* primary CTA hover */
+--near-black-hover:#25528f;   /* primary CTA hover */
 --stone-hover:#e3e9f2;        /* stone card hover */
 --deep-green-soft:#3b5479;    /* raised panel inside a green band */
 --dark-navy-soft:#2c3a52;     /* raised panel inside a navy band */
@@ -282,7 +285,7 @@
 --shadow-overlay:0 24px 64px rgba(23,23,28,.18); /* dialog, toast only */
 /* The reference lifts its cards a little; these are the only card shadows. */
 --shadow-card:0 1px 2px rgba(38,50,72,.04),0 8px 24px rgba(38,50,72,.06);
---shadow-cta:0 10px 24px -8px rgba(74,106,150,.55);
+--shadow-cta:0 12px 26px -10px rgba(47,98,168,.6);
 
 /* ============================================================
    MOTION
@@ -398,10 +401,6 @@ dialog.lightbox::backdrop{background:rgb(23 23 28 / .88)}
 
 /* Auto-fitting card grids: `--min` is the desired track width. */
 .sre-autofit { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 260px)), 1fr)) !important; }
-
-/* Footer: four columns, then two, then one. */
-@media (max-width: 1024px) { .sre-footer-cols { grid-template-columns: 1fr 1fr !important; gap: 40px !important; } }
-@media (max-width: 560px) { .sre-footer-cols { grid-template-columns: 1fr !important; } }
 
 /* Paired form fields (first/last name) stay side by side until they cannot. */
 @media (max-width: 560px) { .sre-field-pair { grid-template-columns: 1fr !important; } }

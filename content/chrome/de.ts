@@ -24,28 +24,13 @@ export const de = {
     bookConsultation: "Beratung vereinbaren",
     logoAlt: "Sandeep Real Estate",
     menu: "Menü",
+    landingInfo: "Kostenloses Strategiegespräch · 30 Min.",
   },
 
   footer: {
     logoAlt: "Sandeep Real Estate",
     tagline:
       "Langfristiger Vermögensaufbau durch sichere, steueroptimierte Immobilien in Deutschland.",
-    companyHeading: "Unternehmen",
-    // Jeder href hier muss auch ankommen. "/..." wird von SiteFooter mit der
-    // Sprache versehen. Über uns / Team / Karriere zeigten im Mock auf
-    // Abschnitte, die es nicht gibt.
-    companyLinks: [
-      { label: "So funktioniert's", href: "/#how" },
-      { label: "Erfolgsbilanz", href: "/#numbers" },
-      { label: "Der Ablauf", href: "/#pathway" },
-    ],
-    resourcesHeading: "Ressourcen",
-    resourcesLinks: [
-      { label: "Angebot der Woche", href: "/deal-of-the-week" },
-      { label: "Steuerbeispiel", href: "/#tax-example" },
-      { label: "Kundenstimmen", href: "/#testimonials" },
-    ],
-    legalHeading: "Rechtliches",
     impressum: "Impressum",
     datenschutz: "Datenschutz",
     agb: "Nutzungsbedingungen",

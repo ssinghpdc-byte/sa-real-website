@@ -3,6 +3,7 @@ import type { Lang } from "@/lib/i18n";
 import { href } from "@/lib/i18n";
 import { dealOfTheWeek } from "@/content/deals";
 import type { HomeContent } from "@/content/home";
+import { BOOKING_URL } from "@/lib/links";
 import { LineIcon, PrimaryCta, ICON_CHECK_CIRCLE, ICON_INFO } from "./parts";
 
 /**
@@ -15,7 +16,7 @@ import { LineIcon, PrimaryCta, ICON_CHECK_CIRCLE, ICON_INFO } from "./parts";
  * (`priceBand`) only. The checklist rows are the locked figures, shown as
  * `••••`: the withheld detail is the conversion driver.
  */
-export function DealBand({ t, lang }: { t: HomeContent["dealBand"]; lang: Lang }) {
+export function DealBand({ t, lang, cta }: { t: HomeContent["dealBand"]; lang: Lang; cta: string }) {
   const deal = dealOfTheWeek();
   const sold = deal.status === "sold";
 
@@ -62,11 +63,14 @@ export function DealBand({ t, lang }: { t: HomeContent["dealBand"]; lang: Lang }
                 </div>
               </>
             )}
+            <a className="lp-deal__link" href={href(lang, "/deal-of-the-week")}>
+              {sold ? t.soldCta : t.ctaLabel} →
+            </a>
           </div>
         </div>
 
         <div className="lp-cta-row">
-          <PrimaryCta href={href(lang, "/deal-of-the-week")}>{sold ? t.soldCta : t.ctaLabel}</PrimaryCta>
+          <PrimaryCta href={BOOKING_URL}>{cta}</PrimaryCta>
         </div>
       </div>
     </section>

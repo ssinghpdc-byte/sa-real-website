@@ -31,16 +31,13 @@ export type ChromeContent = {
     logoAlt: string;
     /** Accessible name of the mobile menu button. */
     menu: string;
+    /** The home page's minimal header: the one line beside the logo. */
+    landingInfo: string;
   };
 
   footer: {
     logoAlt: string;
     tagline: string;
-    companyHeading: string;
-    companyLinks: { label: string; href: string }[];
-    resourcesHeading: string;
-    resourcesLinks: { label: string; href: string }[];
-    legalHeading: string;
     impressum: string;
     datenschutz: string;
     agb: string;

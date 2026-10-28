@@ -3,12 +3,12 @@ import { homeContent } from "@/content/home";
 import {
   Hero,
   StatRow,
-  TrustLogos,
   IntroReel,
   HowItWorks,
   TrackRecord,
   Pathway,
   DealBand,
+  BeforeAfter,
   TaxExample,
   PropertyGallery,
   Testimonials,
@@ -33,17 +33,17 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
   return (
     <main>
-      <Hero t={t.hero} />
+      <Hero t={t.hero} cta={t.cta} />
       <StatRow t={t.statsRow} />
-      <TrustLogos t={t.trust} />
       <HowItWorks t={t.howItWorks} />
-      <DealBand t={t.dealBand} lang={lang} />
+      <DealBand t={t.dealBand} lang={lang} cta={t.cta} />
       <TrackRecord t={t.trackRecord} />
       <PropertyGallery t={t.gallery} />
       <Testimonials t={t.testimonials} />
       <IntroReel t={t.reel} lang={lang} />
-      <TaxExample t={t.taxExample} />
-      <Pathway t={t.pathway} />
+      <BeforeAfter t={t.beforeAfter} />
+      <TaxExample t={t.taxExample} cta={t.cta} />
+      <Pathway t={t.pathway} cta={t.cta} />
       <Contact t={t.contact} lang={lang} />
     </main>
   );

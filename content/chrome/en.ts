@@ -20,26 +20,12 @@ export const en = {
     bookConsultation: "Book a consultation",
     logoAlt: "Sandeep Real Estate",
     menu: "Menu",
+    landingInfo: "Free strategy call · 30 min",
   },
 
   footer: {
     logoAlt: "Sandeep Real Estate",
     tagline: "Long-term wealth through safe, tax-optimised German real estate.",
-    companyHeading: "Company",
-    // Every href here must resolve. "/..." is locale-prefixed by SiteFooter.
-    // The mock's About/Team/Careers pointed at sections that do not exist.
-    companyLinks: [
-      { label: "How it works", href: "/#how" },
-      { label: "Track record", href: "/#numbers" },
-      { label: "The pathway", href: "/#pathway" },
-    ],
-    resourcesHeading: "Resources",
-    resourcesLinks: [
-      { label: "Deal of the week", href: "/deal-of-the-week" },
-      { label: "Worked tax example", href: "/#tax-example" },
-      { label: "Client stories", href: "/#testimonials" },
-    ],
-    legalHeading: "Legal",
     impressum: "Impressum",
     datenschutz: "Privacy policy",
     agb: "Terms of service",

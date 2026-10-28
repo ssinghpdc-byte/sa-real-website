@@ -8,6 +8,7 @@ export { HowItWorks } from "./HowItWorks";
 export { TrackRecord } from "./TrackRecord";
 export { Pathway } from "./Pathway";
 export { DealBand } from "./DealBand";
+export { BeforeAfter } from "./BeforeAfter";
 export { TaxExample } from "./TaxExample";
 export { PropertyGallery } from "./PropertyGallery";
 export { Testimonials } from "./Testimonials";

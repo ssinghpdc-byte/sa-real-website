@@ -21,6 +21,12 @@ export type StatItem = {
  * lead renders in ink and `headingAccent` in the brand blue, on its own line.
  */
 export type HomeContent = {
+  /**
+   * The one CTA label. As on the reference page, every primary button says the
+   * same thing and books the same call, so it is defined once.
+   */
+  cta: string;
+
   hero: {
     /** Pill above the H1, with the pulsing dot. */
     badge: string;
@@ -32,7 +38,6 @@ export type HomeContent = {
     subheading: string;
     /** Three small facts under the subheading: length, commitment, cost. */
     chips: string[];
-    ctaPrimary: string;
     portraitAlt: string;
     verifiedTitle: string;
     verifiedSubtitle: string;
@@ -96,7 +101,6 @@ export type HomeContent = {
     photoAlt: string;
     yearsLabel: string;
     yearsValue: string;
-    ctaLabel: string;
   };
 
   dealBand: {
@@ -147,8 +151,18 @@ export type HomeContent = {
       taxSavedNote: string;
     };
     closingLine: string;
-    ctaLabel: string;
     disclaimer: string;
+  };
+
+  /** The reference's "Vor / Nach dem Workshop" lists: X icons vs ticks. */
+  beforeAfter: {
+    eyebrow: string;
+    heading: string;
+    headingAccent: string;
+    beforeTitle: string;
+    afterTitle: string;
+    before: string[];
+    after: string[];
   };
 
   /** Photo strip of refurbished interiors. Captions say what each room is. */
