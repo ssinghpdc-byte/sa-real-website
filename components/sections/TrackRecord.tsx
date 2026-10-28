@@ -1,20 +1,33 @@
-import { DarkFeatureBand, StatCard } from "@/components/ds";
+import Image from "next/image";
 import type { HomeContent } from "@/content/home";
 
 /**
- * `#numbers` — DarkFeatureBand with 4 on-dark StatCards. `tone` defaults to
- * "green" per the mock's `bandTone` prop default.
+ * `#numbers` - the reference's dark photo band: oversized uppercase words
+ * behind an accent rule, then the track-record figures in white.
  */
 export function TrackRecord({ t }: { t: HomeContent["trackRecord"] }) {
   return (
-    <section id="numbers" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 var(--gutter) 120px" }}>
-      <DarkFeatureBand tone="green" eyebrow={t.eyebrow} heading={t.heading}>
-        <div className="sre-autofit" style={{ ["--min" as string]: "200px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 24 }}>
+    <section className="lp-dark" id="numbers">
+      <Image src="/assets/property-balcony.jpg" alt="" fill sizes="100vw" className="lp-dark__bg" />
+      <div className="lp-wrap">
+        <p className="lp-dark__words" aria-hidden="true">
+          {t.bandWords.map((word) => (
+            <span key={word}>{word}</span>
+          ))}
+        </p>
+        <h2>
+          {t.heading} <span className="lp-accent">{t.headingAccent}</span>
+        </h2>
+        <div className="lp-dark__stats">
           {t.stats.map((stat) => (
-            <StatCard key={stat.label} label={stat.label} value={stat.value} sublabel={stat.sublabel} onDark />
+            <div key={stat.label}>
+              <div className="lp-dark__value">{stat.value}</div>
+              <div className="lp-dark__label">{stat.label}</div>
+              {stat.sublabel ? <div className="lp-dark__sub">{stat.sublabel}</div> : null}
+            </div>
           ))}
         </div>
-      </DarkFeatureBand>
+      </div>
     </section>
   );
 }

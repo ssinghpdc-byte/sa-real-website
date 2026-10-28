@@ -1,7 +1,15 @@
 /* ============================================================
    Sandeep Real Estate Design System — tokens
-   Ported verbatim from the Claude Design project
+   Originally ported from the Claude Design project
    736a4f38-a3bb-4d16-988c-9c0afb2ccfa0 (_ds/…/tokens/*.css).
+
+   2026-10-29 restyle: the token *names* are unchanged, so every
+   component keeps working, but the values now follow the layout of
+   workshop.dr-carmen-mayer.de in our own colours - Inter throughout,
+   a single accent sampled from the logo's mid blue, pale blue washes
+   in place of the reference's pink ones, and navy in place of black.
+   Several names (deep-green, coral, soft-stone) are now misnomers;
+   they are kept so the diff stays a value swap, not a rename.
    Order: colors -> typography -> spacing -> effects -> base.
    The Google Fonts @import is deliberately removed — fonts are
    self-hosted through next/font (see app/layout.tsx).
@@ -16,43 +24,50 @@
    ============================================================ */
 
 /* --- anchors: black through ink --- */
---black:#000000;          /* announcement bar, highest-contrast text */
---near-black:#17171c;     /* primary CTA, dark footer, deep UI cards */
---ink:#212121;            /* default body text on light surfaces */
+--black:#1b2436;          /* announcement bar, highest-contrast text */
+--near-black:#263248;     /* dark footer, deep UI cards - brand navy */
+--ink:#2a3140;            /* default body text on light surfaces */
 
 /* --- dark product bands --- */
---deep-green:#003c33;     /* primary full-width product/capability band */
---dark-navy:#071829;      /* finance- and security-oriented bands */
+--deep-green:#2f4566;     /* primary full-width product/capability band */
+--dark-navy:#1f2b40;      /* finance- and security-oriented bands */
 
 /* --- surfaces --- */
 --canvas:#ffffff;         /* dominant page + card surface */
---soft-stone:#eeece7;     /* warm neutral product/testimonial cards */
---pale-green:#edfce9;     /* section backdrop behind dark panels */
---pale-blue:#f1f5ff;      /* editorial CTA surface behind imagery */
+--soft-stone:#eef2f8;     /* cool neutral product/testimonial cards */
+--pale-green:#eef3fa;     /* section backdrop behind dark panels */
+--pale-blue:#f3f6fb;      /* editorial CTA surface behind imagery */
 
 /* --- rules & containment --- */
---hairline:#d9d9dd;       /* standard list rules and section dividers */
---border-light:#e5e7eb;   /* secondary divider / utility rule */
---card-border:#f2f2f2;    /* softest card containment line */
+--hairline:#dfe4ec;       /* standard list rules and section dividers */
+--border-light:#e8ebf1;   /* secondary divider / utility rule */
+--card-border:#eceff4;    /* softest card containment line */
 
 /* --- de-emphasised text --- */
---muted:#93939f;          /* footer links, dates, metadata */
---slate:#75758a;          /* separators and tertiary text */
---body-muted:#616161;     /* secondary body copy */
+--muted:#8b93a1;          /* footer links, dates, metadata */
+--slate:#6d7585;          /* separators and tertiary text */
+--body-muted:#5f6573;     /* secondary body copy */
 
 /* --- accents (editorial only, never broad surfaces) --- */
---action-blue:#1863dc;    /* editorial links, pagination */
---focus-blue:#4c6ee6;     /* keyboard focus ring */
---coral:#ff7759;          /* taxonomy chips, warm markers */
---coral-soft:#ffad9b;     /* pale chip borders, segmented labels */
---form-focus:#9b60aa;     /* text input focus border */
+--action-blue:#4a6a96;    /* editorial links, pagination */
+--focus-blue:#6080aa;     /* keyboard focus ring */
+--coral:#6080aa;          /* THE accent - the logo's mid blue */
+--coral-soft:#b7c9e2;     /* pale chip borders, segmented labels */
+--form-focus:#6080aa;     /* text input focus border */
+
+/* --- brand accent (the reference layout's single highlight colour) --- */
+--accent:#6080aa;         /* logo mid blue: accent words, rules, icons */
+--accent-strong:#4a6a96;  /* CTA fill - 5.4:1 on white, passes AA */
+--accent-hover:#3d5a82;   /* CTA hover */
+--accent-light:#8ea9cc;   /* logo light blue: decorative only */
+--accent-wash:#eef3fa;    /* section wash, icon discs */
 --error:#b30000;          /* validation state */
 
 /* --- derived (not in the source system; added for UI completeness) --- */
---near-black-hover:#2c2c34;   /* primary CTA hover */
---stone-hover:#e5e2db;        /* stone card hover */
---deep-green-soft:#0d4f45;    /* raised panel inside a green band */
---dark-navy-soft:#122942;     /* raised panel inside a navy band */
+--near-black-hover:#3d5a82;   /* primary CTA hover */
+--stone-hover:#e3e9f2;        /* stone card hover */
+--deep-green-soft:#3b5479;    /* raised panel inside a green band */
+--dark-navy-soft:#2c3a52;     /* raised panel inside a navy band */
 --error-wash:#fdecec;         /* error background wash */
 --warning:#8a3a20;            /* warning foreground, coral family */
 --warning-wash:#ffede8;       /* warning background wash */
@@ -105,9 +120,9 @@
 --text-link-hover:var(--near-black);
 
 /* --- brand --- */
---brand-primary:var(--near-black);
---brand-primary-hover:var(--near-black-hover);
---brand-primary-active:var(--black);
+--brand-primary:var(--accent-strong);
+--brand-primary-hover:var(--accent-hover);
+--brand-primary-active:var(--near-black);
 --brand-accent:var(--coral);
 --brand-accent-soft:var(--coral-soft);
 --brand-band:var(--deep-green);
@@ -137,12 +152,13 @@
    - body:    precise, neutral, does all UI work
    - mono:    uppercase technical labels and figures only
    ============================================================ */
-/* Self-hosted by next/font (app/layout.tsx), which exposes the three families
-   as --font-space-grotesk / --font-inter / --font-jetbrains-mono. Only weights
-   400 and 500 are loaded — this system has no bold. */
---font-display:var(--font-space-grotesk),"Inter",ui-sans-serif,system-ui,sans-serif;
+/* 2026-10-29: one family, Inter (SIL OFL), as on the reference page. The
+   three role names stay so components need no edit; all three resolve to
+   Inter, self-hosted by next/font (app/[lang]/layout.tsx) at 400-800.
+   Hierarchy now comes from weight as well as size. */
+--font-display:var(--font-inter),Arial,ui-sans-serif,system-ui,sans-serif;
 --font-body:var(--font-inter),Arial,ui-sans-serif,system-ui,sans-serif;
---font-mono:var(--font-jetbrains-mono),ui-monospace,"SF Mono",Arial,monospace;
+--font-mono:var(--font-inter),Arial,ui-sans-serif,system-ui,sans-serif;
 
 /* ============================================================
    SCALE
@@ -150,10 +166,10 @@
    18/16/14/12). Display roles clamp down on small viewports;
    UI roles are fixed because they must not drift.
    ============================================================ */
---text-hero:clamp(2.75rem,7vw,6rem);            /* 96px */
---text-product:clamp(2.5rem,6vw,4.5rem);        /* 72px */
---text-section-display:clamp(2.25rem,5vw,3.75rem); /* 60px */
---text-section:clamp(2rem,4vw,3rem);            /* 48px */
+--text-hero:clamp(2.5rem,5.5vw,4rem);           /* 64px */
+--text-product:clamp(2.25rem,4.5vw,3.5rem);     /* 56px */
+--text-section-display:clamp(2rem,4vw,3rem);    /* 48px */
+--text-section:clamp(1.75rem,3.2vw,2.5rem);     /* 40px */
 --text-card:clamp(1.5rem,2.5vw,2rem);           /* 32px */
 --text-feature:1.5rem;                          /* 24px */
 --text-body-lg:1.125rem;                        /* 18px */
@@ -167,7 +183,7 @@
    LINE HEIGHT
    Display type is set solid (1.0). Nothing above 1.5.
    ============================================================ */
---leading-display:1;
+--leading-display:1.06;
 --leading-tight:1.2;
 --leading-snug:1.3;
 --leading-normal:1.4;
@@ -179,22 +195,25 @@
    Negative on display, zero on UI, positive only on mono
    labels and overlines.
    ============================================================ */
---tracking-hero:-0.02em;
---tracking-product:-0.02em;
---tracking-section-display:-0.02em;
---tracking-section:-0.01em;
---tracking-card:-0.01em;
+--tracking-hero:-0.045em;
+--tracking-product:-0.04em;
+--tracking-section-display:-0.04em;
+--tracking-section:-0.035em;
+--tracking-card:-0.02em;
 --tracking-normal:0;
 --tracking-mono:.02em;
 --tracking-overline:.08em;
 
 /* ============================================================
    WEIGHT
-   Two weights only. Hierarchy comes from size, spacing and
-   surface contrast — never from heavy bold.
+   The reference sets headings semibold (600) and its band
+   words extra-bold (800); body stays regular.
    ============================================================ */
 --weight-regular:400;
 --weight-medium:500;
+--weight-semibold:600;
+--weight-bold:700;
+--weight-black:800;
 }
 
 :root{
@@ -249,7 +268,7 @@
 --radius-md:16px;     /* medium product cards, grouped blocks */
 --radius-lg:22px;     /* signature media card / placeholder */
 --radius-xl:30px;     /* filter and topic pills */
---radius-pill:32px;   /* primary CTA buttons */
+--radius-pill:10px;   /* primary CTA buttons - the reference's soft block, not a pill */
 --radius-full:9999px; /* round status dots, fully pill controls */
 
 /* ============================================================
@@ -261,6 +280,9 @@
 --shadow-none:none;
 --shadow-focus:0 0 0 3px rgba(76,110,230,.35);
 --shadow-overlay:0 24px 64px rgba(23,23,28,.18); /* dialog, toast only */
+/* The reference lifts its cards a little; these are the only card shadows. */
+--shadow-card:0 1px 2px rgba(38,50,72,.04),0 8px 24px rgba(38,50,72,.06);
+--shadow-cta:0 10px 24px -8px rgba(74,106,150,.55);
 
 /* ============================================================
    MOTION
@@ -287,14 +309,13 @@ body{
   background:var(--surface-page);
 }
 
-/* Display type is set solid and tight. Weight stays regular —
-   size and tracking carry the hierarchy, not boldness. */
+/* Headings: Inter semibold, tightly tracked, in brand navy. */
 h1,h2,h3,h4,h5,h6{
   margin:0;
-  font-weight:var(--weight-regular);
+  font-weight:var(--weight-semibold);
   line-height:var(--leading-display);
   letter-spacing:var(--tracking-hero);
-  color:var(--text-primary);
+  color:var(--near-black);
 }
 h1{font-family:var(--font-display);font-size:var(--text-hero)}
 h2{font-family:var(--font-display);font-size:var(--text-product);letter-spacing:var(--tracking-product)}

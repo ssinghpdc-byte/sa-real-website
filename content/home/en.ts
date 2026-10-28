@@ -3,12 +3,14 @@ import type { HomeContent } from "./types";
 /** English copy, carried over from the design mock (bands/testimonials verbatim). */
 export const en = {
   hero: {
+    badge: "Free strategy call",
     eyebrow: "Followed by 20,000+ Investors & Professionals",
-    heading: "Structured Real Estate Investing in Germany",
-    subheading: "For International Professionals",
-    body: "We help expats and international professionals build long-term wealth through tax-aware, structured property investments in the German real estate market.",
+    heading: "How international professionals",
+    headingAccent: "invest tax-aware",
+    headingTail: "in German real estate",
+    subheading: "... and build long-term wealth - guided all the way to the notary.",
+    chips: ["30 minutes", "No obligation", "100% free"],
     ctaPrimary: "Book Your Free Strategy Call",
-    ctaSecondary: "Learn More",
     portraitAlt: "Sandeep, licensed real estate agent",
     verifiedTitle: "Verified Expert",
     verifiedSubtitle: "Licensed Real Estate Agent",
@@ -28,7 +30,9 @@ export const en = {
 
   reel: {
     eyebrow: "Introduction",
-    heading: "Two minutes on how we work.",
+    watermark: "PROPERTY",
+    heading: "Two minutes on",
+    headingAccent: "how we work.",
     body: "Sandeep explains the process, the numbers we insist on, and who this is not for.",
     embedTitle: "Sandeep Real Estate introduction reel",
     embedLabel: "Instagram reel",
@@ -41,7 +45,10 @@ export const en = {
 
   howItWorks: {
     eyebrow: "How it works",
-    heading: "Three things we do before you sign anything.",
+    heading: "Three things we do",
+    headingAccent: "before you sign anything.",
+    intro:
+      "In the free strategy call we work through your situation in concrete numbers - net, after tax, and all the way to the notary.",
     cards: [
       {
         heading: "Tax modelling before you buy",
@@ -63,7 +70,9 @@ export const en = {
 
   trackRecord: {
     eyebrow: "Track record",
-    heading: "Numbers we are willing to put in writing.",
+    heading: "Numbers we are willing",
+    headingAccent: "to put in writing.",
+    bandWords: ["Structured.", "Transparent.", "Guided."],
     stats: [
       { label: "Average net yield", value: "4.6%", sublabel: "Across 2026 completions" },
       { label: "Median time to notary", value: "21 days", sublabel: "From first call" },
@@ -74,7 +83,8 @@ export const en = {
 
   pathway: {
     eyebrow: "The process",
-    heading: "The Expat Property Pathway™",
+    heading: "The Expat Property",
+    headingAccent: "Pathway™",
     intro:
       "A proven end-to-end system for expats investing in German real estate, from strategy to ownership.",
     steps: [
@@ -103,14 +113,16 @@ export const en = {
         body: "The journey doesn't end at the notary. We support you with handover coordination, tenant setup, and next-steps guidance. Ownership is the beginning, not the end.",
       },
     ],
-    photoAlt: "Renovated apartment, sample property",
+    photoAlt: "Sandeep at a chessboard",
     yearsLabel: "Years of experience in real estate",
     yearsValue: "12",
+    ctaLabel: "Book Your Free Strategy Call",
   },
 
   dealBand: {
     eyebrow: "Deal of the week",
-    heading: "One building a week, released to the waiting list first.",
+    heading: "One building a week,",
+    headingAccent: "released to the waiting list first.",
     bodyPrefix: "This week:",
     bodyMiddle: "prices",
     ctaLabel: "See deal of the week",
@@ -120,7 +132,8 @@ export const en = {
 
   taxExample: {
     eyebrow: "Worked example",
-    heading: "Two people, same salary. One pays far less tax.",
+    heading: "Two people, same salary.",
+    headingAccent: "One pays far less tax.",
     personA: {
       label: "Person A · no property",
       salaryLabel: "Salary",
@@ -156,7 +169,9 @@ export const en = {
 
   testimonials: {
     eyebrow: "Client stories",
-    heading: "What buyers say after the notary.",
+    heading: "What buyers say",
+    headingAccent: "after the notary.",
+    intro: "Real buyers. Real properties. Real notary appointments.",
     items: [
       {
         initial: "D",
@@ -228,8 +243,11 @@ export const en = {
 
   contact: {
     eyebrow: "Next step",
-    heading: "Thirty minutes, no obligation.",
+    watermark: "STRATEGY",
+    heading: "Thirty minutes,",
+    headingAccent: "no obligation.",
     body: "We look at your income, your equity and what that actually buys.",
+    photoAlt: "Sandeep in a suit outside an office building",
     firstNameLabel: "First name",
     firstNamePlaceholder: "Alex",
     lastNameLabel: "Last name",

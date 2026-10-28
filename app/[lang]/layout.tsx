@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 
 import "../globals.css";
 import { LOCALES, isLang, type Lang } from "@/lib/i18n";
@@ -13,28 +13,16 @@ import { SiteChrome } from "@/components/chrome/SiteChrome";
  */
 
 /**
- * Weights 400 and 500 only. The design system has no bold: hierarchy comes from
- * size, spacing and surface contrast. Loading a 700 would let it leak in.
+ * Inter only (SIL Open Font License), the family the reference landing page
+ * uses. 400 body, 500 UI, 600 headings, 700 card titles, 800 the dark band's
+ * oversized words. `--font-display` and `--font-mono` in globals.css both
+ * resolve to this one variable.
  */
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--font-space-grotesk",
-});
-
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   variable: "--font-inter",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--font-jetbrains-mono",
 });
 
 export function generateStaticParams() {
@@ -64,7 +52,7 @@ export default async function RootLayout({
   return (
     <html
       lang={lang}
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={inter.variable}
     >
       <body>
         <SiteChrome lang={lang as Lang}>{children}</SiteChrome>

@@ -1,17 +1,22 @@
-import { StatCard } from "@/components/ds";
 import type { HomeContent } from "@/content/home";
 
-/** The 4-across StatCard row directly under the hero. */
+/**
+ * The full-bleed blue band straight under the hero - where the reference puts
+ * its press logos, we put the four headline numbers.
+ */
 export function StatRow({ t }: { t: HomeContent["statsRow"] }) {
   const items = [t.transactionVolume, t.investors, t.partners, t.guided];
 
   return (
-    <div style={{ maxWidth: 1280, margin: "0 auto", padding: "24px var(--gutter) 0" }}>
-      <div className="sre-autofit" style={{ ["--min" as string]: "200px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 32 }}>
+    <section className="lp-statband" aria-label={items.map((i) => i.label).join(", ")}>
+      <div className="lp-wrap lp-statband__grid">
         {items.map((item) => (
-          <StatCard key={item.label} label={item.label} value={item.value} />
+          <div key={item.label}>
+            <div className="lp-statband__value">{item.value}</div>
+            <div className="lp-statband__label">{item.label}</div>
+          </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

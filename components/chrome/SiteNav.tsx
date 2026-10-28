@@ -178,7 +178,7 @@ export function SiteNav({ lang }: { lang: Lang }) {
               height: 36,
               padding: "0 20px",
               borderRadius: "var(--radius-pill,32px)",
-              background: "var(--near-black,#17171c)",
+              background: "var(--accent-strong,#4a6a96)",
               color: "#ffffff",
               fontSize: 14,
               fontWeight: 500,

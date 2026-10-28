@@ -1,117 +1,94 @@
 import Image from "next/image";
-import { CtaLink } from "@/components/ui/CtaLink";
 import { BOOKING_URL } from "@/lib/links";
 import type { HomeContent } from "@/content/home";
+import { LineIcon, PrimaryCta, ICON_CLOCK, ICON_HANDSHAKE, ICON_TAG } from "./parts";
 
-/** Home hero: `<header class="sre-hero sre-split">`, ported 1:1 from Home.dc.html. */
+/** The avatar stack beside the social proof: real clients from the testimonials. */
+const AVATARS = [
+  { src: "/assets/testimonial-debarshi.jpg", position: "center 38%" },
+  { src: "/assets/testimonial-khushpreet.jpg", position: "center 30%" },
+  { src: "/assets/testimonial-rajesh-meena.jpg", position: "center 38%" },
+  { src: "/assets/testimonial-arun-nilam.jpg", position: "center 32%" },
+];
+
+const CHIP_ICONS = [ICON_CLOCK, ICON_HANDSHAKE, ICON_TAG];
+
+/**
+ * Home hero, in the reference's format: pill badge with a live dot, a
+ * three-line H1 with the middle line in the accent, a short "... und" line,
+ * three fact chips, one wide CTA, then the avatar stack as social proof.
+ */
 export function Hero({ t }: { t: HomeContent["hero"] }) {
   return (
-    <header
-      className="sre-hero sre-split"
-      style={{
-        maxWidth: 1280,
-        margin: "0 auto",
-        padding: "88px var(--gutter) 56px",
-        display: "grid",
-        gridTemplateColumns: "minmax(0,1.05fr) minmax(0,.95fr)",
-        gap: 64,
-        alignItems: "center",
-      }}
-    >
-      <div>
-        <div
-          style={{
-            display: "inline-block",
-            fontFamily: "var(--font-mono)",
-            fontSize: 12,
-            letterSpacing: ".08em",
-            textTransform: "uppercase",
-            color: "var(--deep-green)",
-            background: "var(--pale-blue)",
-            borderRadius: 30,
-            padding: "8px 16px",
-            marginBottom: 28,
-          }}
-        >
-          {t.eyebrow}
-        </div>
+    <header className="lp-hero">
+      <div className="lp-wrap lp-hero__grid">
+        <div>
+          <div className="lp-badge">
+            <span className="lp-badge__dot" aria-hidden="true" />
+            {t.badge}
+          </div>
 
-        <h1
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "var(--text-product)",
-            fontWeight: 400,
-            lineHeight: 1,
-            letterSpacing: "-.02em",
-            margin: "0 0 16px",
-            maxWidth: "15ch",
-            textWrap: "balance",
-          }}
-        >
-          {t.heading}
-        </h1>
+          <h1>
+            {t.heading} <span className="lp-accent">{t.headingAccent}</span> {t.headingTail}
+          </h1>
 
-        <div style={{ fontSize: "var(--text-feature)", lineHeight: 1.3, color: "var(--slate)", marginBottom: 28 }}>
-          {t.subheading}
-        </div>
+          <p className="lp-hero__sub">{t.subheading}</p>
 
-        <p style={{ maxWidth: "52ch", margin: "0 0 40px", fontSize: 18, lineHeight: 1.4, color: "var(--body-muted)" }}>
-          {t.body}
-        </p>
+          <ul className="lp-chips">
+            {t.chips.map((chip, i) => (
+              <li key={chip} className="lp-chip">
+                <LineIcon d={CHIP_ICONS[i % CHIP_ICONS.length]} size={18} />
+                {chip}
+              </li>
+            ))}
+          </ul>
 
-        <div style={{ display: "flex", gap: 20, alignItems: "center", flexWrap: "wrap" }}>
-          {/* Books the call directly on Calendly — these were bare <Button>
-              elements with no href, so clicking them did nothing. */}
-          <CtaLink href={BOOKING_URL} variant="primary" size="lg">
+          <PrimaryCta href={BOOKING_URL} block>
             {t.ctaPrimary}
-          </CtaLink>
-          <CtaLink href="#how" variant="outline">
-            {t.ctaSecondary}
-          </CtaLink>
-        </div>
-      </div>
+          </PrimaryCta>
 
-      <div style={{ position: "relative" }}>
-        <div
-          className="sre-hero-media"
-          style={{
-            borderRadius: 22,
-            overflow: "hidden",
-            height: 560,
-            background: "var(--soft-stone)",
-            position: "relative",
-          }}
-        >
-          <Image
-            src="/assets/founder-portrait.jpg"
-            alt={t.portraitAlt}
-            width={1200}
-            height={1800}
-            priority
-            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              left: 11,
-              top: 468,
-              background: "#ffffff",
-              borderRadius: 16,
-              padding: "20px 24px",
-              border: "1px solid var(--card-border)",
-              display: "flex",
-              alignItems: "center",
-              gap: 14,
-            }}
-          >
-            <span style={{ width: 8, height: 8, borderRadius: 9999, display: "block", backgroundColor: "#5AB431" }} />
+          <div className="lp-proof">
+            <div className="lp-avatars" aria-hidden="true">
+              {AVATARS.map((a) => (
+                <Image key={a.src} src={a.src} alt="" width={92} height={92} style={{ objectPosition: a.position }} />
+              ))}
+            </div>
+            <p className="lp-proof__text">{t.eyebrow}</p>
+          </div>
+        </div>
+
+        <div className="lp-hero__media">
+          <Towers />
+          <div className="lp-hero__photo">
+            <Image
+              src="/assets/founder-portrait.jpg"
+              alt={t.portraitAlt}
+              width={1200}
+              height={1800}
+              priority
+              sizes="(max-width: 1024px) 480px, 45vw"
+            />
+          </div>
+          <div className="lp-hero__verified">
+            <span style={{ width: 10, height: 10, borderRadius: 9999, background: "#5ab431", flex: "none" }} />
             <div>
-              <div style={{ fontSize: 16, lineHeight: 1.3, color: "var(--ink)" }}>{t.verifiedTitle}</div>
-              <div style={{ fontSize: 14, lineHeight: 1.4, color: "var(--body-muted)" }}>{t.verifiedSubtitle}</div>
+              <strong>{t.verifiedTitle}</strong>
+              <span>{t.verifiedSubtitle}</span>
             </div>
           </div>
         </div>
       </div>
     </header>
+  );
+}
+
+/** The logo's three slanted towers, traced from `public/assets/logo.png`. */
+function Towers() {
+  return (
+    <svg className="lp-hero__towers" viewBox="0 0 520 600" fill="currentColor" aria-hidden="true">
+      <path d="M45 0 195 150V594H45z" opacity=".55" />
+      <path d="M0 475 306 169V594H0z" />
+      <path d="M333 340 516 523V594H333z" />
+    </svg>
   );
 }

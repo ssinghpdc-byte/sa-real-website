@@ -15,7 +15,9 @@ import {
 } from "@/components/sections";
 
 /**
- * Home. 11 sections, ported from `design/real-estate-webpage/Home.dc.html`.
+ * Home. 11 sections, originally ported from `design/real-estate-webpage/Home.dc.html`
+ * and since 2026-10-29 laid out and ordered after the reference landing page
+ * workshop.dr-carmen-mayer.de/kostenfreie-anmeldung (styles: `landing.css`).
  * Only `<main>` is rendered here — the announcement bar, nav and footer come
  * from the root layout's `SiteChrome`.
  *
@@ -33,13 +35,13 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <Hero t={t.hero} />
       <StatRow t={t.statsRow} />
       <TrustLogos t={t.trust} />
-      <IntroReel t={t.reel} lang={lang} />
       <HowItWorks t={t.howItWorks} />
-      <TrackRecord t={t.trackRecord} />
-      <Pathway t={t.pathway} />
       <DealBand t={t.dealBand} lang={lang} />
-      <TaxExample t={t.taxExample} />
+      <TrackRecord t={t.trackRecord} />
       <Testimonials t={t.testimonials} />
+      <IntroReel t={t.reel} lang={lang} />
+      <TaxExample t={t.taxExample} />
+      <Pathway t={t.pathway} />
       <Contact t={t.contact} lang={lang} />
     </main>
   );

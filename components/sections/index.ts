@@ -1,4 +1,4 @@
-import "./sections.css";
+import "./landing.css";
 
 export { Hero } from "./Hero";
 export { StatRow } from "./StatRow";

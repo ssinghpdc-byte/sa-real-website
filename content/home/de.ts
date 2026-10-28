@@ -10,12 +10,14 @@ import type { HomeContent } from "./types";
  */
 export const de = {
   hero: {
+    badge: "Kostenloses Strategiegespräch",
     eyebrow: "Über 20.000 Investoren und Fachkräfte folgen uns",
-    heading: "Strukturierte Immobilieninvestments in Deutschland",
-    subheading: "Für internationale Fachkräfte",
-    body: "Wir helfen Expats und internationalen Fachkräften, durch steuerlich durchdachte, strukturierte Immobilieninvestments langfristig Vermögen aufzubauen - auf dem deutschen Markt.",
+    heading: "Wie Sie als internationale Fachkraft",
+    headingAccent: "steuerlich durchdacht",
+    headingTail: "in deutsche Immobilien investieren",
+    subheading: "... und langfristig Vermögen aufbauen - begleitet bis zum Notartermin.",
+    chips: ["30 Minuten", "Unverbindlich", "100 % kostenlos"],
     ctaPrimary: "Kostenloses Strategiegespräch vereinbaren",
-    ctaSecondary: "Mehr erfahren",
     portraitAlt: "Sandeep, lizenzierter Immobilienmakler",
     verifiedTitle: "Verifizierter Experte",
     verifiedSubtitle: "Lizenzierter Immobilienmakler",
@@ -35,7 +37,9 @@ export const de = {
 
   reel: {
     eyebrow: "Einführung",
-    heading: "Zwei Minuten dazu, wie wir arbeiten.",
+    watermark: "IMMOBILIEN",
+    heading: "Zwei Minuten dazu,",
+    headingAccent: "wie wir arbeiten.",
     body: "Sandeep erklärt den Ablauf, die Zahlen, auf die wir bestehen, und für wen das hier nicht geeignet ist.",
     embedTitle: "Vorstellungs-Reel von Sandeep Real Estate",
     embedLabel: "Instagram-Reel",
@@ -48,7 +52,10 @@ export const de = {
 
   howItWorks: {
     eyebrow: "So funktioniert's",
-    heading: "Drei Dinge, die wir klären, bevor Sie irgendetwas unterschreiben.",
+    heading: "Drei Dinge, die wir klären,",
+    headingAccent: "bevor Sie irgendetwas unterschreiben.",
+    intro:
+      "Im kostenlosen Strategiegespräch rechnen wir Ihre Situation konkret durch - netto, steuerlich und bis zum Notartermin.",
     cards: [
       {
         heading: "Steuerliche Modellierung vor dem Kauf",
@@ -70,7 +77,9 @@ export const de = {
 
   trackRecord: {
     eyebrow: "Erfolgsbilanz",
-    heading: "Zahlen, für die wir schriftlich einstehen.",
+    heading: "Zahlen, für die wir",
+    headingAccent: "schriftlich einstehen.",
+    bandWords: ["Strukturiert.", "Transparent.", "Begleitet."],
     stats: [
       { label: "Durchschnittliche Nettorendite", value: "4,6 %", sublabel: "Über alle Fertigstellungen 2026" },
       { label: "Median bis zum Notartermin", value: "21 Tage", sublabel: "Ab dem ersten Gespräch" },
@@ -81,7 +90,8 @@ export const de = {
 
   pathway: {
     eyebrow: "Der Prozess",
-    heading: "The Expat Property Pathway™",
+    heading: "The Expat Property",
+    headingAccent: "Pathway™",
     intro:
       "Ein durchgängiges, bewährtes System für Expats, die in deutsche Immobilien investieren - von der Strategie bis zum Eigentum.",
     steps: [
@@ -110,14 +120,16 @@ export const de = {
         body: "Mit dem Notartermin endet die Reise nicht. Wir begleiten Sie bei Übergabe, Mietersuche und den nächsten Schritten. Der Kauf ist der Anfang, nicht das Ende.",
       },
     ],
-    photoAlt: "Sanierte Wohnung, Beispielobjekt",
+    photoAlt: "Sandeep am Schachbrett",
     yearsLabel: "Jahre Erfahrung in der Immobilienbranche",
     yearsValue: "12",
+    ctaLabel: "Kostenloses Strategiegespräch vereinbaren",
   },
 
   dealBand: {
     eyebrow: "Angebot der Woche",
-    heading: "Jede Woche ein Objekt, zuerst für die Warteliste.",
+    heading: "Jede Woche ein Objekt,",
+    headingAccent: "zuerst für die Warteliste.",
     bodyPrefix: "Diese Woche:",
     bodyMiddle: "Preise",
     ctaLabel: "Zum Angebot der Woche",
@@ -131,7 +143,8 @@ export const de = {
 
   taxExample: {
     eyebrow: "Rechenbeispiel",
-    heading: "Zwei Personen, gleiches Gehalt. Eine zahlt deutlich weniger Steuern.",
+    heading: "Zwei Personen, gleiches Gehalt.",
+    headingAccent: "Eine zahlt deutlich weniger Steuern.",
     personA: {
       label: "Person A · ohne Immobilie",
       salaryLabel: "Gehalt",
@@ -167,7 +180,9 @@ export const de = {
 
   testimonials: {
     eyebrow: "Kundenstimmen",
-    heading: "Was Käufer nach dem Notartermin sagen.",
+    heading: "Was Käufer nach dem",
+    headingAccent: "Notartermin sagen.",
+    intro: "Echte Käufer. Echte Objekte. Echte Notartermine.",
     items: [
       {
         initial: "D",
@@ -239,8 +254,11 @@ export const de = {
 
   contact: {
     eyebrow: "Nächster Schritt",
-    heading: "Dreißig Minuten, unverbindlich.",
+    watermark: "STRATEGIE",
+    heading: "Dreißig Minuten,",
+    headingAccent: "unverbindlich.",
     body: "Wir schauen uns Ihr Einkommen, Ihr Eigenkapital an und was sich damit realistisch umsetzen lässt.",
+    photoAlt: "Sandeep im Anzug vor einem Bürogebäude",
     firstNameLabel: "Vorname",
     firstNamePlaceholder: "Alex",
     lastNameLabel: "Nachname",

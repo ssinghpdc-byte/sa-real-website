@@ -16,14 +16,23 @@ export type StatItem = {
   sublabel?: string;
 };
 
+/**
+ * Section headings are split in two, the reference layout's signature: the
+ * lead renders in ink and `headingAccent` in the brand blue, on its own line.
+ */
 export type HomeContent = {
   hero: {
+    /** Pill above the H1, with the pulsing dot. */
+    badge: string;
+    /** Social proof beside the avatar stack under the CTA. */
     eyebrow: string;
     heading: string;
+    headingAccent: string;
+    headingTail: string;
     subheading: string;
-    body: string;
+    /** Three small facts under the subheading: length, commitment, cost. */
+    chips: string[];
     ctaPrimary: string;
-    ctaSecondary: string;
     portraitAlt: string;
     verifiedTitle: string;
     verifiedSubtitle: string;
@@ -44,7 +53,10 @@ export type HomeContent = {
 
   reel: {
     eyebrow: string;
+    /** Oversized faded word behind the band. Decorative, aria-hidden. */
+    watermark: string;
     heading: string;
+    headingAccent: string;
     body: string;
     embedTitle: string;
     embedLabel: string;
@@ -57,6 +69,8 @@ export type HomeContent = {
   howItWorks: {
     eyebrow: string;
     heading: string;
+    headingAccent: string;
+    intro: string;
     cards: {
       heading: string;
       body: string;
@@ -67,22 +81,28 @@ export type HomeContent = {
   trackRecord: {
     eyebrow: string;
     heading: string;
+    headingAccent: string;
+    /** The dark band's oversized words, one per line. */
+    bandWords: string[];
     stats: StatItem[];
   };
 
   pathway: {
     eyebrow: string;
     heading: string;
+    headingAccent: string;
     intro: string;
     steps: { heading: string; body: string }[];
     photoAlt: string;
     yearsLabel: string;
     yearsValue: string;
+    ctaLabel: string;
   };
 
   dealBand: {
     eyebrow: string;
     heading: string;
+    headingAccent: string;
     /** "This week: {district}, from {priceBand}." split for interpolation. */
     bodyPrefix: string;
     bodyMiddle: string;
@@ -94,6 +114,7 @@ export type HomeContent = {
   taxExample: {
     eyebrow: string;
     heading: string;
+    headingAccent: string;
     personA: {
       label: string;
       salaryLabel: string;
@@ -129,6 +150,8 @@ export type HomeContent = {
   testimonials: {
     eyebrow: string;
     heading: string;
+    headingAccent: string;
+    intro: string;
     items: {
       initial: string;
       name: string;
@@ -162,8 +185,11 @@ export type HomeContent = {
 
   contact: {
     eyebrow: string;
+    watermark: string;
     heading: string;
+    headingAccent: string;
     body: string;
+    photoAlt: string;
     firstNameLabel: string;
     firstNamePlaceholder: string;
     lastNameLabel: string;
