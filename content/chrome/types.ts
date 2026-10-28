@@ -19,6 +19,8 @@ export type ChromeContent = {
     /** "Deals 🔥" nav item that opens the CSS-only dropdown. */
     dealsLabel: string;
     dropdownHeading: string;
+    /** Shown in place of the city for a sold deal in the dropdown. */
+    soldLabel: string;
     dropdownSeeAll: string;
     howItWorks: string;
     trackRecord: string;

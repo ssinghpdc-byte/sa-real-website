@@ -8,13 +8,14 @@ import type { ChromeContent } from "./types";
 export const de = {
   announcement: {
     // Eine Bandbreite, keine exakte Zahl — dieser String steht im HTML jeder Seite.
-    text: "Nürnberg Südstadt - 17 Einheiten, Sanierung im Kaufjahr abzugsfähig",
-    ctaLabel: "Zum Angebot",
+    text: "Nürnberg Südstadt - abgeschlossen, alle Einheiten verkauft bzw. reserviert",
+    ctaLabel: "Zum Objekt",
   },
 
   nav: {
     dealsLabel: "Angebote 🔥",
-    dropdownHeading: "Verfügbare Angebote",
+    dropdownHeading: "Angebote",
+    soldLabel: "Verkauft",
     dropdownSeeAll: "Zum Angebot der Woche",
     howItWorks: "So funktioniert's",
     trackRecord: "Erfolgsbilanz",

@@ -4,13 +4,14 @@ import type { ChromeContent } from "./types";
 export const en = {
   announcement: {
     // A band, not an exact figure — this string ships in every page's HTML.
-    text: "Nuremberg Südstadt - 17 units, refurbishment deductible in year one",
-    ctaLabel: "See the deal",
+    text: "Nuremberg Südstadt - closed, all units sold or reserved",
+    ctaLabel: "See the building",
   },
 
   nav: {
     dealsLabel: "Deals 🔥",
-    dropdownHeading: "Available deals",
+    dropdownHeading: "Deals",
+    soldLabel: "Sold",
     dropdownSeeAll: "See deal of the week",
     howItWorks: "How it works",
     trackRecord: "Track record",

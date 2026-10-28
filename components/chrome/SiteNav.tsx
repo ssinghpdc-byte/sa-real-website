@@ -114,7 +114,7 @@ export function SiteNav({ lang }: { lang: Lang }) {
                   >
                     <span>{deal.title[lang]}</span>
                     <span style={{ color: "var(--slate,#75758a)", fontSize: 13, whiteSpace: "nowrap" }}>
-                      {deal.city[lang]}
+                      {deal.status === "sold" ? `${t.nav.soldLabel} · ${deal.city[lang]}` : deal.city[lang]}
                     </span>
                   </Link>
                 ))}

@@ -128,6 +128,9 @@ export const en = {
     ctaLabel: "See deal of the week",
     lockedRows: [{ label: "Monthly rent" }, { label: "Tax saving p.a." }, { label: "Exact purchase price" }],
     lockedCaption: "Full figures in your first call",
+    soldTag: "Sold",
+    soldBody: "Offer closed - all units are sold or reserved. The next building goes to the waiting list first again.",
+    soldCta: "See the closed offer",
   },
 
   taxExample: {
@@ -165,6 +168,19 @@ export const en = {
     ctaLabel: "Model this on my income",
     disclaimer:
       "Illustrative example, not tax advice. Your figures depend on income, tax band and the property itself.",
+  },
+
+  gallery: {
+    eyebrow: "A look inside",
+    heading: "What a refurbished",
+    headingAccent: "property looks like.",
+    intro: "Photos from apartments after refurbishment - new floors, new bathrooms, new kitchens.",
+    photos: [
+      { src: "/assets/property-kitchen.jpg", alt: "New fitted kitchen with wooden floor after refurbishment", caption: "Kitchen" },
+      { src: "/assets/property-hallway.jpg", alt: "Hallway with herringbone parquet and exposed timber beams", caption: "Hallway" },
+      { src: "/assets/property-shower.jpg", alt: "New shower room with glass enclosure", caption: "Shower room" },
+      { src: "/assets/property-attic-bath.jpg", alt: "Attic bathroom with glass shower under the sloped ceiling", caption: "Attic bathroom" },
+    ],
   },
 
   testimonials: {

@@ -9,5 +9,6 @@ export { TrackRecord } from "./TrackRecord";
 export { Pathway } from "./Pathway";
 export { DealBand } from "./DealBand";
 export { TaxExample } from "./TaxExample";
+export { PropertyGallery } from "./PropertyGallery";
 export { Testimonials } from "./Testimonials";
 export { Contact } from "./Contact";

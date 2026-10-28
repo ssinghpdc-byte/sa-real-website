@@ -109,6 +109,10 @@ export type HomeContent = {
     ctaLabel: string;
     lockedRows: { label: string }[];
     lockedCaption: string;
+    /** Used instead of the locked rows once the deal's `status` is "sold". */
+    soldTag: string;
+    soldBody: string;
+    soldCta: string;
   };
 
   taxExample: {
@@ -145,6 +149,15 @@ export type HomeContent = {
     closingLine: string;
     ctaLabel: string;
     disclaimer: string;
+  };
+
+  /** Photo strip of refurbished interiors. Captions say what each room is. */
+  gallery: {
+    eyebrow: string;
+    heading: string;
+    headingAccent: string;
+    intro: string;
+    photos: { src: string; alt: string; caption: string }[];
   };
 
   testimonials: {

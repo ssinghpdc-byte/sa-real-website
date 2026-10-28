@@ -139,6 +139,9 @@ export const de = {
       { label: "Exakter Kaufpreis" },
     ],
     lockedCaption: "Vollständige Zahlen im Erstgespräch",
+    soldTag: "Verkauft",
+    soldBody: "Angebot abgeschlossen - alle Einheiten sind verkauft bzw. reserviert. Das nächste Objekt geht wieder zuerst an die Warteliste.",
+    soldCta: "Zum abgeschlossenen Objekt",
   },
 
   taxExample: {
@@ -176,6 +179,19 @@ export const de = {
     ctaLabel: "Für mein Einkommen durchrechnen lassen",
     disclaimer:
       "Illustratives Beispiel, keine Steuerberatung. Ihre tatsächlichen Zahlen hängen von Einkommen, Steuerklasse und der jeweiligen Immobilie ab.",
+  },
+
+  gallery: {
+    eyebrow: "Einblicke",
+    heading: "So sehen sanierte",
+    headingAccent: "Objekte bei uns aus.",
+    intro: "Aufnahmen aus Wohnungen nach der Sanierung - neue Böden, neue Bäder, neue Küchen.",
+    photos: [
+      { src: "/assets/property-kitchen.jpg", alt: "Neue Einbauküche mit Holzboden nach der Sanierung", caption: "Küche" },
+      { src: "/assets/property-hallway.jpg", alt: "Flur mit Fischgrätparkett und sichtbaren Holzbalken", caption: "Flur" },
+      { src: "/assets/property-shower.jpg", alt: "Neues Duschbad mit Glasabtrennung", caption: "Duschbad" },
+      { src: "/assets/property-attic-bath.jpg", alt: "Bad unter der Dachschräge mit Glasdusche", caption: "Bad im Dachgeschoss" },
+    ],
   },
 
   testimonials: {

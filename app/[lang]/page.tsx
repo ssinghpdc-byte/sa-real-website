@@ -10,6 +10,7 @@ import {
   Pathway,
   DealBand,
   TaxExample,
+  PropertyGallery,
   Testimonials,
   Contact,
 } from "@/components/sections";
@@ -38,6 +39,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <HowItWorks t={t.howItWorks} />
       <DealBand t={t.dealBand} lang={lang} />
       <TrackRecord t={t.trackRecord} />
+      <PropertyGallery t={t.gallery} />
       <Testimonials t={t.testimonials} />
       <IntroReel t={t.reel} lang={lang} />
       <TaxExample t={t.taxExample} />

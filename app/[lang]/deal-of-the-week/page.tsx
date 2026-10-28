@@ -101,6 +101,10 @@ export default async function DealOfTheWeekPage({
   // does carry a future `releaseAt` keeps the client-side countdown, which
   // switches itself to the elapsed card the moment it passes.
   const reservationOpen = !deal.releaseAt;
+  // A sold deal keeps its page as a reference, but every reservation affordance
+  // (pills, open card, waitlist CTA, the "why sign up" pitch and the form) is
+  // replaced by the closed state.
+  const sold = deal.status === "sold";
 
   const districtLine = t.hero.subheadline || pick(lang, deal.district);
   const title = pick(lang, deal.title);
@@ -148,19 +152,21 @@ export default async function DealOfTheWeekPage({
                 padding: "8px 16px",
               }}
             >
-              {t.hero.pillStatus}
+              {sold ? t.sold.pill : t.hero.pillStatus}
             </span>
-            <span
-              style={{
-                ...factLabelStyle,
-                color: "var(--text-tertiary)",
-                border: "1px solid var(--border-default)",
-                borderRadius: "var(--radius-xl)",
-                padding: "8px 16px",
-              }}
-            >
-              {t.hero.pillWaitlist}
-            </span>
+            {!sold && (
+              <span
+                style={{
+                  ...factLabelStyle,
+                  color: "var(--text-tertiary)",
+                  border: "1px solid var(--border-default)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "8px 16px",
+                }}
+              >
+                {t.hero.pillWaitlist}
+              </span>
+            )}
           </div>
 
           <div style={{ ...factLabelStyle, marginBottom: "20px" }}>{districtLine}</div>
@@ -185,19 +191,27 @@ export default async function DealOfTheWeekPage({
           </p>
 
           <div style={{ display: "flex", gap: "20px", alignItems: "center", flexWrap: "wrap", marginBottom: "24px" }}>
-            <CtaLink href="#waitlist" variant="primary" size="lg">
-              {t.hero.ctaJoin}
-            </CtaLink>
-            <CtaLink href={QUALIFY_FORM_URL} variant="outline">
-              {t.hero.ctaCall}
-            </CtaLink>
+            {sold ? (
+              <CtaLink href={QUALIFY_FORM_URL} variant="primary" size="lg">
+                {t.sold.cta}
+              </CtaLink>
+            ) : (
+              <>
+                <CtaLink href="#waitlist" variant="primary" size="lg">
+                  {t.hero.ctaJoin}
+                </CtaLink>
+                <CtaLink href={QUALIFY_FORM_URL} variant="outline">
+                  {t.hero.ctaCall}
+                </CtaLink>
+              </>
+            )}
           </div>
 
           {/* Honest replacement for the mock's Math.random() "last sign-up N
               minutes ago" line — see report for why nothing quantitative
               replaced it. */}
           <div style={{ fontFamily: "var(--font-mono)", fontSize: "var(--text-mono-label)", letterSpacing: "var(--tracking-mono)", color: "var(--text-tertiary)" }}>
-            {t.hero.listNote}
+            {sold ? t.sold.listNote : t.hero.listNote}
           </div>
         </div>
 
@@ -222,7 +236,9 @@ export default async function DealOfTheWeekPage({
               window would show a fake all-zero clock under "Reservierung
               öffnet in" until then. A deal that does have a release date ahead
               of it still renders the live countdown. */}
-          {reservationOpen ? (
+          {sold ? (
+            <OpenCard eyebrow={t.sold.cardEyebrow} headline={t.sold.cardHeadline} body={t.sold.cardBody} />
+          ) : reservationOpen ? (
             <OpenCard
               eyebrow={t.countdown.elapsedEyebrow}
               headline={t.countdown.elapsedHeadline}
@@ -304,6 +320,8 @@ export default async function DealOfTheWeekPage({
         </p>
       </section>
 
+      {!sold && (
+        <>
       {/* --------------------------------------------------- Why sign up first */}
       <section style={{ maxWidth: "var(--container-max)", margin: "0 auto", padding: "0 var(--gutter) 96px" }}>
         <DarkFeatureBand tone="green" eyebrow={t.whySignUp.eyebrow} heading={t.whySignUp.heading}>
@@ -324,6 +342,8 @@ export default async function DealOfTheWeekPage({
           </div>
         </DarkFeatureBand>
       </section>
+        </>
+      )}
 
       {/* -------------------------------------------------------------- Timeline */}
       <section style={{ maxWidth: "var(--container-max)", margin: "0 auto", padding: "0 var(--gutter) 96px" }}>
@@ -413,6 +433,8 @@ export default async function DealOfTheWeekPage({
         </div>
       </section>
 
+      {!sold && (
+        <>
       {/* -------------------------------------------------------------- Waitlist */}
       <section id="waitlist" className="sre-sec" style={{ background: "var(--surface-wash-blue)", padding: "96px 0" }}>
         <div className="sre-split sre-split-gap" style={{ maxWidth: "var(--container-max)", margin: "0 auto", padding: "0 var(--gutter)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "64px", alignItems: "center" }}>
@@ -444,6 +466,8 @@ export default async function DealOfTheWeekPage({
           </Card>
         </div>
       </section>
+        </>
+      )}
     </main>
   );
 }

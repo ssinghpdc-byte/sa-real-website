@@ -38,6 +38,16 @@ export type DealPageContent = {
     countdownFooter: string;
   };
 
+  /** Replaces the reservation copy once the deal's `status` is "sold". */
+  sold: {
+    pill: string;
+    listNote: string;
+    cardEyebrow: string;
+    cardHeadline: string;
+    cardBody: string;
+    cta: string;
+  };
+
   countdown: {
     elapsedEyebrow: string;
     elapsedHeadline: string;
