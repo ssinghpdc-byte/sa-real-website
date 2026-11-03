@@ -240,6 +240,60 @@
 .lp-hero__stamp strong { display: block; font-size: 15px; font-weight: var(--weight-black); letter-spacing: -.01em; }
 .lp-hero__stamp span { display: block; font-size: 12px; opacity: .9; }
 
+/* ── Free e-book (the reference's bonus-dossier block) ─────────────────── */
+
+.lp-ebook { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
+.lp-ebook__media { position: relative; max-width: 380px; margin: 0 auto; width: 100%; }
+.lp-ebook__media img { width: 100%; height: auto; display: block; transform: rotate(-3deg); }
+.lp-ebook__badge {
+  position: absolute;
+  right: -18px;
+  top: 30%;
+  width: 104px;
+  height: 104px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid var(--accent);
+  box-shadow: 0 12px 26px -10px rgba(47, 98, 168, .55);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  transform: rotate(8deg);
+  color: var(--accent-strong);
+}
+.lp-ebook__badge strong { font-size: 22px; font-weight: var(--weight-black); text-transform: uppercase; letter-spacing: .02em; line-height: 1; }
+.lp-ebook__badge span { font-size: 13px; font-weight: var(--weight-bold); margin-top: 4px; }
+.lp-ebook__card { padding: 44px; border-left: 4px solid var(--accent); }
+.lp-ebook__card h2 { font-size: clamp(26px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.04em; margin-bottom: 18px; hyphens: manual; text-wrap: balance; }
+.lp-ebook__card h2 .lp-accent { display: block; }
+.lp-ebook__card > p { font-size: 17px; line-height: 1.6; color: var(--ink); margin-bottom: 24px; }
+.lp-infobox { max-width: 640px; margin: 24px auto 0; padding: 18px 24px; border-radius: 12px; background: var(--accent-wash); border: 1px solid var(--coral-soft); text-align: center; }
+.lp-infobox strong { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--near-black); }
+.lp-infobox strong svg { color: var(--accent); }
+.lp-infobox p { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--body-muted); }
+
+/* The e-book form dialog. */
+.lp-dialog { width: min(520px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 20px; box-shadow: var(--shadow-overlay); }
+.lp-dialog::backdrop { background: rgba(27, 36, 54, .55); }
+.lp-dialog form { position: relative; padding: 40px 36px 28px; }
+.lp-dialog h2 { font-size: 26px; letter-spacing: -.03em; margin-bottom: 8px; }
+.lp-dialog__intro { font-size: 16px; color: var(--body-muted); margin-bottom: 24px; }
+.lp-dialog__fields { display: grid; gap: 16px; margin-bottom: 24px; }
+.lp-dialog__close { position: absolute; top: 14px; right: 16px; width: 36px; height: 36px; border: 0; border-radius: 9999px; background: var(--accent-wash); color: var(--near-black); font-size: 22px; line-height: 1; cursor: pointer; }
+.lp-dialog__error { margin-bottom: 16px; font-size: 14px; color: var(--state-error); }
+.lp-dialog__privacy { margin-top: 16px; font-size: 12px; line-height: 1.5; color: var(--muted); text-align: center; }
+.lp-dialog .lp-btn { max-width: none; border: 0; cursor: pointer; font-family: inherit; }
+.lp-btn:disabled { opacity: .7; cursor: wait; transform: none; }
+button.lp-btn { border: 0; cursor: pointer; font-family: inherit; }
+
+/* E-book thank-you page. */
+.lp-thanks h1 { font-size: var(--text-section); line-height: 1.12; letter-spacing: var(--tracking-section); hyphens: manual; }
+.lp-thanks h1 .lp-accent { display: block; }
+.lp-thanks__video { max-width: 880px; margin: 0 auto; border-radius: 20px; overflow: hidden; background: var(--dark-navy); box-shadow: 0 30px 60px -30px rgba(31, 43, 64, .55); }
+.lp-thanks__video video { display: block; width: 100%; height: auto; max-height: 80vh; }
+.lp-thanks__fallback { margin-top: 20px; text-align: center; font-size: 15px; color: var(--body-muted); }
+.lp-thanks__fallback a { font-weight: var(--weight-semibold); color: var(--accent-strong); }
+
 /* ── Moving strip under the hero (the reference's press-logo marquee) ─── */
 
 .lp-marquee {
@@ -517,6 +571,7 @@
   .lp-deal,
   .lp-story,
   .lp-compare,
+  .lp-ebook,
   .lp-ba,
   .lp-contact,
   .lp-path { grid-template-columns: minmax(0, 1fr); gap: 40px; }
@@ -541,9 +596,13 @@
   .lp-hero__media { height: 380px; }
   .lp-hero__stamp { left: 0; bottom: 60px; }
   .lp-deal__card,
+  .lp-ebook__card,
   .lp-story__text,
   .lp-compare__card { padding: 28px 22px; }
   .lp-steps { padding: 4px 0 4px 20px; }
+  .lp-ebook__media { max-width: 260px; }
+  .lp-ebook__badge { width: 84px; height: 84px; right: -14px; }
+  .lp-ebook__badge strong { font-size: 18px; }
   .lp-dark { padding: 72px 0 64px; }
   .lp-dark__words { margin-bottom: 56px; }
   .lp-stories { gap: 56px; }

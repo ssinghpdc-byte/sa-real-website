@@ -166,8 +166,19 @@ exists until the click.
 
 ## Forms
 
-Two Route Handlers, `POST /api/consultation` and `POST /api/waitlist`, both on
-the Node runtime, both server-side only.
+Three Route Handlers, `POST /api/consultation`, `POST /api/waitlist` and
+`POST /api/ebook`, all on the Node runtime, all server-side only.
+
+**The e-book flow** (Home `#ebook`): the CTA opens a dialog asking for name,
+email and phone (`components/sections/EbookDialog.tsx`). On success the visitor
+goes to `/{lang}/ebook/danke?download=1`, which starts the PDF download once and
+plays the video. The DOI confirmation link lands on the same page without the
+flag. Files: `public/downloads/real-estate-instead-of-taxes.pdf` (replace it to
+ship a new edition; the URL is public, so the form gates convenience, not
+access) and `public/videos/ebook-thanks.mp4` (+ `.jpg` poster), transcoded from
+Sandeep's VSL. The cover image is rendered from `assets-src/ebook-cover/` with
+`render.sh`. Its Brevo list and DOI template do not exist yet, see
+`.env.example`.
 
 - **Double opt-in**, not plain contact-create — German consent law. The success
   panel says a confirmation mail must be clicked; it must not claim the visitor
@@ -193,6 +204,10 @@ which Brevo lists, DOI templates and attributes still need creating.
 
 ## Before this can go live
 
+- [ ] **E-book: finish the PDF and wire Brevo.** Page 4 of the PDF still
+      carries a placeholder ("[Add one line of proof...]"), and
+      `BREVO_LIST_ID_EBOOK` / `BREVO_DOI_TEMPLATE_ID_EBOOK` are unset, so
+      signups only reach the `[LEAD-FALLBACK]` log.
 - [ ] **German copy review by a native speaker.** All of `content/*/de.ts` is
       new writing, not translation. Strings the authors were unsure of are
       marked `// REVIEW:`.

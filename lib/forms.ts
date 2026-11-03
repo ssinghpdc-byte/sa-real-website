@@ -1,6 +1,6 @@
 /**
- * Shared server-side plumbing for the two lead-capture forms (Home
- * consultation, Deal of the Week waitlist): zod schemas, a honeypot check, a
+ * Shared server-side plumbing for the lead-capture forms (Home
+ * consultation, Deal of the Week waitlist, e-book download): zod schemas, a honeypot check, a
  * best-effort in-memory rate limiter, and the "never lose a lead" fallback
  * log. See `plans/sa-website-nextjs-vercel-port.md` → "Forms → Brevo".
  *
@@ -121,6 +121,29 @@ export const waitlistSchema = z.object({
 });
 
 export type WaitlistInput = z.infer<typeof waitlistSchema>;
+
+// ---------------------------------------------------------------------------
+// E-book form (Home e-book dialog)
+// ---------------------------------------------------------------------------
+
+/** One name field on purpose: a lead magnet asks for as little as it can. */
+export const ebookSchema = z.object({
+  name: z.string().trim().min(1).max(120),
+  email: emailSchema,
+  phone: phoneSchema,
+  lang: langSchema,
+  website: honeypotSchema,
+});
+
+export type EbookInput = z.infer<typeof ebookSchema>;
+
+export function parseEbook(body: unknown): { ok: true; data: EbookInput } | { ok: false; errors: FormErrors } {
+  const parsed = ebookSchema.safeParse(body);
+  if (!parsed.success) {
+    return { ok: false, errors: zodErrorsToFieldErrors(parsed.error) };
+  }
+  return { ok: true, data: parsed.data };
+}
 
 /**
  * Runs the zod schema and, for the waitlist form only, the extra check zod
@@ -298,6 +321,8 @@ export function brevoConfigPresence(): Record<string, unknown> {
     "BREVO_LIST_ID_WAITLIST",
     "BREVO_DOI_TEMPLATE_ID_CONSULTATION",
     "BREVO_DOI_TEMPLATE_ID_WAITLIST",
+    "BREVO_LIST_ID_EBOOK",
+    "BREVO_DOI_TEMPLATE_ID_EBOOK",
     "NEXT_PUBLIC_SITE_URL",
   ];
   const present: Record<string, boolean> = {};
@@ -315,7 +340,7 @@ export function brevoConfigPresence(): Record<string, unknown> {
 }
 
 export function logLeadFallback(params: {
-  route: "consultation" | "waitlist";
+  route: "consultation" | "waitlist" | "ebook";
   lang: Lang;
   payload: Record<string, unknown>;
   brevoStatus: number;

@@ -7,6 +7,7 @@ export { IntroReel } from "./IntroReel";
 export { HowItWorks } from "./HowItWorks";
 export { TrackRecord } from "./TrackRecord";
 export { Pathway } from "./Pathway";
+export { Ebook } from "./Ebook";
 export { DealBand } from "./DealBand";
 export { BeforeAfter } from "./BeforeAfter";
 export { TaxExample } from "./TaxExample";

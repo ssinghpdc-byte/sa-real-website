@@ -6,12 +6,13 @@ import { initBotId } from "botid/client/core";
  * next.config.ts. Both halves are required — with only one, `checkBotId()` in
  * the route handlers never receives a classification.
  *
- * Only the two lead-capture routes are listed. Everything else on this site is
+ * Only the lead-capture routes are listed. Everything else on this site is
  * static and has nothing to abuse.
  */
 initBotId({
   protect: [
     { path: "/api/consultation", method: "POST" },
     { path: "/api/waitlist", method: "POST" },
+    { path: "/api/ebook", method: "POST" },
   ],
 });

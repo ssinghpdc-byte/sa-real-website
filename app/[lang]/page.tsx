@@ -7,6 +7,7 @@ import {
   HowItWorks,
   TrackRecord,
   Pathway,
+  Ebook,
   DealBand,
   BeforeAfter,
   TaxExample,
@@ -36,6 +37,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <Hero t={t.hero} cta={t.cta} />
       <StatRow t={t.statsRow} />
       <HowItWorks t={t.howItWorks} />
+      <Ebook t={t.ebook} lang={lang} />
       <DealBand t={t.dealBand} lang={lang} cta={t.cta} />
       <TrackRecord t={t.trackRecord} />
       <PropertyGallery t={t.gallery} />

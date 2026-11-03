@@ -103,6 +103,40 @@ export type HomeContent = {
     yearsValue: string;
   };
 
+  /** The reference's bonus-dossier block, for the free e-book. */
+  ebook: {
+    /** Round badge over the cover, two short lines. */
+    badgeTop: string;
+    badgeBottom: string;
+    coverAlt: string;
+    heading: string;
+    headingAccent: string;
+    body: string;
+    points: string[];
+    /** The info box under the CTA. */
+    noteTitle: string;
+    noteBody: string;
+    cta: string;
+    form: {
+      title: string;
+      intro: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      phoneLabel: string;
+      phonePlaceholder: string;
+      /** Rendered before the privacy-policy link. */
+      privacy: string;
+      privacyLink: string;
+      submit: string;
+      pending: string;
+      close: string;
+      errorBody: string;
+      fieldErrors: Record<string, string>;
+    };
+  };
+
   dealBand: {
     eyebrow: string;
     heading: string;
