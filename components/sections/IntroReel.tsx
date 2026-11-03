@@ -4,10 +4,10 @@ import { ClickToLoadEmbed } from "@/components/consent/ClickToLoadEmbed";
 import type { HomeContent } from "@/content/home";
 import { SectionHeading } from "./parts";
 
-const REEL_SRC = "https://www.instagram.com/reel/DRAaHNoDK_u/embed";
+const REEL_SRC = "https://www.instagram.com/reel/DJgr1LpNbyK/embed";
 
 /**
- * The "two minutes on how we work" band, on the reference's pale wash with an
+ * The "Why Germany?" reel band, on the reference's pale wash with an
  * oversized faded word behind it. The reel stays behind `ClickToLoadEmbed`:
  * German TDDDG §25 requires consent before Meta is contacted at all, so the
  * iframe must not exist in the DOM until the visitor clicks.

@@ -32,10 +32,10 @@ export const en = {
   reel: {
     eyebrow: "Introduction",
     watermark: "PROPERTY",
-    heading: "Two minutes on",
-    headingAccent: "how we work.",
-    body: "Sandeep explains the process, the numbers we insist on, and who this is not for.",
-    embedTitle: "Sandeep Real Estate introduction reel",
+    heading: "Why",
+    headingAccent: "Germany?",
+    body: "More people rent here than almost anywhere else in Europe, and too little gets built. Sandeep explains why that makes German property so interesting for investors.",
+    embedTitle: "Sandeep Real Estate reel: Why Germany?",
     embedLabel: "Instagram reel",
     embedNotice:
       "Loading this reel connects your browser to Instagram (Meta Platforms Ireland Ltd.), which may transfer data to Meta.",
