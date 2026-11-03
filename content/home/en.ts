@@ -12,6 +12,8 @@ export const en = {
     headingTail: "and build long-term wealth",
     subheading: "... guided from the first question to the notary.",
     chips: ["30 minutes", "No obligation", "100% free"],
+    ebookBadge: "Free e-book for expats",
+    ebookChips: ["100% free", "Instant download", "2026 worked examples"],
     portraitAlt: "Sandeep, licensed real estate agent",
     verifiedTitle: "Verified Expert",
     verifiedSubtitle: "Licensed Real Estate Agent",

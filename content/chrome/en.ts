@@ -21,6 +21,7 @@ export const en = {
     logoAlt: "Sandeep Real Estate",
     menu: "Menu",
     landingInfo: "Free strategy call · 30 min",
+    landingInfoEbook: "Free e-book · instant download",
   },
 
   footer: {

@@ -19,6 +19,8 @@ export const de = {
     headingTail: "und Vermögen aufbauen",
     subheading: "... begleitet von der ersten Frage bis zum Notartermin.",
     chips: ["30 Minuten", "Unverbindlich", "100 % kostenlos"],
+    ebookBadge: "Gratis E-Book für Expats",
+    ebookChips: ["100 % kostenlos", "Sofort-Download", "Rechenbeispiele 2026"],
     portraitAlt: "Sandeep, lizenzierter Immobilienmakler",
     verifiedTitle: "Verifizierter Experte",
     verifiedSubtitle: "Lizenzierter Immobilienmakler",

@@ -68,3 +68,5 @@ export const ICON_INFO = "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 11v5M12 8h.01
 export const ICON_CLOCK = "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 7v5l3 2";
 export const ICON_HANDSHAKE = "M3 12l4-4 4 3 3-3 7 6-3 3M7 8l-4 4 6 6 3-2 3 2";
 export const ICON_TAG = "M3 12V4h8l10 10-8 8L3 12zM7.5 7.5h.01";
+export const ICON_DOWNLOAD = "M12 4v11M7 10l5 5 5-5M5 20h14";
+export const ICON_CHART = "M4 20V10M10 20V5M16 20v-8M22 20H2";

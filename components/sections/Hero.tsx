@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { BOOKING_URL } from "@/lib/links";
 import type { HomeContent } from "@/content/home";
-import { LineIcon, PrimaryCta, ICON_CLOCK, ICON_HANDSHAKE, ICON_TAG } from "./parts";
+import { LineIcon, PrimaryCta, ICON_CHART, ICON_CLOCK, ICON_DOWNLOAD, ICON_HANDSHAKE, ICON_TAG } from "./parts";
 
 /** The avatar stack beside the social proof: real clients from the testimonials. */
 const AVATARS = [
@@ -13,6 +13,7 @@ const AVATARS = [
 ];
 
 const CHIP_ICONS = [ICON_CLOCK, ICON_HANDSHAKE, ICON_TAG];
+const EBOOK_CHIP_ICONS = [ICON_TAG, ICON_DOWNLOAD, ICON_CHART];
 
 /**
  * Home hero, in the reference's format: pill badge with a live dot, a
@@ -21,17 +22,31 @@ const CHIP_ICONS = [ICON_CLOCK, ICON_HANDSHAKE, ICON_TAG];
  * the right a cut-out portrait standing on the band below, with a rising
  * chart behind it and a stamp beside it.
  *
- * `action` replaces the booking CTA: the e-book ad landing page (/ebook) is
- * the same page with the e-book form button here instead.
+ * `variant="ebook"` is the e-book ad landing page (/ebook): the same hero,
+ * but badge, chips and the button (`action`, the e-book form) all speak about
+ * the e-book, so the page matches the ad that sent the visitor.
  */
-export function Hero({ t, cta, action }: { t: HomeContent["hero"]; cta: string; action?: ReactNode }) {
+export function Hero({
+  t,
+  cta,
+  variant = "call",
+  action,
+}: {
+  t: HomeContent["hero"];
+  cta: string;
+  variant?: "call" | "ebook";
+  action?: ReactNode;
+}) {
+  const ebook = variant === "ebook";
+  const chips = ebook ? t.ebookChips : t.chips;
+  const chipIcons = ebook ? EBOOK_CHIP_ICONS : CHIP_ICONS;
   return (
     <header className="lp-hero">
       <div className="lp-wrap lp-hero__grid">
         <div className="lp-hero__copy">
           <div className="lp-badge">
             <span className="lp-badge__dot" aria-hidden="true" />
-            {t.badge}
+            {ebook ? t.ebookBadge : t.badge}
           </div>
 
           <h1>
@@ -41,9 +56,9 @@ export function Hero({ t, cta, action }: { t: HomeContent["hero"]; cta: string; 
           <p className="lp-hero__sub">{t.subheading}</p>
 
           <ul className="lp-chips">
-            {t.chips.map((chip, i) => (
+            {chips.map((chip, i) => (
               <li key={chip} className="lp-chip">
-                <LineIcon d={CHIP_ICONS[i % CHIP_ICONS.length]} size={18} />
+                <LineIcon d={chipIcons[i % chipIcons.length]} size={18} />
                 {chip}
               </li>
             ))}

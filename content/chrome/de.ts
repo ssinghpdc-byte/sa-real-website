@@ -25,6 +25,7 @@ export const de = {
     logoAlt: "Sandeep Real Estate",
     menu: "Menü",
     landingInfo: "Kostenloses Strategiegespräch · 30 Min.",
+    landingInfoEbook: "Gratis E-Book · Sofort-Download",
   },
 
   footer: {

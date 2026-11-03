@@ -33,6 +33,8 @@ export type ChromeContent = {
     menu: string;
     /** The home page's minimal header: the one line beside the logo. */
     landingInfo: string;
+    /** The same line on /ebook, the e-book ad's landing page. */
+    landingInfoEbook: string;
   };
 
   footer: {

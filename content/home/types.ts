@@ -38,6 +38,9 @@ export type HomeContent = {
     subheading: string;
     /** Three small facts under the subheading: length, commitment, cost. */
     chips: string[];
+    /** The /ebook landing page's badge and chips, in place of the call ones. */
+    ebookBadge: string;
+    ebookChips: string[];
     portraitAlt: string;
     verifiedTitle: string;
     verifiedSubtitle: string;

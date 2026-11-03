@@ -9,8 +9,17 @@ import { usePathname } from "next/navigation";
  * (including /ebook/danke) keeps the full site header.
  * The two headers are server-rendered and passed in; this only picks one.
  */
-export function HeaderSwitch({ landing, site }: { landing: ReactNode; site: ReactNode }) {
+export function HeaderSwitch({
+  landing,
+  landingEbook,
+  site,
+}: {
+  landing: ReactNode;
+  landingEbook: ReactNode;
+  site: ReactNode;
+}) {
   const pathname = usePathname() ?? "";
-  const isHome = /^\/(de|en)(\/ebook)?\/?$/.test(pathname);
-  return <>{isHome ? landing : site}</>;
+  if (/^\/(de|en)\/?$/.test(pathname)) return <>{landing}</>;
+  if (/^\/(de|en)\/ebook\/?$/.test(pathname)) return <>{landingEbook}</>;
+  return <>{site}</>;
 }

@@ -28,7 +28,7 @@ export function HomeSections({ lang, variant }: { lang: Lang; variant: "call" | 
 
   return (
     <main>
-      <Hero t={t.hero} cta={t.cta} action={heroAction} />
+      <Hero t={t.hero} cta={t.cta} variant={variant} action={heroAction} />
       <StatRow t={t.statsRow} />
       <HowItWorks t={t.howItWorks} />
       <Ebook t={t.ebook} lang={lang} />
