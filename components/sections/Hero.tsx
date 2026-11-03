@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { BOOKING_URL } from "@/lib/links";
+import { BOOKING_URL, EXTERNAL_LINK_PROPS, INSTAGRAM_URL } from "@/lib/links";
 import type { HomeContent } from "@/content/home";
 import { LineIcon, PrimaryCta, ICON_CHART, ICON_CLOCK, ICON_DOWNLOAD, ICON_HANDSHAKE, ICON_TAG } from "./parts";
 
@@ -91,6 +91,13 @@ export function Hero({
             priority
             sizes="(max-width: 1024px) 360px, 420px"
           />
+          <a className="lp-hero__insta" href={INSTAGRAM_URL} {...EXTERNAL_LINK_PROPS}>
+            <InstagramGlyph />
+            <span>
+              <strong>{t.instagram.followers}</strong> {t.instagram.label}
+              <small>{t.instagram.handle}</small>
+            </span>
+          </a>
           <div className="lp-hero__stamp">
             <strong>{t.verifiedTitle}</strong>
             <span>{t.verifiedSubtitle}</span>
@@ -98,6 +105,27 @@ export function Hero({
         </div>
       </div>
     </header>
+  );
+}
+
+/** Instagram's glyph on its gradient tile, as its brand guidelines allow for a profile link. */
+function InstagramGlyph() {
+  return (
+    <svg className="lp-hero__insta-icon" width={40} height={40} viewBox="0 0 40 40" aria-hidden="true">
+      <defs>
+        <radialGradient id="ig-grad" cx="30%" cy="107%" r="150%">
+          <stop offset="0" stopColor="#fdf497" />
+          <stop offset=".05" stopColor="#fdf497" />
+          <stop offset=".45" stopColor="#fd5949" />
+          <stop offset=".6" stopColor="#d6249f" />
+          <stop offset=".9" stopColor="#285aeb" />
+        </radialGradient>
+      </defs>
+      <rect width="40" height="40" rx="11" fill="url(#ig-grad)" />
+      <rect x="10" y="10" width="20" height="20" rx="6" fill="none" stroke="#fff" strokeWidth="2.4" />
+      <circle cx="20" cy="20" r="4.6" fill="none" stroke="#fff" strokeWidth="2.4" />
+      <circle cx="25.6" cy="14.4" r="1.4" fill="#fff" />
+    </svg>
   );
 }
 

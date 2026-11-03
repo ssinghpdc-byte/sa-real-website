@@ -12,6 +12,7 @@ export const en = {
     headingTail: "and build long-term wealth",
     subheading: "... guided from the first question to the notary.",
     chips: ["30 minutes", "No obligation", "100% free"],
+    instagram: { handle: "@realestate.sandeep_", followers: "26,000+", label: "followers on Instagram" },
     ebookBadge: "Free e-book for expats",
     ebookChips: ["100% free", "Instant download", "2026 worked examples"],
     portraitAlt: "Sandeep, licensed real estate agent",

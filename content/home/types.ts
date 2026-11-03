@@ -38,6 +38,16 @@ export type HomeContent = {
     subheading: string;
     /** Three small facts under the subheading: length, commitment, cost. */
     chips: string[];
+    /**
+     * The Instagram card on the portrait. `followers` is a rounded-down floor
+     * ("26.000+"), not a live count, so it stays true as the account grows;
+     * raise it by hand now and then.
+     */
+    instagram: {
+      handle: string;
+      followers: string;
+      label: string;
+    };
     /** The /ebook landing page's badge and chips, in place of the call ones. */
     ebookBadge: string;
     ebookChips: string[];

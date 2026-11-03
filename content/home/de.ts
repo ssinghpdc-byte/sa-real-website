@@ -19,6 +19,7 @@ export const de = {
     headingTail: "und Vermögen aufbauen",
     subheading: "... begleitet von der ersten Frage bis zum Notartermin.",
     chips: ["30 Minuten", "Unverbindlich", "100 % kostenlos"],
+    instagram: { handle: "@realestate.sandeep_", followers: "26.000+", label: "Follower auf Instagram" },
     ebookBadge: "Gratis E-Book für Expats",
     ebookChips: ["100 % kostenlos", "Sofort-Download", "Rechenbeispiele 2026"],
     portraitAlt: "Sandeep, lizenzierter Immobilienmakler",

@@ -17,6 +17,9 @@ export const BOOKING_URL = "https://calendly.com/g-singh-sa-real/introduction-me
  */
 export const QUALIFY_FORM_URL = "https://form.typeform.com/to/djBZh9mP";
 
+/** Sandeep's Instagram profile - a plain link, so no consent gate is needed. */
+export const INSTAGRAM_URL = "https://www.instagram.com/realestate.sandeep_/";
+
 /** The mailbox offered as the fallback when a form submission fails. */
 export const CONTACT_EMAIL = "info@sa-real.de";
 
