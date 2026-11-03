@@ -1,6 +1,7 @@
 import "./landing.css";
 
 export { Hero } from "./Hero";
+export { HomeSections } from "./HomeSections";
 export { StatRow } from "./StatRow";
 export { TrustLogos } from "./TrustLogos";
 export { IntroReel } from "./IntroReel";

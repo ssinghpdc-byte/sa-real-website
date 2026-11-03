@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { BOOKING_URL } from "@/lib/links";
 import type { HomeContent } from "@/content/home";
 import { LineIcon, PrimaryCta, ICON_CLOCK, ICON_HANDSHAKE, ICON_TAG } from "./parts";
@@ -19,8 +20,11 @@ const CHIP_ICONS = [ICON_CLOCK, ICON_HANDSHAKE, ICON_TAG];
  * three fact chips, one wide CTA, the avatar stack as social proof - and on
  * the right a cut-out portrait standing on the band below, with a rising
  * chart behind it and a stamp beside it.
+ *
+ * `action` replaces the booking CTA: the e-book ad landing page (/ebook) is
+ * the same page with the e-book form button here instead.
  */
-export function Hero({ t, cta }: { t: HomeContent["hero"]; cta: string }) {
+export function Hero({ t, cta, action }: { t: HomeContent["hero"]; cta: string; action?: ReactNode }) {
   return (
     <header className="lp-hero">
       <div className="lp-wrap lp-hero__grid">
@@ -45,9 +49,11 @@ export function Hero({ t, cta }: { t: HomeContent["hero"]; cta: string }) {
             ))}
           </ul>
 
-          <PrimaryCta href={BOOKING_URL} block>
-            {cta}
-          </PrimaryCta>
+          {action ?? (
+            <PrimaryCta href={BOOKING_URL} block>
+              {cta}
+            </PrimaryCta>
+          )}
 
           <div className="lp-proof">
             <div className="lp-avatars" aria-hidden="true">

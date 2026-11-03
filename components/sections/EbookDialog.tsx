@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { href, type Lang } from "@/lib/i18n";
 import { Input } from "@/components/ds";
@@ -17,7 +17,20 @@ import type { HomeContent } from "@/content/home";
 type FormState = { name: string; email: string; phone: string; website: string };
 const EMPTY: FormState = { name: "", email: "", phone: "", website: "" };
 
-export function EbookDialog({ t, cta, lang }: { t: HomeContent["ebook"]["form"]; cta: string; lang: Lang }) {
+export function EbookDialog({
+  t,
+  cta,
+  lang,
+  block = false,
+}: {
+  t: HomeContent["ebook"]["form"];
+  cta: string;
+  lang: Lang;
+  /** Full-width button, as in the hero. */
+  block?: boolean;
+}) {
+  // /ebook renders this twice (hero + e-book block), so ids must be unique.
+  const id = useId();
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [form, setForm] = useState<FormState>(EMPTY);
@@ -67,19 +80,19 @@ export function EbookDialog({ t, cta, lang }: { t: HomeContent["ebook"]["form"];
 
   return (
     <>
-      <button type="button" className="lp-btn" onClick={() => dialogRef.current?.showModal()}>
+      <button type="button" className={block ? "lp-btn lp-btn--block" : "lp-btn"} onClick={() => dialogRef.current?.showModal()}>
         {cta}
         <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 4v12M6 10l6 6 6-6M5 20h14" />
         </svg>
       </button>
 
-      <dialog ref={dialogRef} className="lp-dialog" aria-labelledby="ebook-dialog-title">
+      <dialog ref={dialogRef} className="lp-dialog" aria-labelledby={`${id}-title`}>
         <form onSubmit={onSubmit} noValidate>
           <button type="button" className="lp-dialog__close" onClick={() => dialogRef.current?.close()} aria-label={t.close}>
             ×
           </button>
-          <h2 id="ebook-dialog-title">{t.title}</h2>
+          <h2 id={`${id}-title`}>{t.title}</h2>
           <p className="lp-dialog__intro">{t.intro}</p>
 
           <div className="lp-dialog__fields">
@@ -90,8 +103,8 @@ export function EbookDialog({ t, cta, lang }: { t: HomeContent["ebook"]["form"];
 
           {/* Honeypot, as in ConsultationForm: invisible and unfocusable for people. */}
           <div aria-hidden="true" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" }}>
-            <label htmlFor="ebook-website">Website</label>
-            <input id="ebook-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => update("website", e.target.value)} />
+            <label htmlFor={`${id}-website`}>Website</label>
+            <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => update("website", e.target.value)} />
           </div>
 
           {formError ? <p className="lp-dialog__error">{formError}</p> : null}
