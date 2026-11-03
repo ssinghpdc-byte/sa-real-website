@@ -322,7 +322,7 @@ export function brevoConfigPresence(): Record<string, unknown> {
     "BREVO_DOI_TEMPLATE_ID_CONSULTATION",
     "BREVO_DOI_TEMPLATE_ID_WAITLIST",
     "BREVO_LIST_ID_EBOOK",
-    "BREVO_DOI_TEMPLATE_ID_EBOOK",
+    "BREVO_TEMPLATE_ID_EBOOK",
     "NEXT_PUBLIC_SITE_URL",
   ];
   const present: Record<string, boolean> = {};

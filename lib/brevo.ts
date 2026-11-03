@@ -92,3 +92,85 @@ export async function sendDoiContact(input: DoiContactInput): Promise<DoiContact
     };
   }
 }
+
+// ---------------------------------------------------------------------------
+// Direct contact + transactional email (the e-book flow)
+// ---------------------------------------------------------------------------
+
+const BREVO_CONTACTS_ENDPOINT = "https://api.brevo.com/v3/contacts";
+const BREVO_SMTP_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
+
+export type BrevoResult = { ok: true } | { ok: false; status: number; brevoBody: unknown };
+
+/**
+ * Creates the contact, or updates it if the email already exists, and adds it
+ * to `listIds` - no confirmation email. Used by the e-book form, whose
+ * visitors get the PDF straight away and a thank-you email instead of a DOI.
+ *
+ * `SMS` is the one attribute Brevo validates: a malformed number, or one that
+ * already belongs to another contact, fails the whole request. So on failure
+ * the call is retried once without it, and the caller logs the phone number
+ * through the fallback log - the lead itself is never lost to a bad phone.
+ */
+export async function upsertContact(input: {
+  email: string;
+  listIds: number[];
+  attributes: BrevoAttributes;
+}): Promise<BrevoResult & { droppedSms?: boolean }> {
+  const first = await brevoPost(BREVO_CONTACTS_ENDPOINT, {
+    email: input.email,
+    listIds: input.listIds,
+    attributes: input.attributes,
+    updateEnabled: true,
+  });
+  if (first.ok || !("SMS" in input.attributes)) return first;
+
+  const withoutSms = { ...input.attributes };
+  delete withoutSms.SMS;
+  const retry = await brevoPost(BREVO_CONTACTS_ENDPOINT, {
+    email: input.email,
+    listIds: input.listIds,
+    attributes: withoutSms,
+    updateEnabled: true,
+  });
+  return retry.ok ? { ok: true, droppedSms: true } : first;
+}
+
+/** Sends one transactional template email; `params` fill `{{ params.X }}`. */
+export async function sendTemplateEmail(input: {
+  templateId: number;
+  to: { email: string; name?: string };
+  params: Record<string, string>;
+}): Promise<BrevoResult> {
+  return brevoPost(BREVO_SMTP_ENDPOINT, {
+    templateId: input.templateId,
+    to: [input.to],
+    params: input.params,
+  });
+}
+
+/** POST to Brevo. Never throws; 2xx is success, anything else comes back as data. */
+async function brevoPost(url: string, body: unknown): Promise<BrevoResult> {
+  const apiKey = process.env.BREVO_API_KEY;
+  if (!apiKey) {
+    return { ok: false, status: 0, brevoBody: { message: "BREVO_API_KEY is not set" } };
+  }
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json", "api-key": apiKey },
+      body: JSON.stringify(body),
+      cache: "no-store",
+    });
+    if (res.status >= 200 && res.status < 300) return { ok: true };
+    let brevoBody: unknown;
+    try {
+      brevoBody = await res.json();
+    } catch {
+      brevoBody = await res.text().catch(() => null);
+    }
+    return { ok: false, status: res.status, brevoBody };
+  } catch (err) {
+    return { ok: false, status: 0, brevoBody: { message: err instanceof Error ? err.message : String(err) } };
+  }
+}

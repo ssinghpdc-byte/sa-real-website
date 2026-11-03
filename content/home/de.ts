@@ -153,7 +153,7 @@ export const de = {
       emailPlaceholder: "sie@unternehmen.de",
       phoneLabel: "Telefon",
       phonePlaceholder: "+49 151 23456789",
-      privacy: "Sie erhalten eine E-Mail, um Ihre Anmeldung zu bestätigen, und können sich jederzeit abmelden. Mehr in der",
+      privacy: "Wir schicken Ihnen das E-Book zusätzlich per E-Mail und dürfen uns zu Ihrer Anfrage bei Ihnen melden. Mehr in der",
       privacyLink: "Datenschutzerklärung",
       submit: "E-Book jetzt herunterladen",
       pending: "Einen Moment …",

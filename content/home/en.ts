@@ -146,7 +146,7 @@ export const en = {
       emailPlaceholder: "you@company.com",
       phoneLabel: "Phone",
       phonePlaceholder: "+49 151 23456789",
-      privacy: "You'll get an email to confirm your signup and can unsubscribe at any time. More in our",
+      privacy: "We'll also send you the e-book by email and may get in touch about your request. More in our",
       privacyLink: "privacy policy",
       submit: "Download the e-book now",
       pending: "One moment …",

@@ -8,9 +8,10 @@ import "@/components/sections/landing.css";
 import { AutoDownload } from "./AutoDownload";
 
 /**
- * Where the e-book form sends the visitor (`?download=1` starts the PDF) and
- * where Brevo's double-opt-in confirmation link lands. Shows Sandeep's video,
- * a manual download link, and the one CTA.
+ * Where the e-book form sends the visitor (`?download=1` starts the PDF).
+ * Shows Sandeep's video, a manual download link, and the one CTA. The same
+ * PDF link and the booking link also go out in the thank-you email (Brevo
+ * template `BREVO_TEMPLATE_ID_EBOOK`).
  *
  * Copy inline, as on `/danke`: a handful of strings used nowhere else, typed
  * per locale so a missing translation is a compile error.
@@ -27,7 +28,7 @@ const COPY: Record<
     title: "Ihr E-Book",
     heading: "Danke!",
     headingAccent: "Ihr E-Book ist unterwegs.",
-    intro: "Der Download startet automatisch. Nehmen Sie sich in der Zwischenzeit ein paar Minuten für dieses Video von Sandeep.",
+    intro: "Der Download startet automatisch, und wir haben Ihnen das E-Book auch per E-Mail geschickt. Nehmen Sie sich in der Zwischenzeit ein paar Minuten für dieses Video von Sandeep.",
     videoLabel: "Video von Sandeep Singh",
     fallback: "Der Download hat nicht gestartet?",
     fallbackLink: "E-Book hier herunterladen (PDF)",
@@ -38,7 +39,7 @@ const COPY: Record<
     title: "Your e-book",
     heading: "Thank you!",
     headingAccent: "Your e-book is on its way.",
-    intro: "The download starts automatically. In the meantime, take a few minutes for this video from Sandeep.",
+    intro: "The download starts automatically, and we've also emailed you the e-book. In the meantime, take a few minutes for this video from Sandeep.",
     videoLabel: "Video from Sandeep Singh",
     fallback: "Download didn't start?",
     fallbackLink: "Download the e-book here (PDF)",
