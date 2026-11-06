@@ -146,7 +146,7 @@ export const de = {
     cta: "Ja, ich will das kostenlose E-Book!",
     form: {
       title: "Ihr kostenloses E-Book",
-      intro: "Tragen Sie sich ein - der Download startet sofort.",
+      intro: "Tragen Sie sich ein - danach können Sie das E-Book sofort herunterladen.",
       nameLabel: "Name",
       namePlaceholder: "Alex Meyer",
       emailLabel: "E-Mail",

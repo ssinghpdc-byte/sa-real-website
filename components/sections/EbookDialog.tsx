@@ -9,8 +9,7 @@ import type { HomeContent } from "@/content/home";
 /**
  * The e-book CTA and its form, in a native `<dialog>`: name, email, phone.
  * Posts to `POST /api/ebook`; on `{ ok: true }` it sends the visitor to the
- * thank-you page with `?download=1`, which starts the PDF download and plays
- * the video. Error keys from the server are looked up in `t.fieldErrors`,
+ * thank-you page, where the video plays and a button downloads the PDF. Error keys from the server are looked up in `t.fieldErrors`,
  * never rendered raw - same contract as `ConsultationForm`.
  */
 
@@ -61,7 +60,7 @@ export function EbookDialog({
 
       if (data.ok) {
         dialogRef.current?.close();
-        router.push(`${href(lang, "/ebook/danke")}?download=1`);
+        router.push(href(lang, "/ebook/danke"));
         return;
       }
 

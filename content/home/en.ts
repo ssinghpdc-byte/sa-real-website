@@ -139,7 +139,7 @@ export const en = {
     cta: "Yes, I want the free e-book!",
     form: {
       title: "Your free e-book",
-      intro: "Leave your details - the download starts right away.",
+      intro: "Leave your details - then download the e-book straight away.",
       nameLabel: "Name",
       namePlaceholder: "Alex Meyer",
       emailLabel: "Email",

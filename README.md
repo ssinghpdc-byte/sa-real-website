@@ -171,9 +171,9 @@ Three Route Handlers, `POST /api/consultation`, `POST /api/waitlist` and
 
 **The e-book flow** (Home `#ebook`): the CTA opens a dialog asking for name,
 email and phone (`components/sections/EbookDialog.tsx`). On success the visitor
-goes to `/{lang}/ebook/danke?download=1`, which starts the PDF download once and
-plays the video. The DOI confirmation link lands on the same page without the
-flag. The contact goes straight into Brevo list 36 (no double opt-in) and gets
+goes to `/{lang}/ebook/danke`, where the video starts playing on its own
+(muted, with a "sound on" button) and the PDF downloads only when they press
+the download button. The contact goes straight into Brevo list 36 (no double opt-in) and gets
 a thank-you email (template 25) with the PDF link and the strategy-call link. Files: `public/downloads/real-estate-instead-of-taxes.pdf` (replace it to
 ship a new edition; the URL is public, so the form gates convenience, not
 access) and `public/videos/ebook-thanks.mp4` (+ `.jpg` poster), transcoded from

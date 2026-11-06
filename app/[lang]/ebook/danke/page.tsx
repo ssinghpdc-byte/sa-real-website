@@ -5,11 +5,12 @@ import { isLang, type Lang } from "@/lib/i18n";
 import { BOOKING_URL } from "@/lib/links";
 import { PrimaryCta } from "@/components/sections/parts";
 import "@/components/sections/landing.css";
-import { AutoDownload } from "./AutoDownload";
+import { ThanksVideo } from "./ThanksVideo";
 
 /**
- * Where the e-book form sends the visitor (`?download=1` starts the PDF).
- * Shows Sandeep's video, a manual download link, and the one CTA. The same
+ * Where the e-book form sends the visitor. Sandeep's video starts playing on
+ * its own (muted, with a sound-on button); the PDF downloads only when the
+ * visitor presses the download button. Then the one CTA. The same
  * PDF link and the booking link also go out in the thank-you email (Brevo
  * template `BREVO_TEMPLATE_ID_EBOOK`).
  *
@@ -22,16 +23,28 @@ const PDF_NAME = "Real-Estate-Instead-of-Taxes_Sandeep-Real-Estate.pdf";
 
 const COPY: Record<
   Lang,
-  { title: string; heading: string; headingAccent: string; intro: string; videoLabel: string; fallback: string; fallbackLink: string; ctaLead: string; cta: string }
+  {
+    title: string;
+    heading: string;
+    headingAccent: string;
+    intro: string;
+    videoLabel: string;
+    unmute: string;
+    download: string;
+    downloadNote: string;
+    ctaLead: string;
+    cta: string;
+  }
 > = {
   de: {
     title: "Ihr E-Book",
     heading: "Danke!",
     headingAccent: "Ihr E-Book ist unterwegs.",
-    intro: "Der Download startet automatisch, und wir haben Ihnen das E-Book auch per E-Mail geschickt. Nehmen Sie sich in der Zwischenzeit ein paar Minuten für dieses Video von Sandeep.",
+    intro: "Bevor Sie loslesen: Nehmen Sie sich ein paar Minuten für dieses Video von Sandeep. Ihr E-Book können Sie direkt darunter herunterladen, und wir haben es Ihnen auch per E-Mail geschickt.",
     videoLabel: "Video von Sandeep Singh",
-    fallback: "Der Download hat nicht gestartet?",
-    fallbackLink: "E-Book hier herunterladen (PDF)",
+    unmute: "Ton einschalten",
+    download: "E-Book jetzt herunterladen",
+    downloadNote: "PDF · Real Estate Instead of Taxes · auf Englisch",
     ctaLead: "Sie möchten wissen, was das für Ihr Einkommen bedeutet?",
     cta: "Ja, ich will mein kostenloses Strategiegespräch!",
   },
@@ -39,10 +52,11 @@ const COPY: Record<
     title: "Your e-book",
     heading: "Thank you!",
     headingAccent: "Your e-book is on its way.",
-    intro: "The download starts automatically, and we've also emailed you the e-book. In the meantime, take a few minutes for this video from Sandeep.",
+    intro: "Before you start reading: take a few minutes for this video from Sandeep. You can download your e-book right below it, and we've also emailed it to you.",
     videoLabel: "Video from Sandeep Singh",
-    fallback: "Download didn't start?",
-    fallbackLink: "Download the e-book here (PDF)",
+    unmute: "Turn sound on",
+    download: "Download the e-book now",
+    downloadNote: "PDF · Real Estate Instead of Taxes",
     ctaLead: "Want to know what this means for your income?",
     cta: "Yes, I want my free strategy call!",
   },
@@ -66,7 +80,6 @@ export default async function EbookThanksPage({ params }: { params: Promise<{ la
 
   return (
     <main className="lp-sec lp-wash lp-thanks">
-      <AutoDownload file={PDF} filename={PDF_NAME} />
       <div className="lp-wrap">
         <div className="lp-head">
           <h1>
@@ -75,18 +88,17 @@ export default async function EbookThanksPage({ params }: { params: Promise<{ la
           <p className="lp-head__intro">{copy.intro}</p>
         </div>
 
-        <div className="lp-thanks__video">
-          <video controls playsInline preload="metadata" poster="/videos/ebook-thanks.jpg" aria-label={copy.videoLabel}>
-            <source src="/videos/ebook-thanks.mp4" type="video/mp4" />
-          </video>
-        </div>
+        <ThanksVideo src="/videos/ebook-thanks.mp4" poster="/videos/ebook-thanks.jpg" label={copy.videoLabel} unmuteLabel={copy.unmute} />
 
-        <p className="lp-thanks__fallback">
-          {copy.fallback}{" "}
-          <a href={PDF} download={PDF_NAME}>
-            {copy.fallbackLink}
+        <div className="lp-thanks__download">
+          <a href={PDF} download={PDF_NAME} className="lp-btn">
+            {copy.download}
+            <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 4v12M6 10l6 6 6-6M5 20h14" />
+            </svg>
           </a>
-        </p>
+          <p>{copy.downloadNote}</p>
+        </div>
 
         <p className="lp-closing">{copy.ctaLead}</p>
         <div className="lp-cta-row">

@@ -314,8 +314,30 @@ button.lp-btn { border: 0; cursor: pointer; font-family: inherit; }
 .lp-thanks h1 .lp-accent { display: block; }
 .lp-thanks__video { max-width: 880px; margin: 0 auto; border-radius: 20px; overflow: hidden; background: var(--dark-navy); box-shadow: 0 30px 60px -30px rgba(31, 43, 64, .55); }
 .lp-thanks__video video { display: block; width: 100%; height: auto; max-height: 80vh; }
-.lp-thanks__fallback { margin-top: 20px; text-align: center; font-size: 15px; color: var(--body-muted); }
-.lp-thanks__fallback a { font-weight: var(--weight-semibold); color: var(--accent-strong); }
+.lp-thanks__video { position: relative; }
+.lp-thanks__unmute {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, .94);
+  color: var(--near-black);
+  font: inherit;
+  font-size: 16px;
+  font-weight: var(--weight-bold);
+  box-shadow: 0 12px 30px -10px rgba(31, 43, 64, .6);
+  cursor: pointer;
+}
+.lp-thanks__unmute svg { color: var(--accent-strong); }
+.lp-thanks__unmute:hover { background: #fff; }
+.lp-thanks__download { margin-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.lp-thanks__download p { font-size: 13px; color: var(--muted); }
 
 /* ── Moving strip under the hero (the reference's press-logo marquee) ─── */
 
