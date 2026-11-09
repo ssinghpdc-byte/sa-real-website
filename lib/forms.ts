@@ -25,6 +25,10 @@ export type FormErrorCode =
   | "required"
   | "invalid_email"
   | "invalid_phone"
+  | "invalid_code"
+  | "incorrect_code"
+  | "expired"
+  | "attempts_exhausted"
   | "invalid_enum"
   | "invalid_deal"
   | "too_long"
@@ -128,16 +132,30 @@ export type WaitlistInput = z.infer<typeof waitlistSchema>;
 
 const utmValue = z.string().trim().max(200).optional();
 
+/**
+ * E.164 (`+4915123456789`): what Bird Verify and Close both want. The form
+ * builds it from the country picker and the number; spaces and dashes are
+ * stripped here so a stray one never fails validation.
+ */
+const e164Schema = z
+  .string()
+  .transform((v) => v.replace(/[\s\-().]/g, ""))
+  .pipe(z.string().regex(/^\+[1-9]\d{6,14}$/));
+
 /** One name field on purpose: a lead magnet asks for as little as it can. */
 export const ebookSchema = z.object({
   name: z.string().trim().min(1).max(120),
   email: emailSchema,
-  phone: phoneSchema,
+  phone: e164Schema,
   lang: langSchema,
   /** UTM tags from the ad link the visitor arrived on, if any. */
   utm: z
     .object({ source: utmValue, medium: utmValue, campaign: utmValue, term: utmValue, content: utmValue })
     .optional(),
+  /** The phone code from step 2; required whenever Bird Verify is on. */
+  code: z.string().trim().regex(/^\d{4,8}$/).optional(),
+  /** Code request only: "sms" moves to the next channel instead of resending. */
+  action: z.enum(["send", "sms"]).optional(),
   website: honeypotSchema,
 });
 
@@ -190,6 +208,7 @@ function zodErrorsToFieldErrors(error: z.ZodError): FormErrors {
 function codeForIssue(issue: z.core.$ZodIssue, field: string): FormErrorCode {
   if (field === "email") return "invalid_email";
   if (field === "phone") return "invalid_phone";
+  if (field === "code") return "invalid_code";
   if (field === "goal" || field === "equityBand") return "invalid_enum";
   if (issue.code === "too_big") return "too_long";
   if (issue.code === "invalid_type" && "input" in issue && (issue.input === undefined || issue.input === "")) {
@@ -329,6 +348,7 @@ export function brevoConfigPresence(): Record<string, unknown> {
     "BREVO_DOI_TEMPLATE_ID_WAITLIST",
     "BREVO_TEMPLATE_ID_EBOOK",
     "CLOSE_API_KEY",
+    "BIRD_API_KEY",
     "NEXT_PUBLIC_SITE_URL",
   ];
   const present: Record<string, boolean> = {};

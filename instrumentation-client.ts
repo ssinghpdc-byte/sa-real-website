@@ -14,5 +14,6 @@ initBotId({
     { path: "/api/consultation", method: "POST" },
     { path: "/api/waitlist", method: "POST" },
     { path: "/api/ebook", method: "POST" },
+    { path: "/api/ebook/code", method: "POST" },
   ],
 });

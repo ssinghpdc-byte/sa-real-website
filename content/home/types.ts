@@ -139,6 +139,21 @@ export type HomeContent = {
       emailPlaceholder: string;
       phoneLabel: string;
       phonePlaceholder: string;
+      /** Accessible name of the country-code picker. */
+      phoneCountryLabel: string;
+      /** Step 2: the phone code. `{channel}` and `{phone}` are filled in. */
+      codeTitle: string;
+      codeIntro: string;
+      codeLabel: string;
+      codeSubmit: string;
+      codePending: string;
+      codeResend: string;
+      codeResent: string;
+      codeViaSms: string;
+      codeChangeNumber: string;
+      /** `{n}` is the number of attempts left. */
+      codeAttemptsLeft: string;
+      channelNames: Record<string, string>;
       /** Rendered before the privacy-policy link. */
       privacy: string;
       privacyLink: string;

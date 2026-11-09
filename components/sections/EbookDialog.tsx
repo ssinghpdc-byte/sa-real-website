@@ -3,17 +3,27 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { href, type Lang } from "@/lib/i18n";
+import { DIAL_COUNTRIES, toE164 } from "@/lib/countries";
 import { Input } from "@/components/ds";
 import type { HomeContent } from "@/content/home";
 
 /**
- * The e-book CTA and its form, in a native `<dialog>`: name, email, phone.
- * Posts to `POST /api/ebook`; on `{ ok: true }` it sends the visitor to the
- * thank-you page, where the video plays and a button downloads the PDF. Error keys from the server are looked up in `t.fieldErrors`,
- * never rendered raw - same contract as `ConsultationForm`.
+ * The e-book CTA and its form, in a native `<dialog>`, in two steps:
+ *
+ * 1. Name, email, phone (country picker, +49 preselected). Posts to
+ *    `POST /api/ebook/code`, which sends a code by WhatsApp (SMS fallback).
+ * 2. The code. Posts everything plus the code to `POST /api/ebook`, which
+ *    checks it and only then creates the Close lead; on `{ ok: true }` the
+ *    visitor goes to the thank-you page.
+ *
+ * When the server answers step 1 with `otp: false` (Bird not configured),
+ * step 2 is skipped and the form submits straight away, as before. Error keys
+ * from the server are looked up in `t.fieldErrors`, never rendered raw - same
+ * contract as `ConsultationForm`.
  */
 
-type FormState = { name: string; email: string; phone: string; website: string };
+type FormState = { name: string; email: string; dial: string; phone: string; website: string };
+type ApiAnswer = { ok: boolean; otp?: boolean; channel?: string | null; errors?: Record<string, string>; attemptsRemaining?: number | null };
 
 /**
  * UTM tags from the ad link, kept for the browser tab's session so they
@@ -41,7 +51,23 @@ function readUtm(): Record<string, string> | undefined {
     return undefined;
   }
 }
-const EMPTY: FormState = { name: "", email: "", phone: "", website: "" };
+
+const EMPTY: FormState = { name: "", email: "", dial: DIAL_COUNTRIES[0].dial, phone: "", website: "" };
+
+/** Seconds before "Neuen Code senden" can be pressed again (Bird enforces its own cooldown too). */
+const RESEND_WAIT = 30;
+
+async function post(url: string, body: unknown): Promise<ApiAnswer> {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    // Same hard timeout as ConsultationForm: a BotID wrapper that never
+    // settles must surface as an error, not an endless spinner.
+    signal: AbortSignal.timeout(15_000),
+  });
+  return res.json();
+}
 
 export function EbookDialog({
   t,
@@ -60,51 +86,122 @@ export function EbookDialog({
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [form, setForm] = useState<FormState>(EMPTY);
+  const [step, setStep] = useState<"details" | "code">("details");
+  const [code, setCode] = useState("");
+  const [channel, setChannel] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [notice, setNotice] = useState("");
   const [formError, setFormError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [resendIn, setResendIn] = useState(0);
 
   useEffect(rememberUtm, []);
+
+  useEffect(() => {
+    if (resendIn <= 0) return;
+    const timer = setTimeout(() => setResendIn((s) => s - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [resendIn]);
 
   function update<K extends keyof FormState>(key: K, value: string) {
     setForm((prev) => ({ ...prev, [key]: value }));
   }
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setPending(true);
+  const e164 = toE164(form.dial, form.phone);
+  const payload = () => ({ name: form.name, email: form.email, phone: e164, website: form.website, lang, utm: readUtm() });
+
+  function showErrors(data: ApiAnswer) {
+    const mapped: Record<string, string> = {};
+    let formLevel = "";
+    for (const [field, key] of Object.entries(data.errors ?? {})) {
+      if (field === "_form") formLevel = t.fieldErrors[key] ?? t.errorBody;
+      else mapped[field] = t.fieldErrors[key] ?? t.fieldErrors.generic;
+    }
+    if (mapped.code && data.attemptsRemaining != null && data.errors?.code === "incorrect_code") {
+      mapped.code = `${mapped.code} ${t.codeAttemptsLeft.replace("{n}", String(data.attemptsRemaining))}`;
+    }
+    setFieldErrors(mapped);
+    setFormError(formLevel || (Object.keys(mapped).length === 0 ? t.errorBody : ""));
+  }
+
+  function reset() {
+    setPending(false);
     setFormError("");
     setFieldErrors({});
+    setNotice("");
+  }
 
+  async function finish(withCode?: string) {
+    const data = await post("/api/ebook", { ...payload(), ...(withCode ? { code: withCode } : {}) });
+    if (data.ok) {
+      dialogRef.current?.close();
+      router.push(href(lang, "/ebook/danke"));
+      return true;
+    }
+    showErrors(data);
+    // A dead code needs a new one: offer the resend at once.
+    if (data.errors?.code === "expired" || data.errors?.code === "attempts_exhausted") setResendIn(0);
+    return false;
+  }
+
+  async function onDetails(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    reset();
+    setPending(true);
     try {
-      const res = await fetch("/api/ebook", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, lang, utm: readUtm() }),
-        // Same hard timeout as ConsultationForm: a BotID wrapper that never
-        // settles must surface as an error, not an endless spinner.
-        signal: AbortSignal.timeout(15_000),
-      });
-      const data: { ok: boolean; errors?: Record<string, string> } = await res.json();
-
-      if (data.ok) {
-        dialogRef.current?.close();
-        router.push(href(lang, "/ebook/danke"));
-        return;
+      const data = await post("/api/ebook/code", payload());
+      if (!data.ok) {
+        showErrors(data);
+      } else if (data.otp === false) {
+        // Phone codes are switched off: save the lead straight away.
+        if (await finish()) return;
+      } else {
+        setChannel(data.channel ?? "whatsapp");
+        setCode("");
+        setResendIn(RESEND_WAIT);
+        setStep("code");
       }
-
-      const mapped: Record<string, string> = {};
-      for (const [field, key] of Object.entries(data.errors ?? {})) {
-        if (field === "_form") continue;
-        mapped[field] = t.fieldErrors[key] ?? t.fieldErrors.generic;
-      }
-      setFieldErrors(mapped);
-      if (Object.keys(mapped).length === 0) setFormError(t.errorBody);
     } catch {
       setFormError(t.errorBody);
     }
     setPending(false);
   }
+
+  async function onCode(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    reset();
+    if (!/^\d{4,8}$/.test(code)) {
+      setFieldErrors({ code: t.fieldErrors.invalid_code });
+      return;
+    }
+    setPending(true);
+    try {
+      if (await finish(code)) return;
+    } catch {
+      setFormError(t.errorBody);
+    }
+    setPending(false);
+  }
+
+  async function resend(action: "send" | "sms") {
+    reset();
+    setPending(true);
+    try {
+      const data = await post("/api/ebook/code", { ...payload(), action });
+      if (data.ok) {
+        setChannel(data.channel ?? channel);
+        setNotice(t.codeResent);
+        setResendIn(RESEND_WAIT);
+      } else {
+        showErrors(data);
+      }
+    } catch {
+      setFormError(t.errorBody);
+    }
+    setPending(false);
+  }
+
+  const channelName = (channel && t.channelNames[channel]) || t.channelNames.whatsapp;
 
   return (
     <>
@@ -116,39 +213,114 @@ export function EbookDialog({
       </button>
 
       <dialog ref={dialogRef} className="lp-dialog" aria-labelledby={`${id}-title`}>
-        <form onSubmit={onSubmit} noValidate>
-          <button type="button" className="lp-dialog__close" onClick={() => dialogRef.current?.close()} aria-label={t.close}>
-            ×
-          </button>
-          <h2 id={`${id}-title`}>{t.title}</h2>
-          <p className="lp-dialog__intro">{t.intro}</p>
+        <button type="button" className="lp-dialog__close" onClick={() => dialogRef.current?.close()} aria-label={t.close}>
+          ×
+        </button>
 
-          <div className="lp-dialog__fields">
-            <Input label={t.nameLabel} placeholder={t.namePlaceholder} value={form.name} onChange={(e) => update("name", e.target.value)} error={fieldErrors.name} />
-            <Input label={t.emailLabel} type="email" placeholder={t.emailPlaceholder} value={form.email} onChange={(e) => update("email", e.target.value)} error={fieldErrors.email} />
-            <Input label={t.phoneLabel} type="tel" placeholder={t.phonePlaceholder} value={form.phone} onChange={(e) => update("phone", e.target.value)} error={fieldErrors.phone} />
-          </div>
+        {step === "details" ? (
+          <form onSubmit={onDetails} noValidate>
+            <h2 id={`${id}-title`}>{t.title}</h2>
+            <p className="lp-dialog__intro">{t.intro}</p>
 
-          {/* Honeypot, as in ConsultationForm: invisible and unfocusable for people. */}
-          <div aria-hidden="true" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" }}>
-            <label htmlFor={`${id}-website`}>Website</label>
-            <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => update("website", e.target.value)} />
-          </div>
+            <div className="lp-dialog__fields">
+              <Input id={`${id}-name`} label={t.nameLabel} placeholder={t.namePlaceholder} value={form.name} onChange={(e) => update("name", e.target.value)} error={fieldErrors.name} />
+              <Input id={`${id}-email`} label={t.emailLabel} type="email" placeholder={t.emailPlaceholder} value={form.email} onChange={(e) => update("email", e.target.value)} error={fieldErrors.email} />
 
-          {formError ? <p className="lp-dialog__error">{formError}</p> : null}
+              <div className="lp-phone">
+                <label htmlFor={`${id}-phone`}>{t.phoneLabel}</label>
+                <div className={fieldErrors.phone ? "lp-phone__row lp-phone__row--error" : "lp-phone__row"}>
+                  <select aria-label={t.phoneCountryLabel} value={form.dial} onChange={(e) => update("dial", e.target.value)}>
+                    {DIAL_COUNTRIES.map((c) => (
+                      <option key={c.iso} value={c.dial} title={c.name[lang]}>
+                        {c.flag} {c.dial}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    id={`${id}-phone`}
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel-national"
+                    placeholder={t.phonePlaceholder}
+                    value={form.phone}
+                    onChange={(e) => update("phone", e.target.value)}
+                  />
+                </div>
+                {fieldErrors.phone ? <span className="lp-phone__error">{fieldErrors.phone}</span> : null}
+              </div>
+            </div>
 
-          <button type="submit" className="lp-btn lp-btn--block" disabled={pending}>
-            {pending ? t.pending : t.submit}
-          </button>
+            {/* Honeypot, as in ConsultationForm: invisible and unfocusable for people. */}
+            <div aria-hidden="true" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" }}>
+              <label htmlFor={`${id}-website`}>Website</label>
+              <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => update("website", e.target.value)} />
+            </div>
 
-          <p className="lp-dialog__privacy">
-            {t.privacy}{" "}
-            <a href={href(lang, "/datenschutz")} target="_blank" rel="noopener">
-              {t.privacyLink}
-            </a>
-            .
-          </p>
-        </form>
+            {formError ? <p className="lp-dialog__error">{formError}</p> : null}
+
+            <button type="submit" className="lp-btn lp-btn--block" disabled={pending}>
+              {pending ? t.pending : t.submit}
+            </button>
+
+            <p className="lp-dialog__privacy">
+              {t.privacy}{" "}
+              <a href={href(lang, "/datenschutz")} target="_blank" rel="noopener">
+                {t.privacyLink}
+              </a>
+              .
+            </p>
+          </form>
+        ) : (
+          <form onSubmit={onCode} noValidate>
+            <h2 id={`${id}-title`}>{t.codeTitle}</h2>
+            <p className="lp-dialog__intro">{t.codeIntro.replace("{channel}", channelName).replace("{phone}", e164)}</p>
+
+            <div className="lp-code">
+              <label htmlFor={`${id}-code`}>{t.codeLabel}</label>
+              <input
+                id={`${id}-code`}
+                className={fieldErrors.code ? "lp-code__input lp-code__input--error" : "lp-code__input"}
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9]*"
+                maxLength={8}
+                autoFocus
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+              />
+              {fieldErrors.code ? <span className="lp-phone__error">{fieldErrors.code}</span> : null}
+              {notice ? <span className="lp-code__notice">{notice}</span> : null}
+            </div>
+
+            {formError ? <p className="lp-dialog__error">{formError}</p> : null}
+
+            <button type="submit" className="lp-btn lp-btn--block" disabled={pending || code.length < 4}>
+              {pending ? t.codePending : t.codeSubmit}
+            </button>
+
+            <div className="lp-code__links">
+              <button type="button" disabled={pending || resendIn > 0} onClick={() => resend("send")}>
+                {resendIn > 0 ? `${t.codeResend} (${resendIn}s)` : t.codeResend}
+              </button>
+              {channel === "whatsapp" ? (
+                <button type="button" disabled={pending} onClick={() => resend("sms")}>
+                  {t.codeViaSms}
+                </button>
+              ) : null}
+              <button
+                type="button"
+                disabled={pending}
+                onClick={() => {
+                  reset();
+                  setStep("details");
+                }}
+              >
+                {t.codeChangeNumber}
+              </button>
+            </div>
+          </form>
+        )}
       </dialog>
     </>
   );

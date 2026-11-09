@@ -1,6 +1,9 @@
 /**
- * The e-book form (on / and /ebook) -> a lead in Close, plus the thank-you
- * email from Brevo with the PDF link and the strategy-call link.
+ * The e-book form (on / and /ebook), step 2: check the phone code with Bird
+ * Verify (step 1, sending it, is POST /api/ebook/code), then a lead in Close
+ * plus the thank-you email from Brevo with the PDF link and the call link.
+ * Nothing reaches Close until the code is right. While BIRD_API_KEY is unset
+ * the code check is skipped and this behaves as before.
  *
  * - New email: a Close lead like the one the Calendly -> Close Make scenario
  *   creates (status NEU, one contact, home email, mobile phone), with the UTM
@@ -10,7 +13,9 @@
  *   existing leads are never PUT).
  *
  * Request  (application/json):
- *   { name, email, phone, lang: "de" | "en", utm?: { source?, medium?, campaign?, term?, content? }, website? }
+ *   { name, email, phone (E.164), lang: "de" | "en", code?, utm?: { source?, medium?, campaign?, term?, content? }, website? }
+ *
+ * A wrong code: 400 { ok: false, errors: { code: "incorrect_code" | "expired" | "attempts_exhausted" }, attemptsRemaining }
  *
  * Response: same contract as /api/consultation - 200 { ok: true } once
  * validation and spam checks pass (a Close or Brevo failure is logged via
@@ -18,6 +23,7 @@
  */
 
 import { NextResponse } from "next/server";
+import { birdEnabled, checkCode } from "@/lib/bird";
 import { addLeadNote, createLead, findLeadIdByEmail } from "@/lib/close";
 import { sendTemplateEmail } from "@/lib/brevo";
 import { BOOKING_URL } from "@/lib/links";
@@ -54,6 +60,31 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  // --- Bird: the phone code must be right before anything is saved ----------
+  const verified = birdEnabled();
+  if (verified) {
+    if (!data.code) {
+      return NextResponse.json({ ok: false, errors: { code: "required" } }, { status: 400 });
+    }
+    const check = await checkCode(data.phone, data.code);
+    if (!check.ok) {
+      logLeadFallback({
+        route: "ebook",
+        lang: data.lang,
+        payload: { step: "check-code", name: data.name, email: data.email, phone: data.phone },
+        brevoStatus: check.status,
+        brevoBody: { bird: check.body },
+      });
+      return NextResponse.json({ ok: false, errors: { _form: "server_error" } }, { status: 502 });
+    }
+    if (!check.data.verified) {
+      return NextResponse.json(
+        { ok: false, errors: { code: check.data.reason }, attemptsRemaining: check.data.attemptsRemaining },
+        { status: 400 },
+      );
+    }
+  }
+
   const [firstName] = data.name.split(/\s+/);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
   const utm = data.utm ?? {};
@@ -72,7 +103,7 @@ export async function POST(request: Request) {
   } else if (existing.data) {
     const note = await addLeadNote(
       existing.data,
-      `E-Book "${EBOOK_TITLE}" über die Website angefordert (${data.lang.toUpperCase()}).\nName: ${data.name}\nTelefon: ${data.phone}${utmLine ? `\n${utmLine}` : ""}`,
+      `E-Book "${EBOOK_TITLE}" über die Website angefordert (${data.lang.toUpperCase()}).\nName: ${data.name}\nTelefon: ${data.phone}${verified ? " (per Code bestätigt)" : ""}${utmLine ? `\n${utmLine}` : ""}`,
     );
     if (note.ok) closeOutcome = "noted";
     else closeError = note;
@@ -90,8 +121,13 @@ export async function POST(request: Request) {
     if (utm.content) custom.utm_content = utm.content;
 
     const lead = await createLead({ name: data.name, email: data.email, phone: data.phone, custom });
-    if (lead.ok) closeOutcome = "created";
-    else closeError = lead;
+    if (lead.ok) {
+      closeOutcome = "created";
+      if (verified) {
+        // Close has no "verified" field; a note keeps it visible on the lead.
+        await addLeadNote(lead.data, `Telefonnummer ${data.phone} per WhatsApp/SMS-Code bestätigt (E-Book-Formular).`);
+      }
+    } else closeError = lead;
   }
 
   // --- Brevo: the thank-you email ---------------------------------------------

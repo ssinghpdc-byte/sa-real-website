@@ -302,7 +302,25 @@
 .lp-dialog h2 { font-size: 26px; letter-spacing: -.03em; margin-bottom: 8px; }
 .lp-dialog__intro { font-size: 16px; color: var(--body-muted); margin-bottom: 24px; }
 .lp-dialog__fields { display: grid; gap: 16px; margin-bottom: 24px; }
-.lp-dialog__close { position: absolute; top: 14px; right: 16px; width: 36px; height: 36px; border: 0; border-radius: 9999px; background: var(--accent-wash); color: var(--near-black); font-size: 22px; line-height: 1; cursor: pointer; }
+.lp-dialog__close { position: absolute; z-index: 1; top: 14px; right: 16px; width: 36px; height: 36px; border: 0; border-radius: 9999px; background: var(--accent-wash); color: var(--near-black); font-size: 22px; line-height: 1; cursor: pointer; }
+/* Phone with country picker, and the code step. Same look as ds/Input. */
+.lp-phone, .lp-code { display: flex; flex-direction: column; gap: 6px; }
+.lp-phone label, .lp-code label { font-size: var(--text-caption); color: var(--text-secondary); }
+.lp-phone__row { display: grid; grid-template-columns: 112px minmax(0, 1fr); border: 1px solid var(--border-default); border-radius: var(--radius-xs); background: var(--surface-canvas); overflow: hidden; }
+.lp-phone__row:focus-within { border-color: var(--focus-field); }
+.lp-phone__row--error { border-color: var(--state-error); }
+.lp-phone__row select, .lp-phone__row input { border: 0; outline: none; background: transparent; font: inherit; font-size: var(--text-body); color: var(--text-primary); padding: 12px 14px; min-width: 0; }
+.lp-phone__row select { border-right: 1px solid var(--border-default); cursor: pointer; text-overflow: ellipsis; }
+.lp-phone__error { font-size: var(--text-micro); color: var(--state-error); }
+.lp-code { margin-bottom: 24px; }
+.lp-code__input { width: 100%; padding: 14px 16px; border: 1px solid var(--border-default); border-radius: var(--radius-xs); font: inherit; font-size: 26px; font-weight: var(--weight-bold); letter-spacing: .4em; text-align: center; color: var(--near-black); outline: none; }
+.lp-code__input:focus { border-color: var(--focus-field); }
+.lp-code__input--error { border-color: var(--state-error); }
+.lp-code__notice { font-size: var(--text-micro); color: var(--accent-strong); }
+.lp-code__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 18px; }
+.lp-code__links button { border: 0; background: none; padding: 0; font: inherit; font-size: 14px; font-weight: var(--weight-semibold); color: var(--accent-strong); cursor: pointer; }
+.lp-code__links button:disabled { color: var(--muted); cursor: default; }
+
 .lp-dialog__error { margin-bottom: 16px; font-size: 14px; color: var(--state-error); }
 .lp-dialog__privacy { margin-top: 16px; font-size: 12px; line-height: 1.5; color: var(--muted); text-align: center; }
 .lp-dialog .lp-btn { max-width: none; border: 0; cursor: pointer; font-family: inherit; }
