@@ -94,47 +94,12 @@ export async function sendDoiContact(input: DoiContactInput): Promise<DoiContact
 }
 
 // ---------------------------------------------------------------------------
-// Direct contact + transactional email (the e-book flow)
+// Transactional email (the e-book thank-you)
 // ---------------------------------------------------------------------------
 
-const BREVO_CONTACTS_ENDPOINT = "https://api.brevo.com/v3/contacts";
 const BREVO_SMTP_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
 
 export type BrevoResult = { ok: true } | { ok: false; status: number; brevoBody: unknown };
-
-/**
- * Creates the contact, or updates it if the email already exists, and adds it
- * to `listIds` - no confirmation email. Used by the e-book form, whose
- * visitors get the PDF straight away and a thank-you email instead of a DOI.
- *
- * `SMS` is the one attribute Brevo validates: a malformed number, or one that
- * already belongs to another contact, fails the whole request. So on failure
- * the call is retried once without it, and the caller logs the phone number
- * through the fallback log - the lead itself is never lost to a bad phone.
- */
-export async function upsertContact(input: {
-  email: string;
-  listIds: number[];
-  attributes: BrevoAttributes;
-}): Promise<BrevoResult & { droppedSms?: boolean }> {
-  const first = await brevoPost(BREVO_CONTACTS_ENDPOINT, {
-    email: input.email,
-    listIds: input.listIds,
-    attributes: input.attributes,
-    updateEnabled: true,
-  });
-  if (first.ok || !("SMS" in input.attributes)) return first;
-
-  const withoutSms = { ...input.attributes };
-  delete withoutSms.SMS;
-  const retry = await brevoPost(BREVO_CONTACTS_ENDPOINT, {
-    email: input.email,
-    listIds: input.listIds,
-    attributes: withoutSms,
-    updateEnabled: true,
-  });
-  return retry.ok ? { ok: true, droppedSms: true } : first;
-}
 
 /** Sends one transactional template email; `params` fill `{{ params.X }}`. */
 export async function sendTemplateEmail(input: {

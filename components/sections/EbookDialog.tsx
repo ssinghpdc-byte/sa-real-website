@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { href, type Lang } from "@/lib/i18n";
 import { Input } from "@/components/ds";
@@ -14,6 +14,33 @@ import type { HomeContent } from "@/content/home";
  */
 
 type FormState = { name: string; email: string; phone: string; website: string };
+
+/**
+ * UTM tags from the ad link, kept for the browser tab's session so they
+ * survive the visitor clicking around before opening the form. Sent with the
+ * form and written onto the Close lead.
+ */
+const UTM_KEYS = ["source", "medium", "campaign", "term", "content"] as const;
+const UTM_STORAGE = "sa_utm";
+
+function rememberUtm() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const utm = Object.fromEntries(UTM_KEYS.map((k) => [k, params.get(`utm_${k}`) ?? ""]).filter(([, v]) => v));
+    if (Object.keys(utm).length) sessionStorage.setItem(UTM_STORAGE, JSON.stringify(utm));
+  } catch {
+    // Storage blocked (private mode, strict settings): the lead still arrives, just untagged.
+  }
+}
+
+function readUtm(): Record<string, string> | undefined {
+  try {
+    const raw = sessionStorage.getItem(UTM_STORAGE);
+    return raw ? (JSON.parse(raw) as Record<string, string>) : undefined;
+  } catch {
+    return undefined;
+  }
+}
 const EMPTY: FormState = { name: "", email: "", phone: "", website: "" };
 
 export function EbookDialog({
@@ -37,6 +64,8 @@ export function EbookDialog({
   const [formError, setFormError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
+  useEffect(rememberUtm, []);
+
   function update<K extends keyof FormState>(key: K, value: string) {
     setForm((prev) => ({ ...prev, [key]: value }));
   }
@@ -51,7 +80,7 @@ export function EbookDialog({
       const res = await fetch("/api/ebook", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, lang }),
+        body: JSON.stringify({ ...form, lang, utm: readUtm() }),
         // Same hard timeout as ConsultationForm: a BotID wrapper that never
         // settles must surface as an error, not an endless spinner.
         signal: AbortSignal.timeout(15_000),

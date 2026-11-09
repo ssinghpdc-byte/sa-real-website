@@ -173,8 +173,11 @@ Three Route Handlers, `POST /api/consultation`, `POST /api/waitlist` and
 email and phone (`components/sections/EbookDialog.tsx`). On success the visitor
 goes to `/{lang}/ebook/danke`, where the video starts playing on its own
 (muted, with a "sound on" button) and the PDF downloads only when they press
-the download button. The contact goes straight into Brevo list 36 (no double opt-in) and gets
-a thank-you email (template 25) with the PDF link and the strategy-call link. Files: `public/downloads/real-estate-instead-of-taxes.pdf` (replace it to
+the download button. The lead is created in **Close** (`lib/close.ts`: status
+NEU, home email, mobile phone, `utm_*` from the ad link, "Letzter Lead-Magnet" =
+E-Book); an email already in Close gets a note on that lead instead of a
+duplicate. Brevo only sends the thank-you email (template 25) with the PDF link
+and the strategy-call link. Files: `public/downloads/real-estate-instead-of-taxes.pdf` (replace it to
 ship a new edition; the URL is public, so the form gates convenience, not
 access) and `public/videos/ebook-thanks.mp4` (+ `.jpg` poster), transcoded from
 Sandeep's VSL. The cover image is rendered from `assets-src/ebook-cover/` with

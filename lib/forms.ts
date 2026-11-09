@@ -126,12 +126,18 @@ export type WaitlistInput = z.infer<typeof waitlistSchema>;
 // E-book form (Home e-book dialog)
 // ---------------------------------------------------------------------------
 
+const utmValue = z.string().trim().max(200).optional();
+
 /** One name field on purpose: a lead magnet asks for as little as it can. */
 export const ebookSchema = z.object({
   name: z.string().trim().min(1).max(120),
   email: emailSchema,
   phone: phoneSchema,
   lang: langSchema,
+  /** UTM tags from the ad link the visitor arrived on, if any. */
+  utm: z
+    .object({ source: utmValue, medium: utmValue, campaign: utmValue, term: utmValue, content: utmValue })
+    .optional(),
   website: honeypotSchema,
 });
 
@@ -321,8 +327,8 @@ export function brevoConfigPresence(): Record<string, unknown> {
     "BREVO_LIST_ID_WAITLIST",
     "BREVO_DOI_TEMPLATE_ID_CONSULTATION",
     "BREVO_DOI_TEMPLATE_ID_WAITLIST",
-    "BREVO_LIST_ID_EBOOK",
     "BREVO_TEMPLATE_ID_EBOOK",
+    "CLOSE_API_KEY",
     "NEXT_PUBLIC_SITE_URL",
   ];
   const present: Record<string, boolean> = {};

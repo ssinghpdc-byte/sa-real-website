@@ -1,21 +1,29 @@
 /**
- * Home page e-book dialog -> contact saved straight into the Brevo e-book list
- * and a thank-you email with the PDF link and the strategy-call link. No
- * double opt-in: the visitor asked for the e-book and gets it immediately,
- * by download and by email.
+ * The e-book form (on / and /ebook) -> a lead in Close, plus the thank-you
+ * email from Brevo with the PDF link and the strategy-call link.
+ *
+ * - New email: a Close lead like the one the Calendly -> Close Make scenario
+ *   creates (status NEU, one contact, home email, mobile phone), with the UTM
+ *   tags from the ad link and "Letzter Lead-Magnet" = E-Book.
+ * - Email already in Close: no second lead - a note on the existing lead, so
+ *   the seller sees the download in its timeline (see lib/close.ts for why
+ *   existing leads are never PUT).
  *
  * Request  (application/json):
- *   { name: string, email: string, phone: string, lang: "de" | "en", website?: string }
+ *   { name, email, phone, lang: "de" | "en", utm?: { source?, medium?, campaign?, term?, content? }, website? }
  *
  * Response: same contract as /api/consultation - 200 { ok: true } once
- * validation and spam checks pass (a Brevo failure is logged via
+ * validation and spam checks pass (a Close or Brevo failure is logged via
  * `logLeadFallback`, never shown), 400 with field errors, 403 bot, 429 rate.
  */
 
 import { NextResponse } from "next/server";
-import { sendTemplateEmail, upsertContact } from "@/lib/brevo";
+import { addLeadNote, createLead, findLeadIdByEmail } from "@/lib/close";
+import { sendTemplateEmail } from "@/lib/brevo";
 import { BOOKING_URL } from "@/lib/links";
 import { isBotRequest, clientKey, honeypotTripped, isRateLimited, logLeadFallback, parseEbook } from "@/lib/forms";
+
+const EBOOK_TITLE = "Real Estate Instead of Taxes";
 
 export const runtime = "nodejs";
 
@@ -46,23 +54,47 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  // One name field; Brevo's name attributes are split, so the first word is
-  // the first name and the rest the last name ("Anna Maria Schmidt" ->
-  // "Anna" / "Maria Schmidt"). Good enough for a salutation.
-  const [firstName, ...rest] = data.name.split(/\s+/);
+  const [firstName] = data.name.split(/\s+/);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  const utm = data.utm ?? {};
+  const utmLine = Object.entries(utm)
+    .filter(([, v]) => v)
+    .map(([k, v]) => `utm_${k}=${v}`)
+    .join(", ");
 
-  const contact = await upsertContact({
-    email: data.email,
-    listIds: [Number(process.env.BREVO_LIST_ID_EBOOK)],
-    attributes: {
-      VORNAME: firstName,
-      NACHNAME: rest.join(" "),
-      SMS: data.phone,
-      SOURCE: "Website - E-Book",
-    },
-  });
+  // --- Close: one lead per person -------------------------------------------
+  let closeOutcome: "created" | "noted" | "failed" = "failed";
+  let closeError: { status: number; body: unknown } | null = null;
 
+  const existing = await findLeadIdByEmail(data.email);
+  if (!existing.ok) {
+    closeError = existing;
+  } else if (existing.data) {
+    const note = await addLeadNote(
+      existing.data,
+      `E-Book "${EBOOK_TITLE}" über die Website angefordert (${data.lang.toUpperCase()}).\nName: ${data.name}\nTelefon: ${data.phone}${utmLine ? `\n${utmLine}` : ""}`,
+    );
+    if (note.ok) closeOutcome = "noted";
+    else closeError = note;
+  } else {
+    const custom: Record<string, string> = {
+      // Same field the Calendly scenario fills ("Calendly"); "Website" when
+      // the visitor did not arrive on a tagged ad link.
+      utm_source: utm.source || "Website",
+      "Letzter Lead-Magnet": "E-Book",
+      "Registrierungs-Lead-Magnet": `E-Book: ${EBOOK_TITLE}`,
+    };
+    if (utm.medium) custom.utm_medium = utm.medium;
+    if (utm.campaign) custom.utm_campaign = utm.campaign;
+    if (utm.term) custom.utm_term = utm.term;
+    if (utm.content) custom.utm_content = utm.content;
+
+    const lead = await createLead({ name: data.name, email: data.email, phone: data.phone, custom });
+    if (lead.ok) closeOutcome = "created";
+    else closeError = lead;
+  }
+
+  // --- Brevo: the thank-you email ---------------------------------------------
   const email = await sendTemplateEmail({
     templateId: Number(process.env.BREVO_TEMPLATE_ID_EBOOK),
     to: { email: data.email, name: data.name },
@@ -73,18 +105,14 @@ export async function POST(request: Request) {
     },
   });
 
-  // Log the lead whenever any part did not land, so nothing is lost: the
-  // contact itself, the phone number (dropped when Brevo rejected it), or the
-  // thank-you email.
-  const contactFailed = !contact.ok;
-  const smsDropped = contact.ok && "droppedSms" in contact && contact.droppedSms;
-  if (contactFailed || smsDropped || !email.ok) {
+  // Anything that did not land is logged with the full lead, so nothing is lost.
+  if (closeOutcome === "failed" || !email.ok) {
     logLeadFallback({
       route: "ebook",
       lang: data.lang,
-      payload: { name: data.name, email: data.email, phone: data.phone, contactSaved: contact.ok, smsDropped: Boolean(smsDropped), thankYouSent: email.ok },
-      brevoStatus: !contact.ok ? contact.status : !email.ok ? email.status : 200,
-      brevoBody: !contact.ok ? contact.brevoBody : !email.ok ? email.brevoBody : null,
+      payload: { name: data.name, email: data.email, phone: data.phone, utm, close: closeOutcome, thankYouSent: email.ok },
+      brevoStatus: closeError ? closeError.status : !email.ok ? email.status : 200,
+      brevoBody: closeError ? { close: closeError.body } : !email.ok ? email.brevoBody : null,
     });
   }
 
