@@ -22,11 +22,12 @@
  * `logLeadFallback`, never shown), 400 with field errors, 403 bot, 429 rate.
  */
 
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { birdEnabled, checkCode } from "@/lib/bird";
 import { addLeadNote, createLead, findLeadIdByEmail } from "@/lib/close";
 import { sendTemplateEmail } from "@/lib/brevo";
 import { BOOKING_URL } from "@/lib/links";
+import { sendCapiEvent } from "@/lib/meta-capi";
 import { isBotRequest, clientKey, honeypotTripped, isRateLimited, logLeadFallback, parseEbook } from "@/lib/forms";
 
 const EBOOK_TITLE = "Real Estate Instead of Taxes";
@@ -151,6 +152,21 @@ export async function POST(request: Request) {
       brevoBody: closeError ? { close: closeError.body } : !email.ok ? email.brevoBody : null,
     });
   }
+
+  // Meta Conversions API, after the response so it never slows the form.
+  // Only with marketing consent; the browser fires the same event and ID.
+  after(() => {
+    const [, ...rest] = data.name.split(/\s+/);
+    return sendCapiEvent({
+      eventName: "CompleteRegistration",
+      meta: data.meta,
+      request,
+      email: data.email,
+      phone: data.phone,
+      firstName,
+      lastName: rest.join(" ") || undefined,
+    });
+  });
 
   return NextResponse.json({ ok: true });
 }

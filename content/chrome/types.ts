@@ -52,6 +52,17 @@ export type ChromeContent = {
     disclaimer: string;
   };
 
+  /** The marketing-cookie banner and the footer link that reopens it. */
+  consent: {
+    title: string;
+    text: string;
+    accept: string;
+    decline: string;
+    privacyLink: string;
+    /** Footer link that brings the banner back. */
+    settings: string;
+  };
+
   langSwitch: {
     de: string;
     en: string;

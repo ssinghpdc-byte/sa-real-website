@@ -44,6 +44,15 @@ export const de = {
       "Alle Angaben sind Beispiele und stellen keine garantierten Renditen dar. Immobilieninvestitionen sind mit Risiken verbunden und erfordern eine individuelle Prüfung. Diese Website bietet keine Steuer-, Rechts- oder Anlageberatung.",
   },
 
+  consent: {
+    title: "Cookies für Werbung",
+    text: "Mit Ihrer Einwilligung nutzen wir das Meta-Pixel (Meta Platforms Ireland Ltd.), um den Erfolg unserer Anzeigen zu messen und Ihnen passende Werbung auf Facebook und Instagram zu zeigen. Dabei werden Cookies gesetzt und Daten wie Ihre IP-Adresse an Meta übermittelt, gegebenenfalls auch in die USA. Ohne Ihre Einwilligung wird nichts geladen. Sie können Ihre Wahl jederzeit unter \u201eCookie-Einstellungen\u201c unten auf jeder Seite ändern.",
+    accept: "Akzeptieren",
+    decline: "Ablehnen",
+    privacyLink: "Datenschutzerklärung",
+    settings: "Cookie-Einstellungen",
+  },
+
   langSwitch: {
     de: "DE",
     en: "EN",

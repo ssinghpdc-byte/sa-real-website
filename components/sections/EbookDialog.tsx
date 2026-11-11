@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { href, type Lang } from "@/lib/i18n";
+import { pixelContext, trackPixel } from "@/lib/meta-pixel";
 import { DIAL_COUNTRIES, toE164 } from "@/lib/countries";
 import { Input } from "@/components/ds";
 import type { HomeContent } from "@/content/home";
@@ -132,8 +133,12 @@ export function EbookDialog({
   }
 
   async function finish(withCode?: string) {
-    const data = await post("/api/ebook", { ...payload(), ...(withCode ? { code: withCode } : {}) });
+    const meta = pixelContext();
+    const data = await post("/api/ebook", { ...payload(), ...(withCode ? { code: withCode } : {}), meta });
     if (data.ok) {
+      // The ad conversion. Same ID as the server's Conversions API event, so
+      // Meta counts it once. Both are skipped without marketing consent.
+      trackPixel("CompleteRegistration", { content_name: "E-Book: Real Estate Instead of Taxes" }, meta.eventId);
       dialogRef.current?.close();
       router.push(href(lang, "/ebook/danke"));
       return true;

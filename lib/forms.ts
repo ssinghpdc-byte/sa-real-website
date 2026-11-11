@@ -145,6 +145,17 @@ const e164Schema = z
   .pipe(z.string().regex(/^\+[1-9]\d{6,14}$/));
 
 /** One name field on purpose: a lead magnet asks for as little as it can. */
+/** Meta Pixel context sent by a lead form; see lib/meta-capi.ts. */
+const metaSchema = z
+  .object({
+    consent: z.boolean(),
+    eventId: z.string().max(64),
+    fbp: z.string().max(200).optional(),
+    fbc: z.string().max(500).optional(),
+    url: z.string().max(2000).optional(),
+  })
+  .optional();
+
 export const ebookSchema = z.object({
   name: z.string().trim().min(1).max(120),
   email: emailSchema,
@@ -159,6 +170,7 @@ export const ebookSchema = z.object({
   /** Code request only: "sms" moves to the next channel instead of resending. */
   action: z.enum(["send", "sms"]).optional(),
   website: honeypotSchema,
+  meta: metaSchema,
 });
 
 export type EbookInput = z.infer<typeof ebookSchema>;

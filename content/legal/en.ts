@@ -18,15 +18,15 @@ import type { LegalContent } from "./types";
  *     confirmation and storage of the lead) and Vercel BotID (bot detection),
  *     not Typeform. Typeform and Monday.com stay under "Recipients", because
  *     the business does still use them once an inquiry has arrived.
- *  3. There is no cookie banner on this site, so the cookie policy no longer
- *     says there is one — it explains instead that only essential cookies are
- *     set and that the one third-party embed is behind a click-to-load gate.
+ *  3. Cookies and consent describe this site: one essential language cookie,
+ *     the Instagram embed behind a click-to-load gate, and (since 2026-11)
+ *     the Meta Pixel behind the consent banner (`components/consent/`).
  *
  * Everything else is verbatim. Anything a lawyer still needs to look at is
  * listed in README.md, not marked inline.
  */
 
-const LAST_UPDATED = "Last updated: August 2026";
+const LAST_UPDATED = "Last updated: November 2026";
 
 export const en = {
   impressum: {
@@ -93,7 +93,7 @@ export const en = {
           {
             heading: "Analytics Tools and Third-Party Tools",
             paragraphs: [
-              "We currently do not use any analytics or tracking tools (e.g. Google Analytics, Meta Pixel) to evaluate your user behavior. If analytics or marketing tools are used in the future, this privacy policy will be updated accordingly and consent will be obtained if necessary.",
+              "We do not use analytics tools such as Google Analytics. Only if you consent in the cookie banner do we use the Meta Pixel to measure how well our ads on Facebook and Instagram perform. Without your consent it is not loaded. Details are below under \u201cMeta Pixel\u201d.",
             ],
           },
         ],
@@ -171,7 +171,7 @@ export const en = {
           {
             heading: "Cookies",
             paragraphs: [
-              "Our website uses cookies. Cookies are small data packets that do no harm to your device. We currently use only technically necessary cookies that are required for the operation of the website - on this site, a cookie that remembers the language you chose. If cookies are used that are not technically necessary, we will obtain your consent beforehand (Art. 6(1)(a) GDPR and Section 25(1) TDDDG). You can set your browser to inform you about the setting of cookies and only allow cookies on a case-by-case basis. Further detail is in our Cookie Policy.",
+              "Our website uses cookies. Cookies are small data packets that do no harm to your device. The one technically necessary cookie on this site remembers the language you chose. Cookies that are not technically necessary, namely those of the Meta Pixel, are set only if you have consented in the cookie banner (Art. 6(1)(a) GDPR and Section 25(1) TDDDG). You can set your browser to inform you about the setting of cookies and only allow cookies on a case-by-case basis. Further detail is in our Cookie Policy.",
             ],
           },
           {
@@ -222,6 +222,14 @@ export const en = {
             heading: "Instagram Embed (Click to Load)",
             paragraphs: [
               "One page of this website can display a video hosted on Instagram. The embed is not loaded automatically: nothing is requested from Instagram, and no data reaches Meta, until you actively click to load it. Clicking establishes a connection to Meta Platforms Ireland Ltd., 4 Grand Canal Square, Dublin 2, Ireland, which receives your IP address and can set cookies. Legal basis: Art. 6(1)(a) GDPR and Section 25(1) TDDDG - the click is the consent, and it applies to that single page view.",
+            ],
+          },
+          {
+            heading: "Meta Pixel (Only With Consent)",
+            paragraphs: [
+              "If you click \u201cAccept\u201d in the cookie banner, we use the Meta Pixel of Meta Platforms Ireland Ltd., 4 Grand Canal Square, Dublin 2, Ireland. It lets us measure which of our ads on Facebook and Instagram lead to visits and inquiries (e.g. requesting the e-book), and show relevant ads to visitors of this website later (remarketing). Cookies (e.g. _fbp) are set and data such as your IP address, browser information, the pages you view and such events are transmitted to Meta. If you are logged in to Facebook or Instagram, Meta can link this data to your account. If you request the e-book through the form, we also report this event to Meta directly from our server (Meta Conversions API), so that it is counted even when an ad blocker is active. For this we transmit your name, email address and phone number only as a hash (SHA-256), together with your IP address and browser identifier; Meta uses them only to match the event to an account. This too happens only with your consent.",
+              "We and Meta are joint controllers for the collection and transmission to Meta (Art. 26 GDPR); the arrangement is Meta's Controller Addendum. Meta alone is responsible for any further processing. Meta may also transfer data to the USA; Meta is certified under the EU-US Data Privacy Framework. More information: https://www.facebook.com/privacy/policy/.",
+              "Legal basis: Art. 6(1)(a) GDPR and Section 25(1) TDDDG. Without consent the pixel is not loaded. You can withdraw your consent at any time via the \u201cCookie settings\u201d link at the bottom of every page; the pixel's cookies are then deleted.",
             ],
           },
         ],
@@ -349,13 +357,15 @@ export const en = {
       {
         heading: "2. How We Use Cookies",
         paragraphs: [
-          "We use only technically necessary cookies that are required for the proper operation of this website. They do not collect any personal data for marketing or analytics purposes, and we do not use analytics cookies, marketing cookies, or third-party tracking cookies. If this changes in the future, we will update this policy and request your consent before setting any non-essential cookie.",
+          "We use technically necessary cookies that are required for the proper operation of this website. We set marketing cookies (the Meta Pixel) only if you have consented in the cookie banner. We do not use analytics cookies.",
         ],
       },
       {
         heading: "3. Cookies This Website Sets",
         paragraphs: [
           "There is one: a cookie named sre_lang, set only if you explicitly switch language, which stores your choice (\"de\" or \"en\") for one year so that the site opens in that language next time. It contains nothing else.",
+          "Your choice in the cookie banner is stored in your browser's local storage (entry sre_consent_v1, value \"granted\" or \"denied\") so that the banner does not reappear on every page. This is also technically necessary.",
+          "Only with your consent: the Meta Pixel's cookies, in particular _fbp (Meta, kept for up to 90 days) and, if you arrive via a Facebook or Instagram ad, _fbc (Meta, up to 90 days). They are used to measure and deliver advertising.",
           "Our bot protection (Vercel BotID) and our host may also set short-lived technical cookies or tokens where these are necessary to deliver the site and to protect the forms against automated abuse.",
         ],
       },
@@ -380,7 +390,7 @@ export const en = {
       {
         heading: "6. Consent",
         paragraphs: [
-          "Because this website sets no cookies that require consent, no cookie banner is shown. The only point at which consent is needed is the Instagram embed described above, and there the click to load it is the consent - given per page view, and never presumed in advance.",
+          "On your first visit a cookie banner asks whether you agree to the Meta Pixel. \u201cAccept\u201d and \u201cDecline\u201d carry equal weight, and nothing is loaded until you accept. You can change or withdraw your choice at any time via the \u201cCookie settings\u201d link at the bottom of every page. For the Instagram embed, the click to load it remains the consent, given per page view.",
         ],
       },
       {

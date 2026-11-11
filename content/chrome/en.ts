@@ -39,6 +39,15 @@ export const en = {
       "All figures are examples and do not constitute guaranteed returns. Real estate investments involve risks and require individual assessment. This website does not provide tax, legal, or investment advice.",
   },
 
+  consent: {
+    title: "Cookies for advertising",
+    text: "With your consent we use the Meta Pixel (Meta Platforms Ireland Ltd.) to measure how well our ads work and to show you relevant ads on Facebook and Instagram. This sets cookies and passes data such as your IP address to Meta, possibly also to the USA. Without your consent nothing is loaded. You can change your choice at any time under \u201cCookie settings\u201d at the bottom of every page.",
+    accept: "Accept",
+    decline: "Decline",
+    privacyLink: "Privacy policy",
+    settings: "Cookie settings",
+  },
+
   langSwitch: {
     de: "DE",
     en: "EN",

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Lang } from "@/lib/i18n";
 import { href } from "@/lib/i18n";
 import { chromeContent } from "@/content/chrome";
+import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 
 /**
  * The reference's footer: one accent band, the logo centred, a single row of
@@ -28,6 +29,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
               <Link href={href(lang, link.path)}>{link.label}</Link>
             </li>
           ))}
+          <li>
+            <CookieSettingsButton label={chromeContent(lang).consent.settings} />
+          </li>
         </ul>
         <div className="sre-footer__meta">
           <span>{t.copyright}</span>
