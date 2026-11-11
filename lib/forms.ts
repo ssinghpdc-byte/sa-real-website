@@ -8,7 +8,9 @@
  */
 
 import "server-only";
+import { after } from "next/server";
 import { z } from "zod";
+import { sendAlertEmail } from "@/lib/brevo";
 import { LOCALES, type Lang } from "@/lib/i18n";
 import { dealBySlug } from "@/content/deals";
 
@@ -372,21 +374,37 @@ export function logLeadFallback(params: {
   brevoStatus: number;
   brevoBody: unknown;
 }): void {
-   
-  console.error(
-    "[LEAD-FALLBACK]",
-    JSON.stringify({
-      route: params.route,
-      lang: params.lang,
-      at: new Date().toISOString(),
-      payload: params.payload,
-      config: brevoConfigPresence(),
-      brevoStatus: params.brevoStatus,
-      brevoBody: params.brevoBody,
-    }),
-  );
-  // TODO(alerting): page/notify someone here (Slack webhook, Sentry
-  // captureMessage, etc.) so a Brevo outage gets noticed same-day instead of
-  // being discovered by grepping logs after a lead complains they never
-  // heard back.
+  const record = {
+    route: params.route,
+    lang: params.lang,
+    at: new Date().toISOString(),
+    payload: params.payload,
+    config: brevoConfigPresence(),
+    brevoStatus: params.brevoStatus,
+    brevoBody: params.brevoBody,
+  };
+  console.error("[LEAD-FALLBACK]", JSON.stringify(record));
+
+  // Vercel keeps runtime logs for an hour on this plan, so the log line alone
+  // is not a safe copy of the lead. Email it too, after the response so the
+  // visitor never waits on it. If Brevo itself is the thing that is down,
+  // this fails as well and only the log line remains.
+  after(async () => {
+    const p = params.payload;
+    const who = [p.name, p.email].filter(Boolean).join(" - ") || "unknown visitor";
+    const sent = await sendAlertEmail({
+      subject: `[Website] Lead not saved: ${params.route} - ${who}`,
+      text: [
+        "A website form submission did not land where it should. Please add this person by hand.",
+        "",
+        `Form: ${params.route} (${params.lang.toUpperCase()})`,
+        `Time: ${record.at}`,
+        ...Object.entries(p).map(([k, v]) => `${k}: ${typeof v === "string" ? v : JSON.stringify(v)}`),
+        "",
+        `Upstream status: ${params.brevoStatus}`,
+        `Upstream answer: ${JSON.stringify(params.brevoBody)}`,
+      ].join("\n"),
+    });
+    if (!sent.ok) console.error("[LEAD-ALERT-FAILED]", JSON.stringify({ status: sent.status, body: sent.brevoBody }));
+  });
 }

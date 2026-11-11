@@ -139,3 +139,24 @@ async function brevoPost(url: string, body: unknown): Promise<BrevoResult> {
     return { ok: false, status: 0, brevoBody: { message: err instanceof Error ? err.message : String(err) } };
   }
 }
+
+// ---------------------------------------------------------------------------
+// Internal alert (a lead that did not land where it should)
+// ---------------------------------------------------------------------------
+
+/**
+ * Plain-text email to the team, no template. Sent from info@sa-real.de (the
+ * sender the e-book thank-you already uses, so it is verified in Brevo) to
+ * `LEAD_ALERT_EMAIL`, default info@sa-real.de. Tagged "lead-alert" so the
+ * Brevo transactional log can be filtered for it.
+ */
+export async function sendAlertEmail(input: { subject: string; text: string }): Promise<BrevoResult> {
+  const to = process.env.LEAD_ALERT_EMAIL?.trim() || "info@sa-real.de";
+  return brevoPost(BREVO_SMTP_ENDPOINT, {
+    sender: { email: "info@sa-real.de", name: "sa-real.de Website" },
+    to: [{ email: to }],
+    subject: input.subject,
+    textContent: input.text,
+    tags: ["lead-alert"],
+  });
+}
