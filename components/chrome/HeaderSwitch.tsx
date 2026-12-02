@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
 /**
- * Home and /ebook are the two ad landing pages, in the reference's mould:
+ * Home, /ebook and /webinar are the ad landing pages, in the reference's mould:
  * logo, one line of info, nothing else to click away to. Every other page
  * (including /ebook/danke) keeps the full site header.
  * The two headers are server-rendered and passed in; this only picks one.
@@ -12,14 +12,17 @@ import { usePathname } from "next/navigation";
 export function HeaderSwitch({
   landing,
   landingEbook,
+  landingWebinar,
   site,
 }: {
   landing: ReactNode;
   landingEbook: ReactNode;
+  landingWebinar: ReactNode;
   site: ReactNode;
 }) {
   const pathname = usePathname() ?? "";
   if (/^\/(de|en)\/?$/.test(pathname)) return <>{landing}</>;
   if (/^\/(de|en)\/ebook\/?$/.test(pathname)) return <>{landingEbook}</>;
+  if (/^\/(de|en)\/webinar\/?$/.test(pathname)) return <>{landingWebinar}</>;
   return <>{site}</>;
 }

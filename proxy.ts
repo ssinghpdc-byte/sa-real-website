@@ -40,6 +40,7 @@ const LOCALISED_PATHS = new Set([
   "datenschutz",
   "agb",
   "danke",
+  "webinar",
 ]);
 
 export function proxy(request: NextRequest) {

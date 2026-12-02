@@ -133,7 +133,7 @@ function InstagramGlyph() {
  * Rising bars and a trend arrow behind the portrait - the reference draws a
  * candlestick chart there. Bars echo the logo's towers by slanting their tops.
  */
-function Chart() {
+export function Chart() {
   const bars = [
     [40, 330, 60],
     [100, 290, 100],

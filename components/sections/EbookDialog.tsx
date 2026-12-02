@@ -75,12 +75,25 @@ export function EbookDialog({
   cta,
   lang,
   block = false,
+  submitUrl = "/api/ebook",
+  successPath = "/ebook/danke",
+  pixelContentName = "E-Book: Real Estate Instead of Taxes",
+  icon = "download",
 }: {
   t: HomeContent["ebook"]["form"];
   cta: string;
   lang: Lang;
   /** Full-width button, as in the hero. */
   block?: boolean;
+  /**
+   * Step 2's endpoint and where a success lands. The /webinar registration
+   * reuses this whole two-step form (and step 1, /api/ebook/code) with its
+   * own endpoint and thank-you page.
+   */
+  submitUrl?: string;
+  successPath?: string;
+  pixelContentName?: string;
+  icon?: "download" | "arrow";
 }) {
   // /ebook renders this twice (hero + e-book block), so ids must be unique.
   const id = useId();
@@ -134,13 +147,13 @@ export function EbookDialog({
 
   async function finish(withCode?: string) {
     const meta = pixelContext();
-    const data = await post("/api/ebook", { ...payload(), ...(withCode ? { code: withCode } : {}), meta });
+    const data = await post(submitUrl, { ...payload(), ...(withCode ? { code: withCode } : {}), meta });
     if (data.ok) {
       // The ad conversion. Same ID as the server's Conversions API event, so
       // Meta counts it once. Both are skipped without marketing consent.
-      trackPixel("CompleteRegistration", { content_name: "E-Book: Real Estate Instead of Taxes" }, meta.eventId);
+      trackPixel("CompleteRegistration", { content_name: pixelContentName }, meta.eventId);
       dialogRef.current?.close();
-      router.push(href(lang, "/ebook/danke"));
+      router.push(href(lang, successPath));
       return true;
     }
     showErrors(data);
@@ -213,7 +226,7 @@ export function EbookDialog({
       <button type="button" className={block ? "lp-btn lp-btn--block" : "lp-btn"} onClick={() => dialogRef.current?.showModal()}>
         {cta}
         <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 4v12M6 10l6 6 6-6M5 20h14" />
+          <path d={icon === "arrow" ? "M5 12h14M13 6l6 6-6 6" : "M12 4v12M6 10l6 6 6-6M5 20h14"} />
         </svg>
       </button>
 

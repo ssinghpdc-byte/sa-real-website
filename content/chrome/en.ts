@@ -22,6 +22,7 @@ export const en = {
     menu: "Menu",
     landingInfo: "Free strategy call · 30 min",
     landingInfoEbook: "Free e-book · instant download",
+    landingInfoWebinar: "Free live webinar",
   },
 
   footer: {

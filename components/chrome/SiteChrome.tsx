@@ -23,6 +23,7 @@ export function SiteChrome({ lang, children }: { lang: Lang; children: ReactNode
       <HeaderSwitch
         landing={<LandingHeader lang={lang} />}
         landingEbook={<LandingHeader lang={lang} variant="ebook" />}
+        landingWebinar={<LandingHeader lang={lang} variant="webinar" />}
         site={
           <>
             <AnnouncementBar lang={lang} />

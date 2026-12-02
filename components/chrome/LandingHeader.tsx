@@ -4,6 +4,7 @@ import type { Lang } from "@/lib/i18n";
 import { href } from "@/lib/i18n";
 import { BOOKING_URL, EXTERNAL_LINK_PROPS } from "@/lib/links";
 import { chromeContent } from "@/content/chrome";
+import { webinarDateShort } from "@/content/webinar";
 import { LangSwitcher } from "./LangSwitcher";
 
 /**
@@ -12,9 +13,12 @@ import { LangSwitcher } from "./LangSwitcher";
  * On /ebook the line names the e-book and jumps to its block on the page,
  * instead of offering the call.
  */
-export function LandingHeader({ lang, variant = "call" }: { lang: Lang; variant?: "call" | "ebook" }) {
+export function LandingHeader({ lang, variant = "call" }: { lang: Lang; variant?: "call" | "ebook" | "webinar" }) {
   const t = chromeContent(lang);
   const ebook = variant === "ebook";
+  const webinar = variant === "webinar";
+  const info = webinar ? `${t.nav.landingInfoWebinar} · ${webinarDateShort(lang)}` : ebook ? t.nav.landingInfoEbook : t.nav.landingInfo;
+  const local = ebook || webinar;
 
   return (
     <div className="lp-topbar">
@@ -23,12 +27,12 @@ export function LandingHeader({ lang, variant = "call" }: { lang: Lang; variant?
           <Image src="/assets/logo-horizontal.png" alt={t.nav.logoAlt} width={900} height={215} priority className="lp-topbar__logo" />
         </Link>
         <div className="lp-topbar__right">
-          <a href={ebook ? "#ebook" : BOOKING_URL} className="lp-topbar__info" {...(ebook ? {} : EXTERNAL_LINK_PROPS)}>
+          <a href={webinar ? "#register" : ebook ? "#ebook" : BOOKING_URL} className="lp-topbar__info" {...(local ? {} : EXTERNAL_LINK_PROPS)}>
             <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              {/* An open book on /ebook, a calendar otherwise. */}
+              {/* An open book on /ebook, a calendar otherwise (call and webinar). */}
               <path d={ebook ? "M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14" : "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"} />
             </svg>
-            {ebook ? t.nav.landingInfoEbook : t.nav.landingInfo}
+            {info}
           </a>
           <LangSwitcher lang={lang} labels={t.langSwitch} />
         </div>

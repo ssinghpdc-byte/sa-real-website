@@ -43,6 +43,8 @@ the page**.
 | `content/deal/{de,en}.ts` | Every string on Deal of the Week |
 | `content/chrome/{de,en}.ts` | Announcement bar, nav, footer |
 | `content/legal/{de,en}.ts` | Impressum, Datenschutzerklärung, AGB |
+| `content/webinar/event.ts` | The webinar's date and time (`/webinar`, its countdown, `/webinar/danke`, the Close note and the confirmation email all read it) |
+| `content/webinar/{de,en}.ts` | Every string on `/webinar` and `/webinar/danke` |
 
 ### The one rule that matters: bands only, never exact figures
 

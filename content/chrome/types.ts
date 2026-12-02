@@ -35,6 +35,8 @@ export type ChromeContent = {
     landingInfo: string;
     /** The same line on /ebook, the e-book ad's landing page. */
     landingInfoEbook: string;
+    /** The same line on /webinar; the date is appended from content/webinar/event.ts. */
+    landingInfoWebinar: string;
   };
 
   footer: {

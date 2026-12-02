@@ -26,6 +26,7 @@ export const de = {
     menu: "Menü",
     landingInfo: "Kostenloses Strategiegespräch · 30 Min.",
     landingInfoEbook: "Gratis E-Book · Sofort-Download",
+    landingInfoWebinar: "Kostenloses Live-Webinar",
   },
 
   footer: {

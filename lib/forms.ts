@@ -361,6 +361,7 @@ export function brevoConfigPresence(): Record<string, unknown> {
     "BREVO_DOI_TEMPLATE_ID_CONSULTATION",
     "BREVO_DOI_TEMPLATE_ID_WAITLIST",
     "BREVO_TEMPLATE_ID_EBOOK",
+    "BREVO_TEMPLATE_ID_WEBINAR",
     "CLOSE_API_KEY",
     "BIRD_API_KEY",
     "NEXT_PUBLIC_SITE_URL",
@@ -380,7 +381,7 @@ export function brevoConfigPresence(): Record<string, unknown> {
 }
 
 export function logLeadFallback(params: {
-  route: "consultation" | "waitlist" | "ebook";
+  route: "consultation" | "waitlist" | "ebook" | "webinar";
   lang: Lang;
   payload: Record<string, unknown>;
   brevoStatus: number;
