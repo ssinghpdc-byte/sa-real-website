@@ -24,7 +24,7 @@ import { addLeadNote, createLead, findLeadIdByEmail } from "@/lib/close";
 import { sendTemplateEmail } from "@/lib/brevo";
 import { BOOKING_URL } from "@/lib/links";
 import { sendCapiEvent } from "@/lib/meta-capi";
-import { WEBINAR_EVENT, webinarDate, webinarTime } from "@/content/webinar";
+import { WEBINAR_EVENT, webinarDate, webinarDateNumeric, webinarTime } from "@/content/webinar";
 import { isBotRequest, clientKey, honeypotTripped, isRateLimited, logLeadFallback, parseEbook } from "@/lib/forms";
 
 export const runtime = "nodejs";
@@ -107,7 +107,8 @@ export async function POST(request: Request) {
       // own utm_source (if any) is kept in the note.
       utm_source: "Webinar",
       "Letzter Lead-Magnet": "Webinar",
-      "Registrierungs-Lead-Magnet": `Webinar: ${WEBINAR_EVENT.title}`,
+      // The briefing's lead source: "Webinar 13.12.2026".
+      "Registrierungs-Lead-Magnet": `Webinar ${webinarDateNumeric()}`,
       "Webinar-Status": "Registriert",
       "Kampagnen-Kanal": "Webinar",
     };

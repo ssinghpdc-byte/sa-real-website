@@ -5,9 +5,9 @@ import type { HomeContent } from "@/content/home";
  * `#numbers` - the reference's dark photo band: oversized uppercase words
  * behind an accent rule, then the track-record figures in white.
  */
-export function TrackRecord({ t }: { t: HomeContent["trackRecord"] }) {
+export function TrackRecord({ t, className, id = "numbers" }: { t: HomeContent["trackRecord"]; className?: string; id?: string }) {
   return (
-    <section className="lp-dark" id="numbers">
+    <section className={className ? `lp-dark ${className}` : "lp-dark"} id={id}>
       <Image src="/assets/property-balcony.jpg" alt="" fill sizes="100vw" className="lp-dark__bg" />
       <div className="lp-wrap">
         <p className="lp-dark__words" aria-hidden="true">

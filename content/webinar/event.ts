@@ -7,14 +7,15 @@
  * summer), never a bare date: the countdown compares against the visitor's
  * clock, wherever they are.
  *
- * PLACEHOLDER (2026-12-02): date not fixed yet. Set to next Monday, 19:00
- * Berlin time, one hour.
+ * Per the briefing of 2026-12-02: Sunday 13 December 2026, about 90 minutes
+ * plus live Q&A, in English. The START TIME IS A PLACEHOLDER (19:00) until
+ * Sandeep confirms it; the slot is two hours to cover the Q&A.
  */
 export const WEBINAR_EVENT = {
-  startsAt: "2026-12-07T19:00:00+01:00",
-  endsAt: "2026-12-07T20:00:00+01:00",
-  /** Shown on the page and used for the Close "Registrierungs-Lead-Magnet". */
-  title: "Immobilien statt Steuern",
+  startsAt: "2026-12-13T19:00:00+01:00",
+  endsAt: "2026-12-13T21:00:00+01:00",
+  /** Working title (final title still to be approved by Sandeep). */
+  title: "The 40 % Problem",
 } as const;
 
 const TIME_ZONE = "Europe/Berlin";
@@ -40,17 +41,30 @@ export function webinarDateShort(lang: "de" | "en"): string {
   }).format(new Date(WEBINAR_EVENT.startsAt));
 }
 
-/** "19:00 - 20:00 Uhr (Berlin)" / "7:00 - 8:00 pm (Berlin time)". */
+/** "13.12.2026" - the date as Close's lead source shows it ("Webinar 13.12.2026"). */
+export function webinarDateNumeric(): string {
+  return new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: TIME_ZONE }).format(
+    new Date(WEBINAR_EVENT.startsAt),
+  );
+}
+
+/** "19:00 - 21:00 Uhr MEZ" / "7:00 pm - 9:00 pm CET" (CEST/MESZ in summer). */
 export function webinarTime(lang: "de" | "en"): string {
-  const fmt = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", {
+  const locale = lang === "de" ? "de-DE" : "en-GB";
+  const fmt = new Intl.DateTimeFormat(locale, {
     hour: "numeric",
     minute: "2-digit",
     hour12: lang === "en",
     timeZone: TIME_ZONE,
   });
-  const from = fmt.format(new Date(WEBINAR_EVENT.startsAt));
+  const start = new Date(WEBINAR_EVENT.startsAt);
+  const from = fmt.format(start);
   const to = fmt.format(new Date(WEBINAR_EVENT.endsAt));
-  return lang === "de" ? `${from} - ${to} Uhr (Berlin)` : `${from} - ${to} (Berlin time)`;
+  const zone =
+    new Intl.DateTimeFormat(locale, { timeZone: TIME_ZONE, timeZoneName: "short" })
+      .formatToParts(start)
+      .find((p) => p.type === "timeZoneName")?.value ?? "";
+  return lang === "de" ? `${from} - ${to} Uhr ${zone}` : `${from} - ${to} ${zone}`;
 }
 
 /** UTC stamp for calendar files and Google Calendar links: 20261207T180000Z. */

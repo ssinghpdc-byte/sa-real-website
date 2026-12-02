@@ -5,9 +5,10 @@ import type { HomeContent } from "@/content/home";
  * so a missing translation is a compile error. Dates are not here: they come
  * from `./event.ts` so they cannot drift between the two languages.
  *
- * Testimonials, the stat strip and the track-record band are deliberately
- * not repeated here: the page reads them from `content/home`, so a figure is
- * corrected in one place.
+ * Testimonials and the stat strip are deliberately not repeated here: the
+ * page reads them from `content/home`, so a figure is corrected in one place.
+ * The home track-record band is not used: the webinar briefing rules out
+ * yield and tax-saving figures, so its dark band carries `whyGermany`.
  */
 export type WebinarContent = {
   meta: { title: string; description: string };
@@ -37,7 +38,10 @@ export type WebinarContent = {
     headingAccent: string;
     intro: string;
     items: { heading: string; body: string }[];
+    /** Who it is for. */
     closing: string;
+    /** Who it is not for, in small print under `closing`. */
+    notFor: string;
   };
 
   agenda: {
@@ -49,6 +53,9 @@ export type WebinarContent = {
     includedTitle: string;
     included: string[];
   };
+
+  /** "Why Germany": three market figures, each with its source, in the dark band. */
+  whyGermany: HomeContent["trackRecord"];
 
   speaker: {
     eyebrow: string;
@@ -77,6 +84,8 @@ export type WebinarContent = {
     whereValue: string;
     priceLabel: string;
     priceValue: string;
+    /** Small print under the closing card: not tax, legal or investment advice. */
+    disclaimer: string;
   };
 
   /** The registration dialog: the e-book form's shape, with webinar copy. */

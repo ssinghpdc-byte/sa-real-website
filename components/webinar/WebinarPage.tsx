@@ -14,8 +14,9 @@ import "./webinar.css";
 
 /**
  * `/{lang}/webinar` - the webinar sign-up page, in the shape of the
- * onepage.me webinar template: hero with countdown and register button,
- * pain points, agenda, speaker, social proof, FAQ, closing sign-up block.
+ * onepage.me webinar template, with the texts of the 2026-12-02 briefing:
+ * hero with countdown, pain points, agenda, why Germany, speaker, social
+ * proof, FAQ, closing sign-up block with the disclaimer.
  * Built from the home page's `lp-` pieces so it looks like the rest of the
  * site; only the webinar-specific blocks have their own `wb-` styles.
  *
@@ -143,6 +144,7 @@ export function WebinarPage({ lang }: { lang: Lang }) {
             ))}
           </div>
           <p className="lp-closing">{t.pains.closing}</p>
+          <p className="lp-disclaimer">{t.pains.notFor}</p>
         </div>
       </section>
 
@@ -193,6 +195,8 @@ export function WebinarPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      <TrackRecord t={t.whyGermany} className="wb-why" id="why-germany" />
+
       {/* ── Speaker ──────────────────────────────────────────────────── */}
       <section className="lp-sec" id="speaker">
         <div className="lp-wrap">
@@ -215,8 +219,6 @@ export function WebinarPage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
-
-      <TrackRecord t={home.trackRecord} />
 
       <Testimonials t={home.testimonials} />
 
@@ -264,6 +266,7 @@ export function WebinarPage({ lang }: { lang: Lang }) {
             </dl>
             <Register t={t} lang={lang} block />
           </div>
+          <p className="lp-disclaimer">{t.final.disclaimer}</p>
         </div>
       </section>
     </main>

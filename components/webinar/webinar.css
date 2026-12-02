@@ -149,3 +149,10 @@
 @media (prefers-reduced-motion: reduce) {
   .wb-faq__item summary::after { transition: none; }
 }
+
+/* "Why Germany": three tiles in the track-record band, not four. */
+.wb-why .lp-dark__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .wb-why .lp-dark__stats { grid-template-columns: minmax(0, 1fr); }
+}
+

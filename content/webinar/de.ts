@@ -1,27 +1,33 @@
 import { de as home } from "@/content/home/de";
 import type { WebinarContent } from "./types";
 
-/** German copy for /webinar, Sie-form like Home. */
+/**
+ * German copy for /webinar, Sie-form like Home. A translation of the English
+ * briefing texts (2026-12-02); the webinar itself is held in English, which
+ * the page says. Same rules as `en.ts`: no prices, no return or tax promises,
+ * every figure with a source or date.
+ */
 export const de = {
   meta: {
-    title: "Kostenloses Live-Webinar: Immobilien statt Steuern",
+    title: "Das 40-%-Problem: kostenloses Live-Webinar für Expats",
     description:
-      "Live mit Sandeep Singh: wie Sie als Expat in Deutschland mit einer Anlageimmobilie legal Steuern sparen und Vermögen aufbauen. Kostenlos, online.",
+      "Kostenloses Live-Webinar mit Sandeep: wie internationale Fachkräfte in Deutschland das Steuerrecht nutzen, um Schritt für Schritt ein Immobilienportfolio aufzubauen. Auf Englisch.",
   },
-  cta: "Ja, ich will mir meinen Platz sichern!",
+  cta: "Kostenlosen Platz sichern",
 
   hero: {
     badge: "Kostenloses Live-Webinar",
-    heading: "Wie Sie als Expat",
-    headingAccent: "mit Immobilien Steuern sparen",
-    headingTail: "und Vermögen aufbauen",
-    subheading: "... live erklärt von Sandeep, mit echten Rechenbeispielen und Ihren Fragen.",
-    chips: ["Live & online", "100 % kostenlos"],
+    heading: "",
+    headingAccent: "Das 40-%-Problem:",
+    headingTail: "Wie Expats ihre Steuerlast in deutsche Immobilien verwandeln",
+    subheading:
+      "Sie verdienen gut, zahlen Miete und geben rund 40 % Ihres Gehalts ans Finanzamt ab. In 90 Minuten erfahren Sie, wie internationale Fachkräfte in Deutschland das Steuerrecht nutzen, um Schritt für Schritt ein Immobilienportfolio aufzubauen.",
+    chips: ["Live online, 90 Min. + Fragerunde", "Auf Englisch", "Kostenlos"],
     countdownLabel: "Das Webinar startet in",
-    proof: home.hero.eyebrow,
+    proof: "200+ Investoren · 8 eigene Immobilien · 7+ Jahre Erfahrung",
     portraitAlt: home.hero.portraitAlt,
-    stampTitle: "Live mit Sandeep",
-    stampSubtitle: "Lizenzierter Immobilienmakler",
+    stampTitle: "Ihr Gastgeber: Sandeep",
+    stampSubtitle: "Gründer, Sandeep Real Estate",
   },
 
   countdown: {
@@ -34,74 +40,100 @@ export const de = {
   },
 
   pains: {
-    eyebrow: "Kommt Ihnen das bekannt vor?",
-    heading: "Gutes Gehalt, hohe Steuern -",
-    headingAccent: "und kein Plan, was Sie dagegen tun können.",
-    intro: "So geht es den meisten internationalen Fachkräften, mit denen wir sprechen. Sie sind damit nicht allein.",
+    eyebrow: "Das Problem",
+    heading: "Kommt Ihnen das",
+    headingAccent: "bekannt vor?",
+    intro: "So geht es den meisten internationalen Fachkräften, mit denen wir sprechen.",
     items: [
       {
-        heading: "Hohe Steuerlast",
-        body: "Mit jeder Gehaltserhöhung geht ein größerer Teil ans Finanzamt, und Sie wissen nicht, wie Sie das legal ändern.",
+        heading: "Hohe Steuern, nichts dafür",
+        body: "Sie zahlen in Deutschland einen hohen Steuersatz, aber nichts, was Ihnen gehört, wächst davon.",
       },
       {
-        heading: "Geld, das nicht arbeitet",
-        body: "Ihr Erspartes liegt auf dem Konto, während die Inflation jedes Jahr ein Stück davon abträgt.",
+        heading: "Miete für fremdes Vermögen",
+        body: "Sie zahlen jeden Monat Miete, und die baut das Vermögen Ihres Vermieters auf, nicht Ihres.",
       },
       {
-        heading: "Ein undurchsichtiger Markt",
-        body: "Banken, Notar, Grunderwerbsteuer und ein Kaufvertrag auf Deutsch: Wo fängt man überhaupt an?",
+        heading: "Eine Blackbox",
+        body: "Sie möchten eine Immobilie kaufen, aber ein fremdes Steuersystem, ein deutscher Vertrag und die Banken wirken wie eine Blackbox.",
       },
       {
-        heading: "Wem kann man trauen?",
-        body: "Jedes Exposé verspricht Rendite, aber kaum jemand rechnet Ihnen vor, was netto übrig bleibt.",
+        heading: "Die besten Wohnungen bleiben unsichtbar",
+        body: "Die besten Wohnungen scheinen nie bei ImmoScout anzukommen.",
       },
     ],
-    closing: "Die Lösung ist nicht, mehr zu arbeiten, sondern Ihr Einkommen strategisch einzusetzen.",
+    closing:
+      "Das ist für Sie, wenn Sie in Deutschland leben und arbeiten, ein stabiles Einkommen haben und mit Immobilien Vermögen aufbauen möchten, auch wenn Sie hier noch nie eine Immobilie gekauft haben.",
+    notFor: "Das ist nicht für Sie, wenn Sie nach einem Schnell-reich-werden-Modell suchen.",
   },
 
   agenda: {
-    eyebrow: "Das Webinar",
-    heading: "Das lernen Sie",
-    headingAccent: "in 60 Minuten live.",
-    intro: "Kein Verkaufsgespräch, sondern das, was wir sonst im Strategiegespräch erklären - für alle auf einmal.",
+    eyebrow: "Das lernen Sie",
+    heading: "In diesem Webinar",
+    headingAccent: "lernen Sie",
+    intro: "90 Minuten live mit Sandeep, danach eine Live-Fragerunde.",
     items: [
       {
-        heading: "Warum Expats so früh den 42-%-Steuersatz erreichen",
-        body: "Und was Sie das jedes Jahr kostet, an einem konkreten Gehalt durchgerechnet.",
+        heading: "Warum Deutschland",
+        body: "Das Mieterland Nr. 1 in der EU und die Wohnungslücke, die nicht verschwindet.",
       },
       {
-        heading: "Die drei Steuerhebel einer Anlageimmobilie",
-        body: "Abschreibung (AfA), Zinsen und Sanierungskosten: wie sie wirken und wo ihre Grenzen liegen.",
+        heading: "Die 6 größten Fehler von Expats",
+        body: "Angefangen damit, zuerst das eigene Zuhause zu kaufen.",
       },
       {
-        heading: "Finanzierung mit Blue Card oder internationalem Einkommen",
-        body: "Was deutsche Banken sehen wollen und wie viel Eigenkapital realistisch nötig ist.",
+        heading: "Echte Zahlen",
+        body: "Eine Wohnung, drei Strategien, und was jede für Ihren Cashflow und Ihre Steuern bedeutet.",
       },
       {
-        heading: "Vom ersten Gespräch bis zum Notartermin",
-        body: "Der Kaufprozess in Deutschland Schritt für Schritt, ohne Fachchinesisch.",
+        heading: "Wie Vermieter ihre Steuerlast legal senken",
+        body: "Zinsen, Abschreibung und Sanierung.",
       },
       {
-        heading: "Die häufigsten Fehler beim ersten Kauf",
-        body: "Bruttorenditen, falsche Lage, fehlende Rücklagen - und wie Sie sie vermeiden.",
+        heading: "Der Weg Schritt für Schritt",
+        body: "Vom ersten Gespräch bis zum Notar, auf Englisch.",
       },
     ],
     includedTitle: "Inklusive",
-    included: ["Live-Fragerunde mit Sandeep", "Rechenbeispiele zum Steuertarif 2026", "Zugangslink per E-Mail vor dem Start"],
+    included: ["Live-Fragerunde mit Sandeep", "Aufzeichnung für angemeldete Teilnehmer", "Zugangslink per E-Mail vor dem Start"],
+  },
+
+  whyGermany: {
+    eyebrow: "Warum Deutschland",
+    heading: "Warum",
+    headingAccent: "Deutschland?",
+    bandWords: ["Mieter.", "Mangel.", "Zeit."],
+    stats: [
+      {
+        value: "53,5 %",
+        label: "der Menschen in Deutschland wohnen zur Miete: der höchste Anteil in der EU",
+        sublabel: "Quelle: Eurostat / Destatis",
+      },
+      {
+        value: "206.600",
+        label: "Wohnungen wurden 2025 gebaut, gebraucht werden über 400.000 pro Jahr",
+        sublabel: "Stand 2025",
+      },
+      {
+        value: "10 Jahre",
+        label: "Halten Sie eine vermietete Immobilie so lange, ist der Veräußerungsgewinn steuerfrei",
+        sublabel: "Nach aktueller Rechtslage",
+      },
+    ],
   },
 
   speaker: {
-    eyebrow: "Ihr Referent",
-    name: "Sandeep Singh",
-    role: "Gründer von Sandeep Real Estate · Lizenzierter Immobilienmakler",
+    eyebrow: "Ihr Gastgeber",
+    name: "Sandeep",
+    role: "Gründer von Sandeep Real Estate",
     bio: [
-      "Seit über zwölf Jahren ist Sandeep in der Immobilienbranche. Mit seinem Team begleitet er internationale Fachkräfte beim Kauf ihrer Anlageimmobilie in Deutschland - von der ersten Frage bis zum Notartermin und darüber hinaus.",
-      "Über 340 Käufer hat das Team seit 2019 beraten, mit einem Transaktionsvolumen von über 20 Mio. €. Auf Instagram folgen ihm mehr als 26.000 Menschen, die verstehen wollen, wie Immobilien in Deutschland funktionieren.",
-      "Im Webinar zeigt er, wie er mit Käufern rechnet: netto, steuerlich und ehrlich, inklusive der Risiken.",
+      "Sandeep ist in Deutschland geboren und aufgewachsen. 2017 startete er in der Finanzberatung, 2020 kaufte er seine erste Immobilie.",
+      "Heute besitzt er 8 Immobilien in Deutschland und hat mehr als 200 internationalen Fachkräften geholfen, ihre eigene zu kaufen.",
+      "Seine Mission: 10.000 Expats helfen, ihre Steuerlast in Immobilien zu verwandeln.",
     ],
     photoAlt: "Sandeep Singh im Anzug vor einem Bürogebäude",
-    yearsValue: "12",
-    yearsLabel: "Jahre Erfahrung in der Immobilienbranche",
+    yearsValue: "7+",
+    yearsLabel: "Jahre Erfahrung",
   },
 
   faq: {
@@ -110,51 +142,52 @@ export const de = {
     headingAccent: "Hier sind die Antworten.",
     items: [
       {
-        q: "Was kostet das Webinar?",
-        a: "Nichts. Das Webinar ist kostenlos, und Sie gehen keinerlei Verpflichtung ein.",
+        q: "Ist das Webinar wirklich kostenlos?",
+        a: "Ja. Es kostet nichts, und Sie gehen keine Verpflichtung ein.",
       },
       {
-        q: "Wie nehme ich teil?",
-        a: "Nach der Anmeldung schicken wir Ihnen den Zugangslink per E-Mail, rechtzeitig vor dem Start. Sie brauchen keine Software, ein Browser auf Laptop, Tablet oder Smartphone reicht.",
+        q: "Brauche ich Deutschkenntnisse?",
+        a: "Nein. Das Webinar, unser Team und unsere Notare arbeiten auf Englisch.",
       },
       {
-        q: "Was, wenn ich zum Termin keine Zeit habe?",
-        a: "Melden Sie sich trotzdem an. Wir informieren Sie per E-Mail über weitere Termine.",
+        q: "Ich habe nicht viel Eigenkapital. Ist das trotzdem relevant?",
+        a: "Ja. Wir zeigen, welche Finanzierungsmöglichkeiten es gibt und welche Voraussetzungen gelten.",
       },
       {
-        q: "Für wen ist das Webinar gedacht?",
-        a: "Für internationale Fachkräfte und Expats mit festem Einkommen in Deutschland, die über eine erste oder weitere Anlageimmobilie nachdenken. Vorwissen brauchen Sie nicht.",
+        q: "Gibt es eine Aufzeichnung?",
+        a: "Angemeldete Teilnehmer erhalten für begrenzte Zeit eine Aufzeichnung.",
+      },
+      {
+        q: "Ist das Steuer- oder Anlageberatung?",
+        a: "Nein. Das Webinar erklärt allgemeine Prinzipien. Ihre persönliche Situation besprechen wir in einem Einzelgespräch.",
       },
       {
         q: "Wofür brauchen Sie meine Telefonnummer?",
         a: "Wir bestätigen Ihre Anmeldung mit einem kurzen Code per WhatsApp oder SMS, damit sich niemand mit Ihren Daten anmeldet. Außerdem können wir uns melden, falls sich am Termin etwas ändert.",
       },
-      {
-        q: "Ist das Steuerberatung?",
-        a: "Nein. Wir zeigen vereinfachte Rechenbeispiele. Was für Ihre Situation gilt, klären Sie im Einzelfall mit Ihrem Steuerberater.",
-      },
     ],
   },
 
   final: {
-    eyebrow: "Jetzt anmelden",
-    heading: "Sichern Sie sich",
-    headingAccent: "Ihren kostenlosen Platz.",
-    intro: "Eine Stunde, die Ihnen zeigt, was Ihr Einkommen für Sie tun kann, statt nur für das Finanzamt.",
+    eyebrow: "Platz sichern",
+    heading: "Ihre Steuern sind schon bezahlt.",
+    headingAccent: "Die Frage ist, ob sie etwas für Sie aufbauen.",
+    intro: "90 Minuten live mit Sandeep, plus Fragerunde. Auf Englisch und kostenlos.",
     whenLabel: "Wann",
     whereLabel: "Wo",
-    whereValue: "Live & online, Link per E-Mail",
+    whereValue: "Live online, Link per E-Mail",
     priceLabel: "Preis",
     priceValue: "Kostenlos",
+    disclaimer:
+      "Dieses Webinar bietet allgemeine Informationen zu Immobilien in Deutschland und stellt keine Steuer-, Rechts- oder Anlageberatung dar. Individuelle Ergebnisse hängen von den persönlichen Umständen ab.",
   },
 
   form: {
     ...home.ebook.form,
-    title: "Ihr Platz im Live-Webinar",
-    intro: "Tragen Sie sich ein - den Zugangslink schicken wir Ihnen vor dem Start per E-Mail.",
+    title: "Ihr kostenloser Platz",
+    intro: "Tragen Sie sich ein, dann schicken wir Ihnen die Bestätigung und den Zugangslink per E-Mail.",
     codeSubmit: "Bestätigen und anmelden",
-    privacy:
-      "Wir schicken Ihnen den Zugangslink und eine Erinnerung per E-Mail und dürfen uns zu Ihrer Anmeldung bei Ihnen melden. Mehr in der",
+    privacy: "Wir schreiben Ihnen per E-Mail zu diesem Webinar: Bestätigung, Erinnerungen und Aufzeichnung. Mehr in der",
     submit: "Kostenlos anmelden",
   },
 
@@ -162,15 +195,15 @@ export const de = {
     title: "Anmeldung bestätigt",
     heading: "Sie sind dabei!",
     headingAccent: "Ihr Platz im Webinar ist gesichert.",
-    intro: "Den Zugangslink schicken wir Ihnen rechtzeitig vor dem Start per E-Mail. Tragen Sie sich den Termin am besten gleich ein.",
+    intro: "Schauen Sie in Ihr Postfach: Ihre Bestätigung ist unterwegs. Tragen Sie sich den Termin am besten gleich ein.",
     whenLabel: "Termin",
     calendarGoogle: "In Google Kalender eintragen",
-    calendarIcs: "Kalenderdatei (.ics)",
+    calendarIcs: "Outlook / Apple Kalender (.ics)",
     nextTitle: "So geht es weiter",
     next: [
-      "Sie bekommen vor dem Webinar eine E-Mail mit dem Zugangslink.",
-      "Notieren Sie sich Ihre Fragen - Sandeep beantwortet sie live.",
-      "Nach dem Webinar können Sie ein kostenloses Strategiegespräch zu Ihrer Situation buchen.",
+      "Vor dem Start schicken wir Ihnen den Zugangslink und eine Erinnerung per E-Mail.",
+      "Notieren Sie sich Ihre Fragen. Sandeep beantwortet sie live in der Fragerunde.",
+      "Sie können nicht live dabei sein? Angemeldete Teilnehmer erhalten für begrenzte Zeit eine Aufzeichnung.",
     ],
     ctaLead: "Sie möchten nicht bis zum Webinar warten?",
     cta: home.cta,
