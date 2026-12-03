@@ -1,0 +1,14 @@
+/* /termin/danke - the few pieces the webinar thank-you styles don't cover. */
+.tm-note { margin: 0; font-size: 16px; line-height: 1.5; color: var(--near-black); }
+.tm-small { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+.tm-form { max-width: 640px; margin: 48px auto 0; padding: 32px 40px; text-align: center; }
+.tm-form h2 { font-size: 20px; letter-spacing: -.02em; margin: 0 0 10px; }
+.tm-form p { margin: 0 0 24px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+
+.tm-insta { max-width: 640px; margin: 32px auto 0; text-align: center; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.tm-insta a { font-weight: var(--weight-semibold); color: var(--accent); }
+
+@media (max-width: 760px) {
+  .tm-form { padding: 28px 20px; }
+}
