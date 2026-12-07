@@ -381,7 +381,7 @@ export function brevoConfigPresence(): Record<string, unknown> {
 }
 
 export function logLeadFallback(params: {
-  route: "consultation" | "waitlist" | "ebook" | "webinar";
+  route: "consultation" | "waitlist" | "ebook" | "webinar" | "webinarjam";
   lang: Lang;
   payload: Record<string, unknown>;
   brevoStatus: number;

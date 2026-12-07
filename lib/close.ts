@@ -62,7 +62,8 @@ export async function findLeadIdByEmail(email: string): Promise<CloseResult<stri
 export async function createLead(input: {
   name: string;
   email: string;
-  phone: string;
+  /** Optional: WebinarJam registrations may come without one. */
+  phone?: string;
   /** By field NAME, e.g. { utm_source: "instagram", "Letzter Lead-Magnet": "E-Book" }. */
   custom: Record<string, string>;
 }): Promise<CloseResult<string>> {
@@ -75,7 +76,7 @@ export async function createLead(input: {
         {
           name: input.name,
           emails: [{ type: "home", email: input.email }],
-          phones: [{ type: "mobile", phone: input.phone }],
+          ...(input.phone ? { phones: [{ type: "mobile", phone: input.phone }] } : {}),
         },
       ],
       custom: input.custom,
