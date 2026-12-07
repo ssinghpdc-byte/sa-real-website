@@ -13,6 +13,15 @@
  *   values. An existing lead is never PUT (lib/close.ts: "custom" would be
  *   replaced wholesale), so its lead source and fields stay as they are.
  *
+ * Paths: WebinarJam's Custom Webhook stores only a BASE URL
+ * (https://www.sandeeprealestate.com/api/webinarjam) and appends a path per
+ * trigger ("Paths will be added later when configuring individual triggers").
+ * So this is an optional catch-all: /api/webinarjam, /api/webinarjam/registered,
+ * /api/webinarjam/anything/else all land here. The path is only logged; every
+ * call is handled as a registration. Before this, the base URL alone was saved
+ * with no trigger, and any trigger path would have 404'd (found 2026-12-07).
+ * GET answers 200 for an authorized connection test.
+ *
  * Auth: WebinarJam can send a Bearer token or a custom header with each call.
  * The token must equal WEBINARJAM_WEBHOOK_SECRET; `?secret=` in the URL also
  * works, for setups where only the URL can be set. Without the variable the
@@ -98,6 +107,13 @@ function phoneOf(p: Record<string, string>): string {
   return cc ? `+${cc}${digits}` : raw;
 }
 
+/** Connection test: 200 with the right token, 401 without. Writes nothing. */
+export async function GET(request: Request) {
+  const ok = authorized(request);
+  console.info(`[WEBINARJAM] GET ${new URL(request.url).pathname} authorized=${ok}`);
+  return NextResponse.json({ ok }, { status: ok ? 200 : 401 });
+}
+
 export async function POST(request: Request) {
   if (!authorized(request)) {
     if (!process.env.WEBINARJAM_WEBHOOK_SECRET?.trim()) {
@@ -107,7 +123,10 @@ export async function POST(request: Request) {
   }
 
   const p = await readPayload(request);
-  console.info("[WEBINARJAM] payload keys:", Object.keys(p).sort().join(","));
+  console.info(
+    `[WEBINARJAM] ${new URL(request.url).pathname} payload keys:`,
+    Object.keys(p).sort().join(","),
+  );
 
   const email = pick(p, "email", "email_address", "emailaddress").toLowerCase();
   const first = pick(p, "first_name", "firstname", "fname");
