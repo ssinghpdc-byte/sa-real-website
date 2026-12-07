@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 
 import { isLang } from "@/lib/i18n";
 import { WEBINAR_EVENT, calendarStamp, webinarContent, webinarDate, webinarTime } from "@/content/webinar";
+import { ATTRIBUTION_STASH_SCRIPT } from "@/components/webinar/attribution-stash";
+import { WebinarAttribution } from "@/components/webinar/WebinarAttribution";
 import "@/components/sections/landing.css";
 import "@/components/webinar/webinar.css";
 
@@ -51,6 +53,9 @@ export default async function WebinarThanksPage({ params }: { params: Promise<{ 
 
   return (
     <main className="lp-sec lp-wash lp-thanks">
+      {/* Strips WebinarJam's registration parameters (email) from the URL before the pixel loads. */}
+      <script dangerouslySetInnerHTML={{ __html: ATTRIBUTION_STASH_SCRIPT }} />
+      <WebinarAttribution />
       <div className="lp-wrap">
         <div className="lp-head">
           <h1>

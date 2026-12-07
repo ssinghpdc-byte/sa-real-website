@@ -27,7 +27,7 @@ export type CloseResult<T = undefined> =
   | { ok: true; data: T }
   | { ok: false; status: number; body: unknown };
 
-async function closeFetch<T>(path: string, init: { method: "GET" | "POST"; body?: unknown }): Promise<CloseResult<T>> {
+async function closeFetch<T>(path: string, init: { method: "GET" | "POST" | "PUT"; body?: unknown }): Promise<CloseResult<T>> {
   const key = process.env.CLOSE_API_KEY;
   if (!key) return { ok: false, status: 0, body: { message: "CLOSE_API_KEY is not set" } };
 
@@ -87,5 +87,22 @@ export async function createLead(input: {
 
 export async function addLeadNote(leadId: string, note: string): Promise<CloseResult> {
   const res = await closeFetch("/activity/note/", { method: "POST", body: { lead_id: leadId, note } });
+  return res.ok ? { ok: true, data: undefined } : res;
+}
+
+/** A lead as Close returns it. Custom fields read back as flat "custom.cf_<id>" keys. */
+export async function getLead(leadId: string): Promise<CloseResult<Record<string, unknown>>> {
+  return closeFetch<Record<string, unknown>>(`/lead/${encodeURIComponent(leadId)}/`, { method: "GET" });
+}
+
+/**
+ * Sets single custom fields by id WITHOUT touching the others, using Close's
+ * dotted `"custom.cf_<id>": value` update. (Sending `{"custom": {...}}`
+ * would replace the whole dict - see the header.) The caller should read the
+ * lead back to confirm, since a wrong key shape returns 200 and sets nothing.
+ */
+export async function setLeadCustomFields(leadId: string, fields: Record<string, string>): Promise<CloseResult> {
+  const body = Object.fromEntries(Object.entries(fields).map(([id, v]) => [`custom.${id}`, v]));
+  const res = await closeFetch(`/lead/${encodeURIComponent(leadId)}/`, { method: "PUT", body });
   return res.ok ? { ok: true, data: undefined } : res;
 }
