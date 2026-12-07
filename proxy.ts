@@ -44,7 +44,43 @@ const LOCALISED_PATHS = new Set([
   "termin", // /termin/danke, the Calendly redirect: lands in the visitor's language
 ]);
 
+/**
+ * Affiliate short links: sandeeprealestate.com/<slug> -> a page with UTM
+ * parameters, so every visitor an affiliate sends is attributed to them
+ * (WebinarJam reads the utm_* values; see components/webinar/WebinarJam.tsx).
+ *
+ * - Slugs match case-insensitively and with a trailing slash ("/WealthyWiseJim/").
+ * - The redirect is a 302, never permanent: the target can change without
+ *   the affiliate reposting, and browsers do not cache it.
+ * - Query parameters on the short link are kept, and win over the defaults,
+ *   so the affiliate can add e.g. ?utm_content=ig_story himself.
+ * - UTM values: lower case, no spaces (otherwise "Jim" and "jim" count as two
+ *   sources). Per the affiliate-tracking brief of 2026-12-06.
+ */
+const AFFILIATE_LINKS: Record<string, { path: string; utm: Record<string, string> }> = {
+  // Jimooth Mahendra (@wealthywisejim), webinar 13 Dec 2026.
+  wealthywisejim: {
+    path: "/en/webinar",
+    utm: { utm_source: "wealthywisejim", utm_medium: "affiliate", utm_campaign: "webinar_2026-12-13" },
+  },
+};
+
+function affiliateRedirect(request: NextRequest): NextResponse | null {
+  const slug = request.nextUrl.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
+  const link = Object.hasOwn(AFFILIATE_LINKS, slug) ? AFFILIATE_LINKS[slug] : undefined;
+  if (!link) return null;
+  const url = request.nextUrl.clone();
+  url.pathname = link.path;
+  const params = new URLSearchParams(link.utm);
+  request.nextUrl.searchParams.forEach((value, key) => params.set(key, value));
+  url.search = params.toString();
+  return NextResponse.redirect(url, 302);
+}
+
 export function proxy(request: NextRequest) {
+  const affiliate = affiliateRedirect(request);
+  if (affiliate) return affiliate;
+
   const { pathname, search, searchParams } = request.nextUrl;
 
   const allSegments = pathname.split("/").filter(Boolean);
