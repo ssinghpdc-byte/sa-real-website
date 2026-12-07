@@ -156,3 +156,31 @@
   .wb-why .lp-dark__stats { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ── WebinarJam sign-up button ────────────────────────────────────────── */
+/* Per the affiliate-tracking PDF: brand green, full width up to 420 px so it
+   fits a phone. WebinarJam's script only binds the click; it never restyles
+   `.wj-embed-button` (it restyles `.js-embed-button`, which we don't use). */
+.wb-wj { text-align: center; width: 100%; }
+.wb-wj__btn {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  min-height: 56px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  background: #1CA884;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: normal;
+  cursor: pointer;
+  transition: filter var(--duration-normal) var(--ease-standard), transform var(--duration-normal) var(--ease-standard);
+}
+.wb-wj__btn:hover { filter: brightness(.94); transform: translateY(-1px); }
+.wb-wj__btn:focus-visible { outline: 3px solid var(--near-black); outline-offset: 3px; }
+/* The hero copy column is left-aligned; keep its button flush with the text. */
+.lp-hero__copy .wb-wj__btn { margin-left: 0; }

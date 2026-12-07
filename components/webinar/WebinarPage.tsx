@@ -3,12 +3,12 @@ import type { Lang } from "@/lib/i18n";
 import { homeContent } from "@/content/home";
 import { WEBINAR_EVENT, webinarContent, webinarDate, webinarTime, type WebinarContent } from "@/content/webinar";
 import { Chart } from "@/components/sections/Hero";
-import { EbookDialog } from "@/components/sections/EbookDialog";
 import { StatRow } from "@/components/sections/StatRow";
 import { TrackRecord } from "@/components/sections/TrackRecord";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { LineIcon, SectionHeading, ICON_CHECK_CIRCLE, ICON_CLOCK, ICON_TAG } from "@/components/sections/parts";
 import { WebinarCountdown } from "./WebinarCountdown";
+import { WebinarJamButton, WebinarJamScript } from "./WebinarJam";
 import "@/components/sections/landing.css";
 import "./webinar.css";
 
@@ -20,8 +20,10 @@ import "./webinar.css";
  * Built from the home page's `lp-` pieces so it looks like the rest of the
  * site; only the webinar-specific blocks have their own `wb-` styles.
  *
- * Registration is the e-book dialog (name, email, phone + WhatsApp/SMS code)
- * pointed at `POST /api/webinar`, which writes the Close lead.
+ * Registration is WebinarJam (2026-12-07, per the affiliate-tracking PDF):
+ * every sign-up button is a WebinarJam embed button, so each registrant gets
+ * the personal live-room link, reminders and replay, and attendance is
+ * measured. WebinarJam -> Close runs in Make/Zapier, not here.
  */
 
 const AVATARS = [
@@ -40,19 +42,8 @@ const PAIN_ICONS = [
   "M12 3l8 4v6c0 4.5-3.2 7.6-8 8.9C7.2 20.6 4 17.5 4 13V7z", // shield
 ];
 
-function Register({ t, lang, block = false }: { t: WebinarContent; lang: Lang; block?: boolean }) {
-  return (
-    <EbookDialog
-      t={t.form}
-      cta={t.cta}
-      lang={lang}
-      block={block}
-      submitUrl="/api/webinar"
-      successPath="/webinar/danke"
-      pixelContentName={`Webinar: ${WEBINAR_EVENT.title}`}
-      icon="arrow"
-    />
-  );
+function Register({ t }: { t: WebinarContent }) {
+  return <WebinarJamButton label={t.cta} />;
 }
 
 export function WebinarPage({ lang }: { lang: Lang }) {
@@ -95,7 +86,7 @@ export function WebinarPage({ lang }: { lang: Lang }) {
 
             <WebinarCountdown startsAt={WEBINAR_EVENT.startsAt} endsAt={WEBINAR_EVENT.endsAt} t={t.countdown} label={t.hero.countdownLabel} />
 
-            <Register t={t} lang={lang} block />
+            <Register t={t} />
 
             <div className="lp-proof">
               <div className="lp-avatars" aria-hidden="true">
@@ -190,7 +181,7 @@ export function WebinarPage({ lang }: { lang: Lang }) {
             </aside>
           </div>
           <div className="lp-cta-row">
-            <Register t={t} lang={lang} />
+            <Register t={t} />
           </div>
         </div>
       </section>
@@ -264,11 +255,13 @@ export function WebinarPage({ lang }: { lang: Lang }) {
                 <dd>{t.final.priceValue}</dd>
               </div>
             </dl>
-            <Register t={t} lang={lang} block />
+            <Register t={t} />
           </div>
           <p className="lp-disclaimer">{t.final.disclaimer}</p>
         </div>
       </section>
+
+      <WebinarJamScript buttonText={t.cta} />
     </main>
   );
 }
