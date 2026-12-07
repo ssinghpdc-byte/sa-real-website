@@ -7,14 +7,14 @@
  * summer), never a bare date: the countdown compares against the visitor's
  * clock, wherever they are.
  *
- * Friday 11 December 2026, 11:00 Berlin time, as scheduled in WebinarJam
- * (confirmed 2026-12-07; the 2026-12-02 briefing had said Sunday 13 December).
+ * Sunday 13 December 2026, 11:00 Berlin time (confirmed 2026-12-07; the
+ * 2026-12-02 briefing gave the date, the start time came with WebinarJam).
  * About 90 minutes plus live Q&A, in English; the slot is two hours to cover
  * the Q&A. Keep this in step with the WebinarJam schedule.
  */
 export const WEBINAR_EVENT = {
-  startsAt: "2026-12-11T11:00:00+01:00",
-  endsAt: "2026-12-11T13:00:00+01:00",
+  startsAt: "2026-12-13T11:00:00+01:00",
+  endsAt: "2026-12-13T13:00:00+01:00",
   /** Working title (final title still to be approved by Sandeep). */
   title: "The 40 % Problem",
 } as const;
@@ -42,7 +42,7 @@ export function webinarDateShort(lang: "de" | "en"): string {
   }).format(new Date(WEBINAR_EVENT.startsAt));
 }
 
-/** "11.12.2026" - the date as Close's lead source shows it ("Webinar 11.12.2026"). */
+/** "13.12.2026" - the date as Close's lead source shows it ("Webinar 13.12.2026"). */
 export function webinarDateNumeric(): string {
   return new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: TIME_ZONE }).format(
     new Date(WEBINAR_EVENT.startsAt),

@@ -107,7 +107,7 @@ export async function POST(request: Request) {
       // own utm_source (if any) is kept in the note.
       utm_source: "Webinar",
       "Letzter Lead-Magnet": "Webinar",
-      // The briefing's lead source: "Webinar <date>", e.g. "Webinar 11.12.2026".
+      // The briefing's lead source: "Webinar <date>", e.g. "Webinar 13.12.2026".
       "Registrierungs-Lead-Magnet": `Webinar ${webinarDateNumeric()}`,
       "Webinar-Status": "Registriert",
       "Kampagnen-Kanal": "Webinar",
