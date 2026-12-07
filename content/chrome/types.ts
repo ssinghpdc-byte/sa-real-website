@@ -19,6 +19,8 @@ export type ChromeContent = {
     /** "Deals 🔥" nav item that opens the CSS-only dropdown. */
     dealsLabel: string;
     dropdownHeading: string;
+    /** Shown in place of the city for a sold deal in the dropdown. */
+    soldLabel: string;
     dropdownSeeAll: string;
     howItWorks: string;
     trackRecord: string;
@@ -29,16 +31,17 @@ export type ChromeContent = {
     logoAlt: string;
     /** Accessible name of the mobile menu button. */
     menu: string;
+    /** The home page's minimal header: the one line beside the logo. */
+    landingInfo: string;
+    /** The same line on /ebook, the e-book ad's landing page. */
+    landingInfoEbook: string;
+    /** The same line on /webinar; the date is appended from content/webinar/event.ts. */
+    landingInfoWebinar: string;
   };
 
   footer: {
     logoAlt: string;
     tagline: string;
-    companyHeading: string;
-    companyLinks: { label: string; href: string }[];
-    resourcesHeading: string;
-    resourcesLinks: { label: string; href: string }[];
-    legalHeading: string;
     impressum: string;
     datenschutz: string;
     agb: string;
@@ -49,6 +52,17 @@ export type ChromeContent = {
     badgeLocation: string;
     /** "All figures are examples and do not constitute guaranteed returns…" */
     disclaimer: string;
+  };
+
+  /** The marketing-cookie banner and the footer link that reopens it. */
+  consent: {
+    title: string;
+    text: string;
+    accept: string;
+    decline: string;
+    privacyLink: string;
+    /** Footer link that brings the banner back. */
+    settings: string;
   };
 
   langSwitch: {

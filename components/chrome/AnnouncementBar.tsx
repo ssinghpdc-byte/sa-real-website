@@ -12,7 +12,7 @@ export function AnnouncementBar({ lang }: { lang: Lang }) {
     <div
       className="sre-announce"
       style={{
-        background: "#000000",
+        background: "var(--black)",
         color: "#ffffff",
         fontFamily: "var(--font-mono)",
         fontSize: 12,

@@ -27,6 +27,15 @@ export const en = {
     countdownFooter: "Waiting list gets 48 hours first.",
   },
 
+  sold: {
+    pill: "Closed · Sold",
+    listNote: "All units are sold or reserved - reservations are no longer possible.",
+    cardEyebrow: "Status",
+    cardHeadline: "This offer is closed.",
+    cardBody: "All units are sold or reserved. Talk to us if you want in on the next building.",
+    cta: "Book a call for the next building",
+  },
+
   countdown: {
     elapsedEyebrow: "Reservation",
     elapsedHeadline: "Registration is now open.",

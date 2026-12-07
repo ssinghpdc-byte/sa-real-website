@@ -40,6 +40,8 @@ const LOCALISED_PATHS = new Set([
   "datenschutz",
   "agb",
   "danke",
+  "webinar",
+  "termin", // /termin/danke, the Calendly redirect: lands in the visitor's language
 ]);
 
 export function proxy(request: NextRequest) {

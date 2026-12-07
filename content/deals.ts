@@ -89,7 +89,9 @@ export type Deal = {
 export const DEALS: Deal[] = [
   {
     slug: "nuernberg-suedstadt",
-    status: "waitlist",
+    // Closed 2026-10-29: every unit is sold or reserved. The page stays up as a
+    // reference and renders its sold state (no waitlist, no reservation CTA).
+    status: "sold",
     dealOfTheWeek: true,
     city: { de: "Nürnberg", en: "Nuremberg" },
     district: { de: "Nürnberg · Südstadt", en: "Nuremberg · Südstadt" },
@@ -164,9 +166,12 @@ export const DEALS: Deal[] = [
   // here only once there is somewhere distinct for it to lead.
 ];
 
-/** Deals the nav dropdown lists — anything a visitor can act on today. */
+/**
+ * Deals the nav dropdown lists. Sold deals stay in it, labelled as sold, so
+ * the dropdown never renders empty while there is no open deal.
+ */
 export function navDeals(): Deal[] {
-  return DEALS.filter((d) => d.status !== "sold").slice(0, 6);
+  return [...DEALS.filter((d) => d.status !== "sold"), ...DEALS.filter((d) => d.status === "sold")].slice(0, 6);
 }
 
 /** The one deal /deal-of-the-week renders. */

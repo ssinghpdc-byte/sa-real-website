@@ -31,6 +31,15 @@ export const de = {
     countdownFooter: "Die Warteliste erhält 48 Stunden Vorsprung.",
   },
 
+  sold: {
+    pill: "Abgeschlossen · Verkauft",
+    listNote: "Alle Einheiten sind verkauft bzw. reserviert - eine Reservierung ist nicht mehr möglich.",
+    cardEyebrow: "Status",
+    cardHeadline: "Dieses Angebot ist abgeschlossen.",
+    cardBody: "Alle Einheiten sind verkauft bzw. reserviert. Sprechen Sie uns an, wenn Sie beim nächsten Objekt dabei sein möchten.",
+    cta: "Erstgespräch für das nächste Objekt",
+  },
+
   countdown: {
     elapsedEyebrow: "Reservierung",
     elapsedHeadline: "Die Anmeldung ist jetzt geöffnet.",

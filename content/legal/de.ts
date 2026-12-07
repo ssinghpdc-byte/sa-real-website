@@ -14,7 +14,7 @@ import type { LegalContent } from "./types";
  * different things about the same processing.
  */
 
-const STAND = "Stand: August 2026";
+const STAND = "Stand: November 2026";
 
 export const de = {
   impressum: {
@@ -81,7 +81,7 @@ export const de = {
           {
             heading: "Analyse-Tools und Tools von Drittanbietern",
             paragraphs: [
-              "Wir setzen derzeit keine Analyse- oder Tracking-Tools ein (z. B. Google Analytics, Meta-Pixel), um Ihr Nutzungsverhalten auszuwerten. Sollten künftig Analyse- oder Marketing-Tools zum Einsatz kommen, wird diese Datenschutzerklärung entsprechend angepasst und, soweit erforderlich, Ihre Einwilligung eingeholt.",
+              "Analyse-Tools wie Google Analytics setzen wir nicht ein. Nur wenn Sie im Cookie-Banner einwilligen, nutzen wir das Meta-Pixel, um den Erfolg unserer Werbeanzeigen auf Facebook und Instagram zu messen. Ohne Ihre Einwilligung wird es nicht geladen. Details finden Sie unten unter „Meta-Pixel“.",
             ],
           },
         ],
@@ -161,7 +161,7 @@ export const de = {
           {
             heading: "Cookies",
             paragraphs: [
-              "Unsere Website verwendet Cookies. Cookies sind kleine Datenpakete und richten auf Ihrem Endgerät keinen Schaden an. Wir verwenden derzeit ausschließlich technisch notwendige Cookies, die für den Betrieb der Website erforderlich sind - auf dieser Website ein Cookie, das die von Ihnen gewählte Sprache speichert. Sollten nicht technisch notwendige Cookies eingesetzt werden, holen wir vorab Ihre Einwilligung ein (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden und Cookies nur im Einzelfall erlauben. Näheres finden Sie in unserer Cookie-Richtlinie.",
+              "Unsere Website verwendet Cookies. Cookies sind kleine Datenpakete und richten auf Ihrem Endgerät keinen Schaden an. Technisch notwendig ist auf dieser Website ein Cookie, das die von Ihnen gewählte Sprache speichert. Nicht notwendige Cookies, nämlich die des Meta-Pixels, werden nur gesetzt, wenn Sie im Cookie-Banner eingewilligt haben (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden und Cookies nur im Einzelfall erlauben. Näheres finden Sie in unserer Cookie-Richtlinie.",
             ],
           },
           {
@@ -212,6 +212,14 @@ export const de = {
             heading: "Instagram-Einbettung (Laden per Klick)",
             paragraphs: [
               "Auf einer Seite dieser Website kann ein bei Instagram gehostetes Video angezeigt werden. Die Einbettung wird nicht automatisch geladen: Solange Sie sie nicht aktiv anklicken, wird nichts von Instagram abgerufen und es gelangen keine Daten an Meta. Mit dem Klick wird eine Verbindung zu Meta Platforms Ireland Ltd., 4 Grand Canal Square, Dublin 2, Irland, hergestellt; Meta erhält dabei Ihre IP-Adresse und kann Cookies setzen. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG - der Klick ist die Einwilligung und gilt für diesen einen Seitenaufruf.",
+            ],
+          },
+          {
+            heading: "Meta-Pixel (nur mit Einwilligung)",
+            paragraphs: [
+              "Wenn Sie im Cookie-Banner auf „Akzeptieren“ klicken, nutzen wir das Meta-Pixel der Meta Platforms Ireland Ltd., 4 Grand Canal Square, Dublin 2, Irland. Damit messen wir, welche unserer Anzeigen auf Facebook und Instagram zu Besuchen und Anfragen führen (z. B. die Anforderung des E-Books), und können Besuchern dieser Website später passende Anzeigen zeigen (Remarketing). Dabei werden Cookies (z. B. _fbp) gesetzt und Daten wie Ihre IP-Adresse, Browserinformationen, die aufgerufenen Seiten und solche Ereignisse an Meta übermittelt. Sind Sie bei Facebook oder Instagram angemeldet, kann Meta die Daten Ihrem Konto zuordnen. Fordern Sie über das Formular das E-Book an, melden wir dieses Ereignis zusätzlich direkt von unserem Server an Meta (Meta Conversions API), damit es auch bei aktivem Werbeblocker gezählt wird. Dabei übermitteln wir Ihren Namen, Ihre E-Mail-Adresse und Telefonnummer ausschließlich als Hashwert (SHA-256) sowie IP-Adresse und Browserkennung; Meta nutzt das nur, um das Ereignis einem Konto zuzuordnen. Auch das geschieht nur mit Ihrer Einwilligung.",
+              "Für die Erhebung und Übermittlung an Meta sind wir gemeinsam mit Meta verantwortlich (Art. 26 DSGVO); die Vereinbarung dazu ist der Meta-Nachtrag für gemeinsam Verantwortliche. Für die weitere Verarbeitung ist Meta allein verantwortlich. Meta kann Daten auch in die USA übermitteln; Meta ist nach dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen: https://www.facebook.com/privacy/policy/.",
+              "Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Ohne Einwilligung wird das Pixel nicht geladen. Sie können Ihre Einwilligung jederzeit über den Link „Cookie-Einstellungen“ unten auf jeder Seite widerrufen; die Pixel-Cookies werden dann gelöscht.",
             ],
           },
         ],
@@ -339,13 +347,15 @@ export const de = {
       {
         heading: "2. Wie wir Cookies einsetzen",
         paragraphs: [
-          "Wir setzen ausschließlich technisch notwendige Cookies ein, die für den ordnungsgemäßen Betrieb dieser Website erforderlich sind. Sie erheben keine personenbezogenen Daten zu Marketing- oder Analysezwecken; Analyse-Cookies, Marketing-Cookies oder Tracking-Cookies Dritter verwenden wir nicht. Sollte sich das ändern, aktualisieren wir diese Richtlinie und holen vor dem Setzen nicht notwendiger Cookies Ihre Einwilligung ein.",
+          "Wir setzen technisch notwendige Cookies ein, die für den ordnungsgemäßen Betrieb dieser Website erforderlich sind. Marketing-Cookies (das Meta-Pixel) setzen wir nur, wenn Sie im Cookie-Banner eingewilligt haben. Analyse-Cookies verwenden wir nicht.",
         ],
       },
       {
         heading: "3. Welche Cookies diese Website setzt",
         paragraphs: [
           "Es ist genau eines: ein Cookie mit dem Namen sre_lang, das nur gesetzt wird, wenn Sie die Sprache ausdrücklich wechseln, und Ihre Wahl („de“ oder „en“) für ein Jahr speichert, damit die Seite beim nächsten Besuch in dieser Sprache öffnet. Es enthält nichts weiter.",
+          "Ihre Entscheidung im Cookie-Banner speichern wir im lokalen Speicher Ihres Browsers (Eintrag sre_consent_v1, Wert „granted“ oder „denied“), damit der Banner nicht bei jedem Seitenaufruf erneut erscheint. Auch das ist technisch notwendig.",
+          "Nur mit Ihrer Einwilligung: die Cookies des Meta-Pixels, insbesondere _fbp (Meta, Speicherdauer bis zu 90 Tage) und, wenn Sie über eine Facebook- oder Instagram-Anzeige kommen, _fbc (Meta, bis zu 90 Tage). Sie dienen der Messung und Ausspielung von Werbung.",
           "Unser Bot-Schutz (Vercel BotID) und unser Hoster können darüber hinaus kurzlebige technische Cookies oder Tokens setzen, soweit diese für die Bereitstellung der Seite und den Schutz der Formulare vor automatisiertem Missbrauch erforderlich sind.",
         ],
       },
@@ -372,7 +382,7 @@ export const de = {
       {
         heading: "6. Einwilligung",
         paragraphs: [
-          "Da diese Website keine einwilligungsbedürftigen Cookies setzt, wird kein Cookie-Banner angezeigt. Die einzige Stelle, an der eine Einwilligung erforderlich ist, ist die oben beschriebene Instagram-Einbettung - dort ist der Klick zum Laden die Einwilligung, erteilt für den jeweiligen Seitenaufruf und niemals vorab unterstellt.",
+          "Beim ersten Besuch fragt ein Cookie-Banner, ob Sie dem Meta-Pixel zustimmen. „Akzeptieren“ und „Ablehnen“ sind gleichwertig; bis Sie zustimmen, wird nichts geladen. Ihre Wahl können Sie jederzeit über den Link „Cookie-Einstellungen“ unten auf jeder Seite ändern oder widerrufen. Für die Instagram-Einbettung gilt weiterhin: Der Klick zum Laden ist die Einwilligung, erteilt für den jeweiligen Seitenaufruf.",
         ],
       },
       {

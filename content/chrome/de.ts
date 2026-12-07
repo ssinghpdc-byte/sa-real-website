@@ -8,13 +8,14 @@ import type { ChromeContent } from "./types";
 export const de = {
   announcement: {
     // Eine Bandbreite, keine exakte Zahl — dieser String steht im HTML jeder Seite.
-    text: "Nürnberg Südstadt - 17 Einheiten, Sanierung im Kaufjahr abzugsfähig",
-    ctaLabel: "Zum Angebot",
+    text: "Nürnberg Südstadt - abgeschlossen, alle Einheiten verkauft bzw. reserviert",
+    ctaLabel: "Zum Objekt",
   },
 
   nav: {
     dealsLabel: "Angebote 🔥",
-    dropdownHeading: "Verfügbare Angebote",
+    dropdownHeading: "Angebote",
+    soldLabel: "Verkauft",
     dropdownSeeAll: "Zum Angebot der Woche",
     howItWorks: "So funktioniert's",
     trackRecord: "Erfolgsbilanz",
@@ -23,28 +24,15 @@ export const de = {
     bookConsultation: "Beratung vereinbaren",
     logoAlt: "Sandeep Real Estate",
     menu: "Menü",
+    landingInfo: "Kostenloses Strategiegespräch · 30 Min.",
+    landingInfoEbook: "Gratis E-Book · Sofort-Download",
+    landingInfoWebinar: "Kostenloses Live-Webinar",
   },
 
   footer: {
     logoAlt: "Sandeep Real Estate",
     tagline:
       "Langfristiger Vermögensaufbau durch sichere, steueroptimierte Immobilien in Deutschland.",
-    companyHeading: "Unternehmen",
-    // Jeder href hier muss auch ankommen. "/..." wird von SiteFooter mit der
-    // Sprache versehen. Über uns / Team / Karriere zeigten im Mock auf
-    // Abschnitte, die es nicht gibt.
-    companyLinks: [
-      { label: "So funktioniert's", href: "/#how" },
-      { label: "Erfolgsbilanz", href: "/#numbers" },
-      { label: "Der Ablauf", href: "/#pathway" },
-    ],
-    resourcesHeading: "Ressourcen",
-    resourcesLinks: [
-      { label: "Angebot der Woche", href: "/deal-of-the-week" },
-      { label: "Steuerbeispiel", href: "/#tax-example" },
-      { label: "Kundenstimmen", href: "/#testimonials" },
-    ],
-    legalHeading: "Rechtliches",
     impressum: "Impressum",
     datenschutz: "Datenschutz",
     agb: "Nutzungsbedingungen",
@@ -55,6 +43,15 @@ export const de = {
     badgeLocation: "München, Deutschland",
     disclaimer:
       "Alle Angaben sind Beispiele und stellen keine garantierten Renditen dar. Immobilieninvestitionen sind mit Risiken verbunden und erfordern eine individuelle Prüfung. Diese Website bietet keine Steuer-, Rechts- oder Anlageberatung.",
+  },
+
+  consent: {
+    title: "Cookies für Werbung",
+    text: "Mit Ihrer Einwilligung nutzen wir das Meta-Pixel (Meta Platforms Ireland Ltd.), um den Erfolg unserer Anzeigen zu messen und Ihnen passende Werbung auf Facebook und Instagram zu zeigen. Dabei werden Cookies gesetzt und Daten wie Ihre IP-Adresse an Meta übermittelt, gegebenenfalls auch in die USA. Ohne Ihre Einwilligung wird nichts geladen. Sie können Ihre Wahl jederzeit unter \u201eCookie-Einstellungen\u201c unten auf jeder Seite ändern.",
+    accept: "Akzeptieren",
+    decline: "Ablehnen",
+    privacyLink: "Datenschutzerklärung",
+    settings: "Cookie-Einstellungen",
   },
 
   langSwitch: {

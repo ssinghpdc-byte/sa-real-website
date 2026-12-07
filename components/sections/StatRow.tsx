@@ -1,17 +1,35 @@
-import { StatCard } from "@/components/ds";
 import type { HomeContent } from "@/content/home";
 
-/** The 4-across StatCard row directly under the hero. */
+/**
+ * The full-bleed band straight under the hero. On the reference it is a
+ * moving strip of press logos; we have no press or partner logos cleared for
+ * use yet, so the strip carries the four headline numbers. When logos arrive
+ * they replace `items` and the strip keeps working unchanged.
+ *
+ * The list is rendered twice and the track slides by exactly half its width,
+ * which makes the loop seamless. The second copy is aria-hidden so screen
+ * readers hear each figure once.
+ */
 export function StatRow({ t }: { t: HomeContent["statsRow"] }) {
   const items = [t.transactionVolume, t.investors, t.partners, t.guided];
 
+  const list = (hidden: boolean) => (
+    <ul className="lp-marquee__list" aria-hidden={hidden || undefined}>
+      {items.map((item) => (
+        <li key={item.label} className="lp-marquee__item">
+          <strong>{item.value}</strong>
+          <span>{item.label}</span>
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
-    <div style={{ maxWidth: 1280, margin: "0 auto", padding: "24px var(--gutter) 0" }}>
-      <div className="sre-autofit" style={{ ["--min" as string]: "200px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 32 }}>
-        {items.map((item) => (
-          <StatCard key={item.label} label={item.label} value={item.value} />
-        ))}
+    <section className="lp-marquee" aria-label={items.map((i) => `${i.value} ${i.label}`).join(", ")}>
+      <div className="lp-marquee__track">
+        {list(false)}
+        {list(true)}
       </div>
-    </div>
+    </section>
   );
 }

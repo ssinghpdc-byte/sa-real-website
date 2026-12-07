@@ -9,13 +9,19 @@ import type { HomeContent } from "./types";
  * should sanity-check before launch (see the report for the full list).
  */
 export const de = {
+  cta: "Ja, ich will mein kostenloses Strategiegespräch!",
+
   hero: {
+    badge: "Kostenloses Strategiegespräch",
     eyebrow: "Über 20.000 Investoren und Fachkräfte folgen uns",
-    heading: "Strukturierte Immobilieninvestments in Deutschland",
-    subheading: "Für internationale Fachkräfte",
-    body: "Wir helfen Expats und internationalen Fachkräften, durch steuerlich durchdachte, strukturierte Immobilieninvestments langfristig Vermögen aufzubauen - auf dem deutschen Markt.",
-    ctaPrimary: "Kostenloses Strategiegespräch vereinbaren",
-    ctaSecondary: "Mehr erfahren",
+    heading: "Wie Sie als Expat",
+    headingAccent: "mit Immobilien Steuern sparen",
+    headingTail: "und Vermögen aufbauen",
+    subheading: "... begleitet von der ersten Frage bis zum Notartermin.",
+    chips: ["30 Minuten", "Unverbindlich", "100 % kostenlos"],
+    instagram: { handle: "@realestate.sandeep_", followers: "26.000+", label: "Follower auf Instagram" },
+    ebookBadge: "Gratis E-Book für Expats",
+    ebookChips: ["100 % kostenlos", "Sofort-Download", "Rechenbeispiele 2026"],
     portraitAlt: "Sandeep, lizenzierter Immobilienmakler",
     verifiedTitle: "Verifizierter Experte",
     verifiedSubtitle: "Lizenzierter Immobilienmakler",
@@ -35,9 +41,11 @@ export const de = {
 
   reel: {
     eyebrow: "Einführung",
-    heading: "Zwei Minuten dazu, wie wir arbeiten.",
-    body: "Sandeep erklärt den Ablauf, die Zahlen, auf die wir bestehen, und für wen das hier nicht geeignet ist.",
-    embedTitle: "Vorstellungs-Reel von Sandeep Real Estate",
+    watermark: "IMMOBILIEN",
+    heading: "Warum",
+    headingAccent: "Deutschland?",
+    body: "Mehr Menschen wohnen zur Miete als fast überall sonst in Europa, und es wird zu wenig gebaut. Sandeep erklärt, warum das den deutschen Immobilienmarkt für Investoren so interessant macht.",
+    embedTitle: "Reel von Sandeep Real Estate: Warum Deutschland?",
     embedLabel: "Instagram-Reel",
     embedNotice:
       "Beim Laden dieses Reels stellt Ihr Browser eine Verbindung zu Instagram (Meta Platforms Ireland Ltd.) her, wodurch Daten an Meta übertragen werden können.",
@@ -48,7 +56,10 @@ export const de = {
 
   howItWorks: {
     eyebrow: "So funktioniert's",
-    heading: "Drei Dinge, die wir klären, bevor Sie irgendetwas unterschreiben.",
+    heading: "Drei Dinge, die wir klären,",
+    headingAccent: "bevor Sie irgendetwas unterschreiben.",
+    intro:
+      "Im kostenlosen Strategiegespräch rechnen wir Ihre Situation konkret durch - netto, steuerlich und bis zum Notartermin.",
     cards: [
       {
         heading: "Steuerliche Modellierung vor dem Kauf",
@@ -70,7 +81,9 @@ export const de = {
 
   trackRecord: {
     eyebrow: "Erfolgsbilanz",
-    heading: "Zahlen, für die wir schriftlich einstehen.",
+    heading: "Zahlen, für die wir",
+    headingAccent: "schriftlich einstehen.",
+    bandWords: ["Strukturiert.", "Transparent.", "Begleitet."],
     stats: [
       { label: "Durchschnittliche Nettorendite", value: "4,6 %", sublabel: "Über alle Fertigstellungen 2026" },
       { label: "Median bis zum Notartermin", value: "21 Tage", sublabel: "Ab dem ersten Gespräch" },
@@ -81,7 +94,8 @@ export const de = {
 
   pathway: {
     eyebrow: "Der Prozess",
-    heading: "The Expat Property Pathway™",
+    heading: "The Expat Property",
+    headingAccent: "Pathway™",
     intro:
       "Ein durchgängiges, bewährtes System für Expats, die in deutsche Immobilien investieren - von der Strategie bis zum Eigentum.",
     steps: [
@@ -110,14 +124,71 @@ export const de = {
         body: "Mit dem Notartermin endet die Reise nicht. Wir begleiten Sie bei Übergabe, Mietersuche und den nächsten Schritten. Der Kauf ist der Anfang, nicht das Ende.",
       },
     ],
-    photoAlt: "Sanierte Wohnung, Beispielobjekt",
+    photoAlt: "Sandeep am Schachbrett",
     yearsLabel: "Jahre Erfahrung in der Immobilienbranche",
     yearsValue: "12",
   },
 
+  ebook: {
+    badgeTop: "Gratis",
+    badgeBottom: "E-Book",
+    coverAlt: "Cover des E-Books \u201eReal Estate Instead of Taxes\u201c von Sandeep Singh",
+    heading: "Holen Sie sich das kostenlose E-Book",
+    headingAccent: "\u201eReal Estate Instead of Taxes\u201c",
+    body: "Wie Blue-Card-Inhaber und internationale Fachkräfte ihre deutsche Steuerlast legal in eigene Immobilien verwandeln - mit echten Rechenbeispielen zum Steuertarif 2026.",
+    points: [
+      "Warum Expats mit gutem Gehalt so früh den 42-%-Steuersatz erreichen.",
+      "Abschreibung, Zinsen und Sanierung: die drei größten Steuerhebel.",
+      "Was mit Ihrer Immobilie passiert, wenn Sie Deutschland wieder verlassen.",
+    ],
+    noteTitle: "Gut zu wissen",
+    noteBody: "Das E-Book ist auf Englisch. Vereinfachte Beispiele, keine individuelle Steuerberatung.",
+    cta: "Ja, ich will das kostenlose E-Book!",
+    form: {
+      title: "Ihr kostenloses E-Book",
+      intro: "Tragen Sie sich ein - danach können Sie das E-Book sofort herunterladen.",
+      nameLabel: "Name",
+      namePlaceholder: "Alex Meyer",
+      emailLabel: "E-Mail",
+      emailPlaceholder: "sie@unternehmen.de",
+      phoneLabel: "Telefon",
+      phonePlaceholder: "151 23456789",
+      phoneCountryLabel: "Ländervorwahl",
+      codeTitle: "Bitte bestätigen Sie Ihre Nummer",
+      codeIntro: "Wir haben Ihnen einen 6-stelligen Code per {channel} an {phone} geschickt.",
+      codeLabel: "Code",
+      codeSubmit: "Bestätigen und E-Book öffnen",
+      codePending: "Wird geprüft …",
+      codeResend: "Neuen Code senden",
+      codeResent: "Neuer Code ist unterwegs.",
+      codeViaSms: "Kein Code? Per SMS senden",
+      codeChangeNumber: "Nummer ändern",
+      codeAttemptsLeft: "Noch {n} Versuche.",
+      channelNames: { whatsapp: "WhatsApp", sms: "SMS", email: "E-Mail", telegram: "Telegram", voice: "Anruf" },
+      privacy: "Wir schicken Ihnen das E-Book zusätzlich per E-Mail und dürfen uns zu Ihrer Anfrage bei Ihnen melden. Mehr in der",
+      privacyLink: "Datenschutzerklärung",
+      submit: "E-Book jetzt herunterladen",
+      pending: "Einen Moment …",
+      close: "Schließen",
+      errorBody: "Das hat nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@sa-real.de.",
+      fieldErrors: {
+        required: "Pflichtfeld",
+        invalid_email: "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+        invalid_phone: "Bitte geben Sie eine gültige Telefonnummer ein",
+        invalid_code: "Bitte geben Sie den 6-stelligen Code ein",
+        incorrect_code: "Der Code stimmt nicht.",
+        expired: "Der Code ist abgelaufen. Bitte fordern Sie einen neuen an.",
+        attempts_exhausted: "Zu viele Versuche. Bitte fordern Sie einen neuen Code an.",
+        rate_limited: "Zu viele Anfragen. Bitte versuchen Sie es in ein paar Minuten erneut.",
+        generic: "Bitte überprüfen Sie Ihre Angaben",
+      },
+    },
+  },
+
   dealBand: {
     eyebrow: "Angebot der Woche",
-    heading: "Jede Woche ein Objekt, zuerst für die Warteliste.",
+    heading: "Jede Woche ein Objekt,",
+    headingAccent: "zuerst für die Warteliste.",
     bodyPrefix: "Diese Woche:",
     bodyMiddle: "Preise",
     ctaLabel: "Zum Angebot der Woche",
@@ -127,11 +198,15 @@ export const de = {
       { label: "Exakter Kaufpreis" },
     ],
     lockedCaption: "Vollständige Zahlen im Erstgespräch",
+    soldTag: "Verkauft",
+    soldBody: "Angebot abgeschlossen - alle Einheiten sind verkauft bzw. reserviert. Das nächste Objekt geht wieder zuerst an die Warteliste.",
+    soldCta: "Zum abgeschlossenen Objekt",
   },
 
   taxExample: {
     eyebrow: "Rechenbeispiel",
-    heading: "Zwei Personen, gleiches Gehalt. Eine zahlt deutlich weniger Steuern.",
+    heading: "Zwei Personen, gleiches Gehalt.",
+    headingAccent: "Eine zahlt deutlich weniger Steuern.",
     personA: {
       label: "Person A · ohne Immobilie",
       salaryLabel: "Gehalt",
@@ -160,14 +235,52 @@ export const de = {
       taxSavedNote: "plus der Wertzuwachs der Immobilie",
     },
     closingLine: "Das sind 1.500 € im Monat - allein durch den Besitz einer Anlageimmobilie.",
-    ctaLabel: "Für mein Einkommen durchrechnen lassen",
     disclaimer:
       "Illustratives Beispiel, keine Steuerberatung. Ihre tatsächlichen Zahlen hängen von Einkommen, Steuerklasse und der jeweiligen Immobilie ab.",
   },
 
+  beforeAfter: {
+    eyebrow: "Der Unterschied",
+    heading: "Immobilien kaufen als Expat:",
+    headingAccent: "allein oder begleitet.",
+    beforeTitle: "Ohne Begleitung",
+    afterTitle: "Mit Sandeep Real Estate",
+    before: [
+      "Sie zahlen hohe Steuern und wissen nicht, was eine Anlageimmobilie daran ändern würde.",
+      "Ihr Erspartes liegt auf dem Konto und arbeitet nicht für Sie.",
+      "Sie wissen nicht, welche Bank internationales Einkommen überhaupt finanziert.",
+      "Exposés nennen Bruttorenditen - was netto übrig bleibt, bleibt unklar.",
+      "Notar, Grunderwerbsteuer und ein Kaufvertrag auf Deutsch wirken undurchsichtig.",
+      "Sie suchen allein und sehen nur, was auf den Portalen steht.",
+    ],
+    after: [
+      "Sie sehen vor dem Kauf, was die AfA-Abschreibung bei Ihrem Einkommen bewirkt.",
+      "Sie haben eine klare Strategie für Ziele, Zeithorizont, Budget und Risiko.",
+      "Sie sprechen mit Banken, die Erfahrung mit Expats haben.",
+      "Jede Rendite wird netto ausgewiesen, nach Nebenkosten und Verwaltung.",
+      "Wir bereiten den Notartermin vor und erklären jeden Schritt verständlich.",
+      "Sie erhalten Zugang zu Objekten am und abseits des freien Marktes.",
+    ],
+  },
+
+  gallery: {
+    eyebrow: "Einblicke",
+    heading: "So sehen sanierte",
+    headingAccent: "Objekte bei uns aus.",
+    intro: "Aufnahmen aus Wohnungen nach der Sanierung - neue Böden, neue Bäder, neue Küchen.",
+    photos: [
+      { src: "/assets/property-kitchen.jpg", alt: "Neue Einbauküche mit Holzboden nach der Sanierung", caption: "Küche" },
+      { src: "/assets/property-hallway.jpg", alt: "Flur mit Fischgrätparkett und sichtbaren Holzbalken", caption: "Flur" },
+      { src: "/assets/property-shower.jpg", alt: "Neues Duschbad mit Glasabtrennung", caption: "Duschbad" },
+      { src: "/assets/property-attic-bath.jpg", alt: "Bad unter der Dachschräge mit Glasdusche", caption: "Bad im Dachgeschoss" },
+    ],
+  },
+
   testimonials: {
     eyebrow: "Kundenstimmen",
-    heading: "Was Käufer nach dem Notartermin sagen.",
+    heading: "Was Käufer nach dem",
+    headingAccent: "Notartermin sagen.",
+    intro: "Echte Käufer. Echte Objekte. Echte Notartermine.",
     items: [
       {
         initial: "D",
@@ -239,8 +352,11 @@ export const de = {
 
   contact: {
     eyebrow: "Nächster Schritt",
-    heading: "Dreißig Minuten, unverbindlich.",
+    watermark: "STRATEGIE",
+    heading: "Dreißig Minuten,",
+    headingAccent: "unverbindlich.",
     body: "Wir schauen uns Ihr Einkommen, Ihr Eigenkapital an und was sich damit realistisch umsetzen lässt.",
+    photoAlt: "Sandeep im Anzug vor einem Bürogebäude",
     firstNameLabel: "Vorname",
     firstNamePlaceholder: "Alex",
     lastNameLabel: "Nachname",

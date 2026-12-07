@@ -10,7 +10,7 @@ import type { HomeContent } from "@/content/home";
  */
 export function TrustLogos({ t }: { t: HomeContent["trust"] }) {
   return (
-    <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 var(--gutter)" }}>
+    <div className="lp-wrap" style={{ borderBottom: "1px solid var(--card-border)" }}>
       <TrustLogoStrip caption={t.caption} logos={t.logos} />
     </div>
   );

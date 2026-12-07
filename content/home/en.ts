@@ -2,13 +2,19 @@ import type { HomeContent } from "./types";
 
 /** English copy, carried over from the design mock (bands/testimonials verbatim). */
 export const en = {
+  cta: "Yes, I want my free strategy call!",
+
   hero: {
+    badge: "Free strategy call",
     eyebrow: "Followed by 20,000+ Investors & Professionals",
-    heading: "Structured Real Estate Investing in Germany",
-    subheading: "For International Professionals",
-    body: "We help expats and international professionals build long-term wealth through tax-aware, structured property investments in the German real estate market.",
-    ctaPrimary: "Book Your Free Strategy Call",
-    ctaSecondary: "Learn More",
+    heading: "How expats",
+    headingAccent: "save tax with property",
+    headingTail: "and build long-term wealth",
+    subheading: "... guided from the first question to the notary.",
+    chips: ["30 minutes", "No obligation", "100% free"],
+    instagram: { handle: "@realestate.sandeep_", followers: "26,000+", label: "followers on Instagram" },
+    ebookBadge: "Free e-book for expats",
+    ebookChips: ["100% free", "Instant download", "2026 worked examples"],
     portraitAlt: "Sandeep, licensed real estate agent",
     verifiedTitle: "Verified Expert",
     verifiedSubtitle: "Licensed Real Estate Agent",
@@ -28,9 +34,11 @@ export const en = {
 
   reel: {
     eyebrow: "Introduction",
-    heading: "Two minutes on how we work.",
-    body: "Sandeep explains the process, the numbers we insist on, and who this is not for.",
-    embedTitle: "Sandeep Real Estate introduction reel",
+    watermark: "PROPERTY",
+    heading: "Why",
+    headingAccent: "Germany?",
+    body: "More people rent here than almost anywhere else in Europe, and too little gets built. Sandeep explains why that makes German property so interesting for investors.",
+    embedTitle: "Sandeep Real Estate reel: Why Germany?",
     embedLabel: "Instagram reel",
     embedNotice:
       "Loading this reel connects your browser to Instagram (Meta Platforms Ireland Ltd.), which may transfer data to Meta.",
@@ -41,7 +49,10 @@ export const en = {
 
   howItWorks: {
     eyebrow: "How it works",
-    heading: "Three things we do before you sign anything.",
+    heading: "Three things we do",
+    headingAccent: "before you sign anything.",
+    intro:
+      "In the free strategy call we work through your situation in concrete numbers - net, after tax, and all the way to the notary.",
     cards: [
       {
         heading: "Tax modelling before you buy",
@@ -63,7 +74,9 @@ export const en = {
 
   trackRecord: {
     eyebrow: "Track record",
-    heading: "Numbers we are willing to put in writing.",
+    heading: "Numbers we are willing",
+    headingAccent: "to put in writing.",
+    bandWords: ["Structured.", "Transparent.", "Guided."],
     stats: [
       { label: "Average net yield", value: "4.6%", sublabel: "Across 2026 completions" },
       { label: "Median time to notary", value: "21 days", sublabel: "From first call" },
@@ -74,7 +87,8 @@ export const en = {
 
   pathway: {
     eyebrow: "The process",
-    heading: "The Expat Property Pathway™",
+    heading: "The Expat Property",
+    headingAccent: "Pathway™",
     intro:
       "A proven end-to-end system for expats investing in German real estate, from strategy to ownership.",
     steps: [
@@ -103,24 +117,85 @@ export const en = {
         body: "The journey doesn't end at the notary. We support you with handover coordination, tenant setup, and next-steps guidance. Ownership is the beginning, not the end.",
       },
     ],
-    photoAlt: "Renovated apartment, sample property",
+    photoAlt: "Sandeep at a chessboard",
     yearsLabel: "Years of experience in real estate",
     yearsValue: "12",
   },
 
+  ebook: {
+    badgeTop: "Free",
+    badgeBottom: "e-book",
+    coverAlt: "Cover of the e-book \u201cReal Estate Instead of Taxes\u201d by Sandeep Singh",
+    heading: "Get the free e-book",
+    headingAccent: "\u201cReal Estate Instead of Taxes\u201d",
+    body: "How Blue Card holders and international professionals legally turn their German tax bill into property they own - with real worked examples on the 2026 tax tariff.",
+    points: [
+      "Why expats on good salaries hit the 42% tax rate so early.",
+      "Depreciation, interest and renovation: the three biggest tax levers.",
+      "What happens to your property if you leave Germany again.",
+    ],
+    noteTitle: "Good to know",
+    noteBody: "Simplified examples, not individual tax advice.",
+    cta: "Yes, I want the free e-book!",
+    form: {
+      title: "Your free e-book",
+      intro: "Leave your details - then download the e-book straight away.",
+      nameLabel: "Name",
+      namePlaceholder: "Alex Meyer",
+      emailLabel: "Email",
+      emailPlaceholder: "you@company.com",
+      phoneLabel: "Phone",
+      phonePlaceholder: "151 23456789",
+      phoneCountryLabel: "Country code",
+      codeTitle: "Please confirm your number",
+      codeIntro: "We sent a 6-digit code by {channel} to {phone}.",
+      codeLabel: "Code",
+      codeSubmit: "Confirm and open the e-book",
+      codePending: "Checking …",
+      codeResend: "Send a new code",
+      codeResent: "A new code is on its way.",
+      codeViaSms: "No code? Send it by SMS",
+      codeChangeNumber: "Change number",
+      codeAttemptsLeft: "{n} attempts left.",
+      channelNames: { whatsapp: "WhatsApp", sms: "SMS", email: "email", telegram: "Telegram", voice: "phone call" },
+      privacy: "We'll also send you the e-book by email and may get in touch about your request. More in our",
+      privacyLink: "privacy policy",
+      submit: "Download the e-book now",
+      pending: "One moment …",
+      close: "Close",
+      errorBody: "That didn't work. Please try again or email us at info@sa-real.de.",
+      fieldErrors: {
+        required: "Required",
+        invalid_email: "Please enter a valid email address",
+        invalid_phone: "Please enter a valid phone number",
+        invalid_code: "Please enter the 6-digit code",
+        incorrect_code: "That code isn't right.",
+        expired: "The code has expired. Please request a new one.",
+        attempts_exhausted: "Too many attempts. Please request a new code.",
+        rate_limited: "Too many requests. Please try again in a few minutes.",
+        generic: "Please check your details",
+      },
+    },
+  },
+
   dealBand: {
     eyebrow: "Deal of the week",
-    heading: "One building a week, released to the waiting list first.",
+    heading: "One building a week,",
+    headingAccent: "released to the waiting list first.",
     bodyPrefix: "This week:",
     bodyMiddle: "prices",
     ctaLabel: "See deal of the week",
     lockedRows: [{ label: "Monthly rent" }, { label: "Tax saving p.a." }, { label: "Exact purchase price" }],
     lockedCaption: "Full figures in your first call",
+    soldTag: "Sold",
+    soldBody: "Offer closed - all units are sold or reserved. The next building goes to the waiting list first again.",
+    soldCta: "See the closed offer",
   },
 
   taxExample: {
     eyebrow: "Worked example",
-    heading: "Two people, same salary. One pays far less tax.",
+    heading: "Two people, same salary.",
+    headingAccent: "One pays far less tax.",
     personA: {
       label: "Person A · no property",
       salaryLabel: "Salary",
@@ -149,14 +224,52 @@ export const en = {
       taxSavedNote: "plus the property gain",
     },
     closingLine: "That is €1,500 a month, from owning one investment property.",
-    ctaLabel: "Model this on my income",
     disclaimer:
       "Illustrative example, not tax advice. Your figures depend on income, tax band and the property itself.",
   },
 
+  beforeAfter: {
+    eyebrow: "The difference",
+    heading: "Buying property as an expat:",
+    headingAccent: "on your own, or guided.",
+    beforeTitle: "On your own",
+    afterTitle: "With Sandeep Real Estate",
+    before: [
+      "You pay high taxes and don't know what an investment property would change.",
+      "Your savings sit in an account and don't work for you.",
+      "You don't know which bank will finance international income at all.",
+      "Exposés quote gross yields - what is left net stays unclear.",
+      "The notary, Grunderwerbsteuer and a contract in German feel opaque.",
+      "You search alone and only see what the portals show.",
+    ],
+    after: [
+      "Before you buy, you see what AfA depreciation does to your income.",
+      "You have a clear strategy for goals, timeline, budget and risk.",
+      "You talk to banks that are experienced with expats.",
+      "Every yield is stated net, after Nebenkosten and management.",
+      "We prepare the notary appointment and explain every step plainly.",
+      "You get access to on- and off-market properties.",
+    ],
+  },
+
+  gallery: {
+    eyebrow: "A look inside",
+    heading: "What a refurbished",
+    headingAccent: "property looks like.",
+    intro: "Photos from apartments after refurbishment - new floors, new bathrooms, new kitchens.",
+    photos: [
+      { src: "/assets/property-kitchen.jpg", alt: "New fitted kitchen with wooden floor after refurbishment", caption: "Kitchen" },
+      { src: "/assets/property-hallway.jpg", alt: "Hallway with herringbone parquet and exposed timber beams", caption: "Hallway" },
+      { src: "/assets/property-shower.jpg", alt: "New shower room with glass enclosure", caption: "Shower room" },
+      { src: "/assets/property-attic-bath.jpg", alt: "Attic bathroom with glass shower under the sloped ceiling", caption: "Attic bathroom" },
+    ],
+  },
+
   testimonials: {
     eyebrow: "Client stories",
-    heading: "What buyers say after the notary.",
+    heading: "What buyers say",
+    headingAccent: "after the notary.",
+    intro: "Real buyers. Real properties. Real notary appointments.",
     items: [
       {
         initial: "D",
@@ -228,8 +341,11 @@ export const en = {
 
   contact: {
     eyebrow: "Next step",
-    heading: "Thirty minutes, no obligation.",
+    watermark: "STRATEGY",
+    heading: "Thirty minutes,",
+    headingAccent: "no obligation.",
     body: "We look at your income, your equity and what that actually buys.",
+    photoAlt: "Sandeep in a suit outside an office building",
     firstNameLabel: "First name",
     firstNamePlaceholder: "Alex",
     lastNameLabel: "Last name",

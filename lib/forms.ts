@@ -1,6 +1,6 @@
 /**
- * Shared server-side plumbing for the two lead-capture forms (Home
- * consultation, Deal of the Week waitlist): zod schemas, a honeypot check, a
+ * Shared server-side plumbing for the lead-capture forms (Home
+ * consultation, Deal of the Week waitlist, e-book download): zod schemas, a honeypot check, a
  * best-effort in-memory rate limiter, and the "never lose a lead" fallback
  * log. See `plans/sa-website-nextjs-vercel-port.md` → "Forms → Brevo".
  *
@@ -8,7 +8,9 @@
  */
 
 import "server-only";
+import { after } from "next/server";
 import { z } from "zod";
+import { sendAlertEmail } from "@/lib/brevo";
 import { LOCALES, type Lang } from "@/lib/i18n";
 import { dealBySlug } from "@/content/deals";
 
@@ -25,6 +27,10 @@ export type FormErrorCode =
   | "required"
   | "invalid_email"
   | "invalid_phone"
+  | "invalid_code"
+  | "incorrect_code"
+  | "expired"
+  | "attempts_exhausted"
   | "invalid_enum"
   | "invalid_deal"
   | "too_long"
@@ -122,6 +128,61 @@ export const waitlistSchema = z.object({
 
 export type WaitlistInput = z.infer<typeof waitlistSchema>;
 
+// ---------------------------------------------------------------------------
+// E-book form (Home e-book dialog)
+// ---------------------------------------------------------------------------
+
+const utmValue = z.string().trim().max(200).optional();
+
+/**
+ * E.164 (`+4915123456789`): what Bird Verify and Close both want. The form
+ * builds it from the country picker and the number; spaces and dashes are
+ * stripped here so a stray one never fails validation.
+ */
+const e164Schema = z
+  .string()
+  .transform((v) => v.replace(/[\s\-().]/g, ""))
+  .pipe(z.string().regex(/^\+[1-9]\d{6,14}$/));
+
+/** One name field on purpose: a lead magnet asks for as little as it can. */
+/** Meta Pixel context sent by a lead form; see lib/meta-capi.ts. */
+const metaSchema = z
+  .object({
+    consent: z.boolean(),
+    eventId: z.string().max(64),
+    fbp: z.string().max(200).optional(),
+    fbc: z.string().max(500).optional(),
+    url: z.string().max(2000).optional(),
+  })
+  .optional();
+
+export const ebookSchema = z.object({
+  name: z.string().trim().min(1).max(120),
+  email: emailSchema,
+  phone: e164Schema,
+  lang: langSchema,
+  /** UTM tags from the ad link the visitor arrived on, if any. */
+  utm: z
+    .object({ source: utmValue, medium: utmValue, campaign: utmValue, term: utmValue, content: utmValue })
+    .optional(),
+  /** The phone code from step 2; required whenever Bird Verify is on. */
+  code: z.string().trim().regex(/^\d{4,8}$/).optional(),
+  /** Code request only: "sms" moves to the next channel instead of resending. */
+  action: z.enum(["send", "sms"]).optional(),
+  website: honeypotSchema,
+  meta: metaSchema,
+});
+
+export type EbookInput = z.infer<typeof ebookSchema>;
+
+export function parseEbook(body: unknown): { ok: true; data: EbookInput } | { ok: false; errors: FormErrors } {
+  const parsed = ebookSchema.safeParse(body);
+  if (!parsed.success) {
+    return { ok: false, errors: zodErrorsToFieldErrors(parsed.error) };
+  }
+  return { ok: true, data: parsed.data };
+}
+
 /**
  * Runs the zod schema and, for the waitlist form only, the extra check zod
  * can't express on its own: `dealId` must resolve to a real entry in
@@ -161,6 +222,7 @@ function zodErrorsToFieldErrors(error: z.ZodError): FormErrors {
 function codeForIssue(issue: z.core.$ZodIssue, field: string): FormErrorCode {
   if (field === "email") return "invalid_email";
   if (field === "phone") return "invalid_phone";
+  if (field === "code") return "invalid_code";
   if (field === "goal" || field === "equityBand") return "invalid_enum";
   if (issue.code === "too_big") return "too_long";
   if (issue.code === "invalid_type" && "input" in issue && (issue.input === undefined || issue.input === "")) {
@@ -298,6 +360,10 @@ export function brevoConfigPresence(): Record<string, unknown> {
     "BREVO_LIST_ID_WAITLIST",
     "BREVO_DOI_TEMPLATE_ID_CONSULTATION",
     "BREVO_DOI_TEMPLATE_ID_WAITLIST",
+    "BREVO_TEMPLATE_ID_EBOOK",
+    "BREVO_TEMPLATE_ID_WEBINAR",
+    "CLOSE_API_KEY",
+    "BIRD_API_KEY",
     "NEXT_PUBLIC_SITE_URL",
   ];
   const present: Record<string, boolean> = {};
@@ -315,27 +381,43 @@ export function brevoConfigPresence(): Record<string, unknown> {
 }
 
 export function logLeadFallback(params: {
-  route: "consultation" | "waitlist";
+  route: "consultation" | "waitlist" | "ebook" | "webinar";
   lang: Lang;
   payload: Record<string, unknown>;
   brevoStatus: number;
   brevoBody: unknown;
 }): void {
-   
-  console.error(
-    "[LEAD-FALLBACK]",
-    JSON.stringify({
-      route: params.route,
-      lang: params.lang,
-      at: new Date().toISOString(),
-      payload: params.payload,
-      config: brevoConfigPresence(),
-      brevoStatus: params.brevoStatus,
-      brevoBody: params.brevoBody,
-    }),
-  );
-  // TODO(alerting): page/notify someone here (Slack webhook, Sentry
-  // captureMessage, etc.) so a Brevo outage gets noticed same-day instead of
-  // being discovered by grepping logs after a lead complains they never
-  // heard back.
+  const record = {
+    route: params.route,
+    lang: params.lang,
+    at: new Date().toISOString(),
+    payload: params.payload,
+    config: brevoConfigPresence(),
+    brevoStatus: params.brevoStatus,
+    brevoBody: params.brevoBody,
+  };
+  console.error("[LEAD-FALLBACK]", JSON.stringify(record));
+
+  // Vercel keeps runtime logs for an hour on this plan, so the log line alone
+  // is not a safe copy of the lead. Email it too, after the response so the
+  // visitor never waits on it. If Brevo itself is the thing that is down,
+  // this fails as well and only the log line remains.
+  after(async () => {
+    const p = params.payload;
+    const who = [p.name, p.email].filter(Boolean).join(" - ") || "unknown visitor";
+    const sent = await sendAlertEmail({
+      subject: `[Website] Lead not saved: ${params.route} - ${who}`,
+      text: [
+        "A website form submission did not land where it should. Please add this person by hand.",
+        "",
+        `Form: ${params.route} (${params.lang.toUpperCase()})`,
+        `Time: ${record.at}`,
+        ...Object.entries(p).map(([k, v]) => `${k}: ${typeof v === "string" ? v : JSON.stringify(v)}`),
+        "",
+        `Upstream status: ${params.brevoStatus}`,
+        `Upstream answer: ${JSON.stringify(params.brevoBody)}`,
+      ].join("\n"),
+    });
+    if (!sent.ok) console.error("[LEAD-ALERT-FAILED]", JSON.stringify({ status: sent.status, body: sent.brevoBody }));
+  });
 }
