@@ -200,13 +200,6 @@ export const en = {
     whenLabel: "Date",
     calendarGoogle: "Add to Google Calendar",
     calendarIcs: "Outlook / Apple Calendar (.ics)",
-    nextTitle: "What happens next",
-    next: [
-      "Before the start we'll email you the access link and a reminder.",
-      "Write down your questions. Sandeep answers them live in the Q&A.",
-      "Can't make it live? Registered participants receive a replay for a limited time.",
-    ],
-    ctaLead: "Don't want to wait for the webinar?",
-    cta: home.cta,
+    photoAlt: "Sandeep, your host for the webinar",
   },
 } satisfies WebinarContent;

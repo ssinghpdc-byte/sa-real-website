@@ -122,8 +122,8 @@
   text-decoration: none;
 }
 .wb-cal a:hover { border-color: var(--accent); text-decoration: none; }
-.wb-next { max-width: 640px; margin: 40px auto 0; }
-.wb-next h2 { font-size: 20px; letter-spacing: -.02em; margin-bottom: 16px; text-align: center; }
+.wb-thanks-photo { max-width: 640px; margin: 0 auto 28px; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-card); aspect-ratio: 4 / 3; }
+.wb-thanks-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
 
 /* ── Responsive ───────────────────────────────────────────────────────── */
 

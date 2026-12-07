@@ -99,9 +99,6 @@ export type WebinarContent = {
     whenLabel: string;
     calendarGoogle: string;
     calendarIcs: string;
-    nextTitle: string;
-    next: string[];
-    ctaLead: string;
-    cta: string;
+    photoAlt: string;
   };
 };

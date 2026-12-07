@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { isLang } from "@/lib/i18n";
-import { BOOKING_URL } from "@/lib/links";
 import { WEBINAR_EVENT, calendarStamp, webinarContent, webinarDate, webinarTime } from "@/content/webinar";
-import { LineIcon, PrimaryCta, ICON_CHECK_CIRCLE } from "@/components/sections/parts";
 import "@/components/sections/landing.css";
 import "@/components/webinar/webinar.css";
 
 /**
- * Where the webinar registration lands: confirmation, the date with
- * "add to calendar" links, what happens next, and the strategy-call CTA.
+ * Where WebinarJam sends registrants (set as the webinar's thank-you URL in
+ * WebinarJam). Kept minimal per Sandeep's voice note of 2026-12-06: logo-only
+ * header, confirmation, a photo, the date with "add to calendar" links.
+ * The photo is a placeholder until Sandeep sends the one he wants.
  */
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -58,6 +59,10 @@ export default async function WebinarThanksPage({ params }: { params: Promise<{ 
           <p className="lp-head__intro">{t.thanks.intro}</p>
         </div>
 
+        <div className="wb-thanks-photo">
+          <Image src="/assets/founder-office.jpg" alt={t.thanks.photoAlt} width={933} height={1400} sizes="(max-width: 640px) 100vw, 640px" priority />
+        </div>
+
         <div className="lp-card wb-thanks-card">
           <dl className="wb-facts">
             <div>
@@ -77,23 +82,6 @@ export default async function WebinarThanksPage({ params }: { params: Promise<{ 
               {t.thanks.calendarIcs}
             </a>
           </div>
-        </div>
-
-        <div className="wb-next">
-          <h2>{t.thanks.nextTitle}</h2>
-          <ul className="lp-checks">
-            {t.thanks.next.map((step) => (
-              <li key={step}>
-                <LineIcon d={ICON_CHECK_CIRCLE} size={24} />
-                <span>{step}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <p className="lp-closing">{t.thanks.ctaLead}</p>
-        <div className="lp-cta-row">
-          <PrimaryCta href={BOOKING_URL}>{t.thanks.cta}</PrimaryCta>
         </div>
       </div>
     </main>

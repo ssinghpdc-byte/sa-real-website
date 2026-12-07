@@ -24,6 +24,7 @@ export function SiteChrome({ lang, children }: { lang: Lang; children: ReactNode
         landing={<LandingHeader lang={lang} />}
         landingEbook={<LandingHeader lang={lang} variant="ebook" />}
         landingWebinar={<LandingHeader lang={lang} variant="webinar" />}
+        landingThanks={<LandingHeader lang={lang} variant="thanks" />}
         site={
           <>
             <AnnouncementBar lang={lang} />

@@ -199,13 +199,6 @@ export const de = {
     whenLabel: "Termin",
     calendarGoogle: "In Google Kalender eintragen",
     calendarIcs: "Outlook / Apple Kalender (.ics)",
-    nextTitle: "So geht es weiter",
-    next: [
-      "Vor dem Start schicken wir Ihnen den Zugangslink und eine Erinnerung per E-Mail.",
-      "Notieren Sie sich Ihre Fragen. Sandeep beantwortet sie live in der Fragerunde.",
-      "Sie können nicht live dabei sein? Angemeldete Teilnehmer erhalten für begrenzte Zeit eine Aufzeichnung.",
-    ],
-    ctaLead: "Sie möchten nicht bis zum Webinar warten?",
-    cta: home.cta,
+    photoAlt: "Sandeep, Ihr Gastgeber im Webinar",
   },
 } satisfies WebinarContent;
