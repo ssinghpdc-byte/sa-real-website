@@ -7,11 +7,13 @@
  * - New email: a lead (status NEU) with "Webinar-Status" = Registriert,
  *   "Letzter Lead-Magnet" = Webinar, "Kampagnen-Kanal" = Webinar,
  *   "Registrierungs-Lead-Magnet" = "Webinar 13.12.2026" and the utm_* fields,
- *   plus a note. utm_source is the visitor's own (e.g. "wealthywisejim" from
- *   the affiliate short link), "Webinar" when WebinarJam sends none.
- * - Email already in Close: a note only, naming the webinar and the UTM
- *   values. An existing lead is never PUT (lib/close.ts: "custom" would be
- *   replaced wholesale), so its lead source and fields stay as they are.
+ *   plus a note. WebinarJam sends no UTMs, so the lead starts as our own
+ *   sign-up: utm_source "sa-real", utm_medium "website", utm_campaign
+ *   "webinar_2026-12-13". The thank-you page then overwrites that with the
+ *   visitor's first-touch UTMs, e.g. "wealthywisejim" (app/api/webinar/attribution).
+ * - Email already in Close: a note, and "Webinar-Status" = Registriert if it
+ *   is empty, set on its own ("custom.cf_<id>") so the lead joins the webinar
+ *   Smart View while its source and other fields stay as they are.
  *
  * Paths: WebinarJam's Custom Webhook stores only a BASE URL
  * (https://www.sandeeprealestate.com/api/webinarjam) and appends a path per
@@ -40,13 +42,17 @@
 
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
-import { addLeadNote, createLead, findLeadIdByEmail } from "@/lib/close";
+import { addLeadNote, createLead, findLeadIdByEmail, getLead, setLeadCustomFields } from "@/lib/close";
 import { logLeadFallback } from "@/lib/forms";
 import { WEBINAR_EVENT, webinarDate, webinarDateNumeric, webinarTime } from "@/content/webinar";
 
 export const runtime = "nodejs";
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
+
+/** What a registration is filed as until the thank-you page credits a UTM source. */
+const OWN_SIGNUP_UTM = { utm_source: "sa-real", utm_medium: "website", utm_campaign: "webinar_2026-12-13" };
+const WEBINAR_STATUS_FIELD = "cf_DNyUchs4NGLkUPKUUgh7iscF5tdXLTsga33YB0FSlyM";
 
 function authorized(request: Request): boolean {
   const secret = process.env.WEBINARJAM_WEBHOOK_SECRET?.trim();
@@ -163,9 +169,15 @@ export async function POST(request: Request) {
     const res = await addLeadNote(existing.data, note);
     if (res.ok) outcome = "noted";
     else error = res;
+    // Join the webinar Smart View without touching anything else.
+    const lead = await getLead(existing.data);
+    if (lead.ok && !lead.data[`custom.${WEBINAR_STATUS_FIELD}`]) {
+      await setLeadCustomFields(existing.data, { [WEBINAR_STATUS_FIELD]: "Registriert" });
+    }
   } else {
     const custom: Record<string, string> = {
-      utm_source: utm.utm_source ?? "Webinar",
+      ...OWN_SIGNUP_UTM,
+      utm_source: utm.utm_source ?? OWN_SIGNUP_UTM.utm_source,
       "Letzter Lead-Magnet": "Webinar",
       "Registrierungs-Lead-Magnet": `Webinar ${webinarDateNumeric()}`,
       "Webinar-Status": "Registriert",

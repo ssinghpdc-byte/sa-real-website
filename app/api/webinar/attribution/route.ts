@@ -14,8 +14,9 @@
  *
  * This route is public, so it only touches a lead that looks exactly like a
  * fresh, unattributed webinar sign-up: created in the last 3 hours, with
- * Registrierungs-Lead-Magnet starting "Webinar" and utm_source still "Webinar"
- * (the webhook's default). Anything else is left alone. Values must be short
+ * Registrierungs-Lead-Magnet starting "Webinar" and utm_source still the
+ * webhook's default ("sa-real"; "Webinar" before 2026-12-08). Anything
+ * else is left alone. Values must be short
  * slugs. The fields are set one by one ("custom.cf_<id>"), never by replacing
  * the custom dict, and read back to confirm.
  */
@@ -33,7 +34,7 @@ const FIELD = {
   utm_content: "cf_h2B5ixhFJVq2090mrpXwxBZfmxdD7tqGlNxaYcXITKn",
 } as const;
 const LEAD_MAGNET = "cf_n9zmLXdR1mgxRg7DQWsZdlVrW6YdGR0Ar6N0cSwqJiM";
-const WEBHOOK_DEFAULT_SOURCE = "Webinar";
+const WEBHOOK_DEFAULT_SOURCES = new Set(["sa-real", "Webinar"]);
 const MAX_AGE_MS = 3 * 60 * 60 * 1000;
 const SLUG = /^[a-z0-9][a-z0-9_.\-]{0,79}$/i;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -62,6 +63,7 @@ export async function POST(request: Request) {
   const email = (emailKeys.map((k) => params[k]).find((v) => EMAIL.test(v)) ?? "").toLowerCase();
 
   // UTMs WebinarJam forwarded win; otherwise the browser's first-touch copy.
+  // A visit with no UTMs at all stays an own sign-up ("sa-real").
   const utm: Partial<Record<UtmKey, string>> = {};
   for (const k of Object.keys(FIELD) as UtmKey[]) {
     const v = params[k] || stored[k];
@@ -88,7 +90,7 @@ export async function POST(request: Request) {
   const source = String(lead.data[`custom.${FIELD.utm_source}`] ?? "");
   const magnet = String(lead.data[`custom.${LEAD_MAGNET}`] ?? "");
   const eligible =
-    source === WEBHOOK_DEFAULT_SOURCE && magnet.startsWith("Webinar") && Date.now() - created < MAX_AGE_MS;
+    WEBHOOK_DEFAULT_SOURCES.has(source) && magnet.startsWith("Webinar") && Date.now() - created < MAX_AGE_MS;
   if (!eligible) {
     console.info(`[WEBINAR-ATTR] ${leadId} not eligible (source=${source || "-"}, magnet=${magnet || "-"})`);
     return NextResponse.json({ ok: true, skipped: "not_eligible" });
